@@ -58,3 +58,21 @@ Les 7 créneaux marqués « disjoncteur » en S3 dans les deux moteurs correspon
 - des créneaux où l'équilibre n'est atteint qu'à la tolérance près (1 % de P_max), l'excédent résiduel étant écrêté par la protection.
 
 À préciser dans l'article : « disjoncteur » désigne ici cette protection, pas un échec de S3.
+
+## 2026-11-13 21:35 : calibrage (avant toute comparaison, critère unique de HYPOTHESES.md)
+
+**Critère pré-enregistré** : le dépassement de P_sous doit survenir en pointe, en S1.
+
+**Valeurs actuelles** : P_sous = 12 kW, P_max = 15 kW. En S1, P_sous est dépassée sur 15 créneaux le lundi (7 h–10 h, 15 h) et sur 10 créneaux le mardi (7 h–9 h). **Le critère est rempli : aucune valeur n'est modifiée.**
+
+**Observation déclarée avant les expériences.** Les agents décident d'après l'emploi du temps lu dans la base, pas d'après l'occupation réelle. Les 10 graines d'occupation ne modifient donc pas les instances de décision de S1, S2 et S4. Elles ne changent que la **mesure** de l'inconfort réel (H3) et de l'équité (H4). Pour H1, la variabilité vient des deux journées et des créneaux de pointe, pas des graines : nous le dirons ainsi dans l'article.
+
+**Plan d'exécution fixé avant les calculs** (scripts dans `experiments/`) :
+
+| Exp. | Hypothèses | Contenu |
+|---|---|---|
+| E1 | H1, H1′, H1-cert | Mêmes instances, prises sur la trajectoire S4 des deux journées : S1, S2 (20 ordres, pire équilibre) et S4 sur chaque créneau |
+| E2 | H2a | Problèmes du bâtiment répliqués pour N = 12, 24 et 48 nœuds. Les capacités P_max, P_sous et L sont mises à l'échelle (N−1)/17 pour conserver le taux de congestion. Trois topologies, maillages tirés avec 10 graines |
+| E3 | H2b, H2c | N = 18 (le bâtiment), pertes de 0 % et 10 %, modes « valeur périmée » et « attente », 10 graines de pertes |
+| E4 | H3, H3-abl | Boucle fermée S3 (maillage), quatre variantes d'ablation, 2 jours × 10 graines d'occupation |
+| E5 | H4 | Indice de Jain de S3 sur les salles réellement occupées, mêmes exécutions que E4 |
