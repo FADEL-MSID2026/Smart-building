@@ -1,0 +1,3658 @@
+<?xml version="1.0"?>
+<rdf:RDF xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#"
+         xmlns:xsd="http://www.w3.org/2001/XMLSchema#"
+         xmlns:rdfs="http://www.w3.org/2000/01/rdf-schema#"
+         xmlns:owl="http://www.w3.org/2002/07/owl#"
+         xml:base="http://www.semanticweb.org/msid/smart-building-energy"
+         xmlns="http://www.semanticweb.org/msid/smart-building-energy#"
+         xmlns:swrl="http://www.w3.org/2003/11/swrl#"
+         xmlns:core="https://saref.etsi.org/core/">
+
+<owl:Ontology rdf:about="http://www.semanticweb.org/msid/smart-building-energy"/>
+
+<owl:ObjectProperty rdf:about="#locatedIn">
+  <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+  <rdfs:domain rdf:resource="https://saref.etsi.org/core/Device"/>
+  <rdfs:range rdf:resource="https://saref.etsi.org/saref4bldg/BuildingSpace"/>
+</owl:ObjectProperty>
+
+<owl:ObjectProperty rdf:about="#partOfBuilding">
+  <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+  <rdfs:domain rdf:resource="#Room"/>
+  <rdfs:range rdf:resource="https://saref.etsi.org/saref4bldg/Building"/>
+</owl:ObjectProperty>
+
+<owl:ObjectProperty rdf:about="https://saref.etsi.org/core/measuresProperty">
+  <rdfs:domain rdf:resource="https://saref.etsi.org/core/Sensor"/>
+  <rdfs:range rdf:resource="https://saref.etsi.org/core/Property"/>
+</owl:ObjectProperty>
+
+<owl:ObjectProperty rdf:about="#hasComfortProfile">
+  <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+  <rdfs:domain rdf:resource="#Room"/>
+  <rdfs:range rdf:resource="#ComfortProfile"/>
+</owl:ObjectProperty>
+
+<owl:ObjectProperty rdf:about="#controls">
+  <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+  <rdfs:domain rdf:resource="#SoftwareAgent"/>
+  <rdfs:range rdf:resource="https://saref.etsi.org/core/Device"/>
+</owl:ObjectProperty>
+
+<owl:ObjectProperty rdf:about="#managesRoom">
+  <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+  <rdfs:domain rdf:resource="#SoftwareAgent"/>
+  <rdfs:range rdf:resource="#Room"/>
+</owl:ObjectProperty>
+
+<owl:ObjectProperty rdf:about="#takesPlaceIn">
+  <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+  <rdfs:domain rdf:resource="#ScheduledEvent"/>
+  <rdfs:range rdf:resource="#Room"/>
+</owl:ObjectProperty>
+
+<owl:ObjectProperty rdf:about="#usesCharger">
+  <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+  <rdfs:domain rdf:resource="#EVSession"/>
+  <rdfs:range rdf:resource="#EVCharger"/>
+</owl:ObjectProperty>
+
+<owl:ObjectProperty rdf:about="#nextSlot">
+  <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+  <rdfs:domain rdf:resource="#TimeSlot"/>
+  <rdfs:range rdf:resource="#TimeSlot"/>
+</owl:ObjectProperty>
+
+<owl:ObjectProperty rdf:about="#occupiedDuring">
+  <rdfs:domain rdf:resource="#Room"/>
+  <rdfs:range rdf:resource="#TimeSlot"/>
+</owl:ObjectProperty>
+
+<owl:ObjectProperty rdf:about="#preconditioningDuring">
+  <rdfs:domain rdf:resource="#Room"/>
+  <rdfs:range rdf:resource="#TimeSlot"/>
+</owl:ObjectProperty>
+
+<owl:ObjectProperty rdf:about="#criticalOccupancyDuring">
+  <rdfs:domain rdf:resource="#Room"/>
+  <rdfs:range rdf:resource="#TimeSlot"/>
+</owl:ObjectProperty>
+
+<owl:ObjectProperty rdf:about="#evPresentDuring">
+  <rdfs:domain rdf:resource="#EVCharger"/>
+  <rdfs:range rdf:resource="#TimeSlot"/>
+</owl:ObjectProperty>
+
+<owl:ObjectProperty rdf:about="#inTariffPeriod">
+  <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+  <rdfs:domain rdf:resource="#TimeSlot"/>
+  <rdfs:range rdf:resource="#TariffPeriod"/>
+</owl:ObjectProperty>
+
+<owl:DatatypeProperty rdf:about="#identifier">
+  <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+  <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+</owl:DatatypeProperty>
+
+<owl:DatatypeProperty rdf:about="#label">
+  <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+  <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+</owl:DatatypeProperty>
+
+<owl:DatatypeProperty rdf:about="#mqttTopic">
+  <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+  <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+</owl:DatatypeProperty>
+
+<owl:DatatypeProperty rdf:about="#onDay">
+  <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+  <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+</owl:DatatypeProperty>
+
+<owl:DatatypeProperty rdf:about="#startsAt">
+  <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+  <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#integer"/>
+</owl:DatatypeProperty>
+
+<owl:DatatypeProperty rdf:about="#endsAt">
+  <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+  <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#integer"/>
+</owl:DatatypeProperty>
+
+<owl:DatatypeProperty rdf:about="#expectedAttendance">
+  <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+  <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#integer"/>
+  <rdfs:domain rdf:resource="#ScheduledEvent"/>
+</owl:DatatypeProperty>
+
+<owl:DatatypeProperty rdf:about="#slotDay">
+  <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+  <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+  <rdfs:domain rdf:resource="#TimeSlot"/>
+</owl:DatatypeProperty>
+
+<owl:DatatypeProperty rdf:about="#slotStart">
+  <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+  <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#integer"/>
+  <rdfs:domain rdf:resource="#TimeSlot"/>
+</owl:DatatypeProperty>
+
+<owl:DatatypeProperty rdf:about="#periodStart">
+  <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+  <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#integer"/>
+  <rdfs:domain rdf:resource="#TariffPeriod"/>
+</owl:DatatypeProperty>
+
+<owl:DatatypeProperty rdf:about="#periodEnd">
+  <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+  <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#integer"/>
+  <rdfs:domain rdf:resource="#TariffPeriod"/>
+</owl:DatatypeProperty>
+
+<owl:DatatypeProperty rdf:about="#basePrice">
+  <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+  <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#decimal"/>
+  <rdfs:domain rdf:resource="#TariffPeriod"/>
+</owl:DatatypeProperty>
+
+<owl:DatatypeProperty rdf:about="#hasPriority">
+  <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+  <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#integer"/>
+  <rdfs:domain rdf:resource="#SoftwareAgent"/>
+</owl:DatatypeProperty>
+
+<owl:DatatypeProperty rdf:about="#blocId">
+  <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+  <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+  <rdfs:domain rdf:resource="#Room"/>
+</owl:DatatypeProperty>
+
+<owl:DatatypeProperty rdf:about="#areaM2">
+  <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+  <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#decimal"/>
+  <rdfs:domain rdf:resource="#Room"/>
+</owl:DatatypeProperty>
+
+<owl:DatatypeProperty rdf:about="#thermalResistance">
+  <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+  <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#decimal"/>
+  <rdfs:domain rdf:resource="#Room"/>
+</owl:DatatypeProperty>
+
+<owl:DatatypeProperty rdf:about="#thermalCapacitance">
+  <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+  <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#decimal"/>
+  <rdfs:domain rdf:resource="#Room"/>
+</owl:DatatypeProperty>
+
+<owl:DatatypeProperty rdf:about="#hvacEfficiency">
+  <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+  <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#decimal"/>
+  <rdfs:domain rdf:resource="#HVACUnit"/>
+</owl:DatatypeProperty>
+
+<owl:DatatypeProperty rdf:about="#ratedPowerKw">
+  <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+  <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#decimal"/>
+  <rdfs:domain rdf:resource="https://saref.etsi.org/core/Device"/>
+</owl:DatatypeProperty>
+
+<owl:DatatypeProperty rdf:about="#energyNeededKwh">
+  <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+  <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#decimal"/>
+  <rdfs:domain rdf:resource="#EVSession"/>
+</owl:DatatypeProperty>
+
+<owl:DatatypeProperty rdf:about="#setpointOccupied">
+  <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+  <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#decimal"/>
+  <rdfs:domain rdf:resource="#ComfortProfile"/>
+</owl:DatatypeProperty>
+
+<owl:DatatypeProperty rdf:about="#setpointUnoccupied">
+  <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+  <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#decimal"/>
+  <rdfs:domain rdf:resource="#ComfortProfile"/>
+</owl:DatatypeProperty>
+
+<owl:DatatypeProperty rdf:about="#weightOccupied">
+  <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+  <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#decimal"/>
+  <rdfs:domain rdf:resource="#ComfortProfile"/>
+</owl:DatatypeProperty>
+
+<owl:DatatypeProperty rdf:about="#weightPreconditioning">
+  <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+  <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#decimal"/>
+  <rdfs:domain rdf:resource="#ComfortProfile"/>
+</owl:DatatypeProperty>
+
+<owl:DatatypeProperty rdf:about="#weightUnoccupied">
+  <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+  <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#decimal"/>
+  <rdfs:domain rdf:resource="#ComfortProfile"/>
+</owl:DatatypeProperty>
+
+<owl:DatatypeProperty rdf:about="#examWeightFactor">
+  <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+  <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#decimal"/>
+  <rdfs:domain rdf:resource="#ComfortProfile"/>
+</owl:DatatypeProperty>
+
+<owl:DatatypeProperty rdf:about="#luxTargetOccupied">
+  <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+  <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#decimal"/>
+  <rdfs:domain rdf:resource="#ComfortProfile"/>
+</owl:DatatypeProperty>
+
+<owl:DatatypeProperty rdf:about="#powerCapKw">
+  <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+  <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#decimal"/>
+  <rdfs:domain rdf:resource="https://saref.etsi.org/saref4bldg/Building"/>
+</owl:DatatypeProperty>
+
+<owl:DatatypeProperty rdf:about="#subscribedPowerKw">
+  <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+  <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#decimal"/>
+  <rdfs:domain rdf:resource="https://saref.etsi.org/saref4bldg/Building"/>
+</owl:DatatypeProperty>
+
+<owl:DatatypeProperty rdf:about="#overrunPenalty">
+  <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+  <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#decimal"/>
+  <rdfs:domain rdf:resource="https://saref.etsi.org/saref4bldg/Building"/>
+</owl:DatatypeProperty>
+
+<owl:DatatypeProperty rdf:about="#gridCurvature">
+  <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+  <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#decimal"/>
+  <rdfs:domain rdf:resource="https://saref.etsi.org/saref4bldg/Building"/>
+</owl:DatatypeProperty>
+
+<owl:DatatypeProperty rdf:about="#socMin">
+  <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+  <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#decimal"/>
+  <rdfs:domain rdf:resource="#Battery"/>
+</owl:DatatypeProperty>
+
+<owl:DatatypeProperty rdf:about="#socMax">
+  <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+  <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#decimal"/>
+  <rdfs:domain rdf:resource="#Battery"/>
+</owl:DatatypeProperty>
+
+<owl:DatatypeProperty rdf:about="#socInitial">
+  <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+  <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#decimal"/>
+  <rdfs:domain rdf:resource="#Battery"/>
+</owl:DatatypeProperty>
+
+<owl:DatatypeProperty rdf:about="#designOutdoorTemperature">
+  <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+  <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#decimal"/>
+  <rdfs:domain rdf:resource="https://saref.etsi.org/saref4bldg/Building"/>
+</owl:DatatypeProperty>
+
+<owl:DatatypeProperty rdf:about="#preconditioningMinutes">
+  <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+  <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#integer"/>
+  <rdfs:domain rdf:resource="#Room"/>
+</owl:DatatypeProperty>
+
+<owl:DatatypeProperty rdf:about="#batteryCapacityKwh">
+  <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+  <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#decimal"/>
+  <rdfs:domain rdf:resource="#Battery"/>
+</owl:DatatypeProperty>
+
+<owl:Class rdf:about="https://saref.etsi.org/core/Device">
+  <rdfs:subClassOf rdf:resource="http://www.w3.org/2002/07/owl#Thing"/>
+</owl:Class>
+
+<owl:Class rdf:about="https://saref.etsi.org/core/Sensor">
+  <rdfs:subClassOf rdf:resource="https://saref.etsi.org/core/Device"/>
+</owl:Class>
+
+<owl:Class rdf:about="https://saref.etsi.org/core/Actuator">
+  <rdfs:subClassOf rdf:resource="https://saref.etsi.org/core/Device"/>
+</owl:Class>
+
+<owl:Class rdf:about="https://saref.etsi.org/core/Property">
+  <rdfs:subClassOf rdf:resource="http://www.w3.org/2002/07/owl#Thing"/>
+</owl:Class>
+
+<owl:Class rdf:about="https://saref.etsi.org/core/Temperature">
+  <rdfs:subClassOf rdf:resource="https://saref.etsi.org/core/Property"/>
+</owl:Class>
+
+<owl:Class rdf:about="https://saref.etsi.org/core/Light">
+  <rdfs:subClassOf rdf:resource="https://saref.etsi.org/core/Property"/>
+</owl:Class>
+
+<owl:Class rdf:about="https://saref.etsi.org/core/Occupancy">
+  <rdfs:subClassOf rdf:resource="https://saref.etsi.org/core/Property"/>
+</owl:Class>
+
+<owl:Class rdf:about="https://saref.etsi.org/core/Power">
+  <rdfs:subClassOf rdf:resource="https://saref.etsi.org/core/Property"/>
+</owl:Class>
+
+<owl:Class rdf:about="https://saref.etsi.org/saref4bldg/BuildingSpace">
+  <rdfs:subClassOf rdf:resource="http://www.w3.org/2002/07/owl#Thing"/>
+</owl:Class>
+
+<owl:Class rdf:about="https://saref.etsi.org/saref4bldg/Building">
+  <rdfs:subClassOf rdf:resource="http://www.w3.org/2002/07/owl#Thing"/>
+</owl:Class>
+
+<owl:Class rdf:about="#Room">
+  <rdfs:subClassOf rdf:resource="https://saref.etsi.org/saref4bldg/BuildingSpace"/>
+</owl:Class>
+
+<owl:Class rdf:about="#Classroom">
+  <rdfs:subClassOf rdf:resource="#Room"/>
+</owl:Class>
+
+<owl:Class rdf:about="#Office">
+  <rdfs:subClassOf rdf:resource="#Room"/>
+</owl:Class>
+
+<owl:Class rdf:about="#Laboratory">
+  <rdfs:subClassOf rdf:resource="#Room"/>
+</owl:Class>
+
+<owl:Class rdf:about="#Amphitheatre">
+  <rdfs:subClassOf rdf:resource="#Room"/>
+</owl:Class>
+
+<owl:Class rdf:about="#LoadDevice">
+  <rdfs:subClassOf rdf:resource="https://saref.etsi.org/core/Actuator"/>
+</owl:Class>
+
+<owl:Class rdf:about="#HVACUnit">
+  <rdfs:subClassOf rdf:resource="#LoadDevice"/>
+</owl:Class>
+
+<owl:Class rdf:about="#LightingFixture">
+  <rdfs:subClassOf rdf:resource="#LoadDevice"/>
+</owl:Class>
+
+<owl:Class rdf:about="#EVCharger">
+  <rdfs:subClassOf rdf:resource="#LoadDevice"/>
+</owl:Class>
+
+<owl:Class rdf:about="#EnergySource">
+  <rdfs:subClassOf rdf:resource="https://saref.etsi.org/core/Device"/>
+</owl:Class>
+
+<owl:Class rdf:about="#PVArray">
+  <rdfs:subClassOf rdf:resource="#EnergySource"/>
+</owl:Class>
+
+<owl:Class rdf:about="#Battery">
+  <rdfs:subClassOf rdf:resource="#EnergySource"/>
+</owl:Class>
+
+<owl:Class rdf:about="#SoftwareAgent">
+  <rdfs:subClassOf rdf:resource="http://www.w3.org/2002/07/owl#Thing"/>
+</owl:Class>
+
+<owl:Class rdf:about="#UtilityAgent">
+  <rdfs:subClassOf rdf:resource="#SoftwareAgent"/>
+</owl:Class>
+
+<owl:Class rdf:about="#HVACAgent">
+  <rdfs:subClassOf rdf:resource="#UtilityAgent"/>
+</owl:Class>
+
+<owl:Class rdf:about="#LightingAgent">
+  <rdfs:subClassOf rdf:resource="#UtilityAgent"/>
+</owl:Class>
+
+<owl:Class rdf:about="#EVChargerAgent">
+  <rdfs:subClassOf rdf:resource="#UtilityAgent"/>
+</owl:Class>
+
+<owl:Class rdf:about="#EnergyAgent">
+  <rdfs:subClassOf rdf:resource="#UtilityAgent"/>
+</owl:Class>
+
+<owl:Class rdf:about="#ScheduledEvent">
+  <rdfs:subClassOf rdf:resource="http://www.w3.org/2002/07/owl#Thing"/>
+</owl:Class>
+
+<owl:Class rdf:about="#Lecture">
+  <rdfs:subClassOf rdf:resource="#ScheduledEvent"/>
+</owl:Class>
+
+<owl:Class rdf:about="#Exam">
+  <rdfs:subClassOf rdf:resource="#ScheduledEvent"/>
+</owl:Class>
+
+<owl:Class rdf:about="#LabSession">
+  <rdfs:subClassOf rdf:resource="#ScheduledEvent"/>
+</owl:Class>
+
+<owl:Class rdf:about="#OfficeWork">
+  <rdfs:subClassOf rdf:resource="#ScheduledEvent"/>
+</owl:Class>
+
+<owl:Class rdf:about="#EVSession">
+  <rdfs:subClassOf rdf:resource="http://www.w3.org/2002/07/owl#Thing"/>
+</owl:Class>
+
+<owl:Class rdf:about="#ComfortProfile">
+  <rdfs:subClassOf rdf:resource="http://www.w3.org/2002/07/owl#Thing"/>
+</owl:Class>
+
+<owl:Class rdf:about="#TimeSlot">
+  <rdfs:subClassOf rdf:resource="http://www.w3.org/2002/07/owl#Thing"/>
+</owl:Class>
+
+<owl:Class rdf:about="#PeakSlot">
+  <rdfs:subClassOf rdf:resource="#TimeSlot"/>
+</owl:Class>
+
+<owl:Class rdf:about="#TariffPeriod">
+  <rdfs:subClassOf rdf:resource="http://www.w3.org/2002/07/owl#Thing"/>
+</owl:Class>
+
+<owl:Class rdf:about="#OffPeakPeriod">
+  <rdfs:subClassOf rdf:resource="#TariffPeriod"/>
+</owl:Class>
+
+<owl:Class rdf:about="#StandardPeriod">
+  <rdfs:subClassOf rdf:resource="#TariffPeriod"/>
+</owl:Class>
+
+<owl:Class rdf:about="#PeakPeriod">
+  <rdfs:subClassOf rdf:resource="#TariffPeriod"/>
+</owl:Class>
+
+<owl:NamedIndividual rdf:about="#campus_1">
+  <rdf:type rdf:resource="https://saref.etsi.org/saref4bldg/Building"/>
+  <identifier rdf:datatype="http://www.w3.org/2001/XMLSchema#string">campus-1</identifier>
+  <powerCapKw rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">15.0</powerCapKw>
+  <subscribedPowerKw rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">12.0</subscribedPowerKw>
+  <overrunPenalty rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">0.8</overrunPenalty>
+  <gridCurvature rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">0.05</gridCurvature>
+  <designOutdoorTemperature rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">5.0</designOutdoorTemperature>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#pv_array_1">
+  <rdf:type rdf:resource="#PVArray"/>
+  <identifier rdf:datatype="http://www.w3.org/2001/XMLSchema#string">pv-array-1</identifier>
+  <ratedPowerKw rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">15.0</ratedPowerKw>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#battery_1">
+  <rdf:type rdf:resource="#Battery"/>
+  <identifier rdf:datatype="http://www.w3.org/2001/XMLSchema#string">battery-1</identifier>
+  <ratedPowerKw rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">5.0</ratedPowerKw>
+  <batteryCapacityKwh rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">20.0</batteryCapacityKwh>
+  <socMin rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">0.3</socMin>
+  <socMax rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">0.9</socMax>
+  <socInitial rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">0.5</socInitial>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#property_temperature">
+  <rdf:type rdf:resource="https://saref.etsi.org/core/Temperature"/>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#property_light">
+  <rdf:type rdf:resource="https://saref.etsi.org/core/Light"/>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#property_occupancy">
+  <rdf:type rdf:resource="https://saref.etsi.org/core/Occupancy"/>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#property_power">
+  <rdf:type rdf:resource="https://saref.etsi.org/core/Power"/>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#profile_classroom">
+  <rdf:type rdf:resource="#ComfortProfile"/>
+  <identifier rdf:datatype="http://www.w3.org/2001/XMLSchema#string">profile-classroom</identifier>
+  <setpointOccupied rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">21.0</setpointOccupied>
+  <setpointUnoccupied rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">16.0</setpointUnoccupied>
+  <weightOccupied rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">10.0</weightOccupied>
+  <weightPreconditioning rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">4.0</weightPreconditioning>
+  <weightUnoccupied rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">0.5</weightUnoccupied>
+  <examWeightFactor rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">2.0</examWeightFactor>
+  <luxTargetOccupied rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">500.0</luxTargetOccupied>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#profile_office">
+  <rdf:type rdf:resource="#ComfortProfile"/>
+  <identifier rdf:datatype="http://www.w3.org/2001/XMLSchema#string">profile-office</identifier>
+  <setpointOccupied rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">21.0</setpointOccupied>
+  <setpointUnoccupied rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">16.0</setpointUnoccupied>
+  <weightOccupied rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">8.0</weightOccupied>
+  <weightPreconditioning rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">3.0</weightPreconditioning>
+  <weightUnoccupied rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">0.5</weightUnoccupied>
+  <examWeightFactor rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">1.0</examWeightFactor>
+  <luxTargetOccupied rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">500.0</luxTargetOccupied>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#profile_laboratory">
+  <rdf:type rdf:resource="#ComfortProfile"/>
+  <identifier rdf:datatype="http://www.w3.org/2001/XMLSchema#string">profile-laboratory</identifier>
+  <setpointOccupied rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">20.0</setpointOccupied>
+  <setpointUnoccupied rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">17.0</setpointUnoccupied>
+  <weightOccupied rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">12.0</weightOccupied>
+  <weightPreconditioning rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">5.0</weightPreconditioning>
+  <weightUnoccupied rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">2.0</weightUnoccupied>
+  <examWeightFactor rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">1.0</examWeightFactor>
+  <luxTargetOccupied rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">750.0</luxTargetOccupied>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#profile_amphitheatre">
+  <rdf:type rdf:resource="#ComfortProfile"/>
+  <identifier rdf:datatype="http://www.w3.org/2001/XMLSchema#string">profile-amphitheatre</identifier>
+  <setpointOccupied rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">21.0</setpointOccupied>
+  <setpointUnoccupied rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">15.0</setpointUnoccupied>
+  <weightOccupied rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">14.0</weightOccupied>
+  <weightPreconditioning rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">6.0</weightPreconditioning>
+  <weightUnoccupied rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">0.3</weightUnoccupied>
+  <examWeightFactor rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">2.0</examWeightFactor>
+  <luxTargetOccupied rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">400.0</luxTargetOccupied>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#room_A101">
+  <rdf:type rdf:resource="#Classroom"/>
+  <partOfBuilding rdf:resource="#campus_1"/>
+  <hasComfortProfile rdf:resource="#profile_classroom"/>
+  <identifier rdf:datatype="http://www.w3.org/2001/XMLSchema#string">A101</identifier>
+  <blocId rdf:datatype="http://www.w3.org/2001/XMLSchema#string">blocA</blocId>
+  <areaM2 rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">60.0</areaM2>
+  <thermalResistance rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">6.0</thermalResistance>
+  <thermalCapacitance rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">1.5</thermalCapacitance>
+  <preconditioningMinutes rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">60</preconditioningMinutes>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#sensor_A101_temperature">
+  <rdf:type rdf:resource="https://saref.etsi.org/core/Sensor"/>
+  <locatedIn rdf:resource="#room_A101"/>
+  <core:measuresProperty rdf:resource="#property_temperature"/>
+  <identifier rdf:datatype="http://www.w3.org/2001/XMLSchema#string">sensor-A101-temperature</identifier>
+  <mqttTopic rdf:datatype="http://www.w3.org/2001/XMLSchema#string">campus/blocA/A101/capteur/temperature</mqttTopic>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#sensor_A101_luminosite">
+  <rdf:type rdf:resource="https://saref.etsi.org/core/Sensor"/>
+  <locatedIn rdf:resource="#room_A101"/>
+  <core:measuresProperty rdf:resource="#property_light"/>
+  <identifier rdf:datatype="http://www.w3.org/2001/XMLSchema#string">sensor-A101-luminosite</identifier>
+  <mqttTopic rdf:datatype="http://www.w3.org/2001/XMLSchema#string">campus/blocA/A101/capteur/luminosite</mqttTopic>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#sensor_A101_presence">
+  <rdf:type rdf:resource="https://saref.etsi.org/core/Sensor"/>
+  <locatedIn rdf:resource="#room_A101"/>
+  <core:measuresProperty rdf:resource="#property_occupancy"/>
+  <identifier rdf:datatype="http://www.w3.org/2001/XMLSchema#string">sensor-A101-presence</identifier>
+  <mqttTopic rdf:datatype="http://www.w3.org/2001/XMLSchema#string">campus/blocA/A101/capteur/presence</mqttTopic>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#sensor_A101_puissance">
+  <rdf:type rdf:resource="https://saref.etsi.org/core/Sensor"/>
+  <locatedIn rdf:resource="#room_A101"/>
+  <core:measuresProperty rdf:resource="#property_power"/>
+  <identifier rdf:datatype="http://www.w3.org/2001/XMLSchema#string">sensor-A101-puissance</identifier>
+  <mqttTopic rdf:datatype="http://www.w3.org/2001/XMLSchema#string">campus/blocA/A101/capteur/puissance</mqttTopic>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#hvac_unit_A101">
+  <rdf:type rdf:resource="#HVACUnit"/>
+  <locatedIn rdf:resource="#room_A101"/>
+  <identifier rdf:datatype="http://www.w3.org/2001/XMLSchema#string">hvac-unit-A101</identifier>
+  <ratedPowerKw rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">4.0</ratedPowerKw>
+  <hvacEfficiency rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">3.0</hvacEfficiency>
+  <mqttTopic rdf:datatype="http://www.w3.org/2001/XMLSchema#string">campus/blocA/A101/actionneur/hvac</mqttTopic>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#light_A101_fixture">
+  <rdf:type rdf:resource="#LightingFixture"/>
+  <locatedIn rdf:resource="#room_A101"/>
+  <identifier rdf:datatype="http://www.w3.org/2001/XMLSchema#string">light-A101-fixture</identifier>
+  <ratedPowerKw rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">0.6</ratedPowerKw>
+  <mqttTopic rdf:datatype="http://www.w3.org/2001/XMLSchema#string">campus/blocA/A101/actionneur/eclairage</mqttTopic>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#room_A102">
+  <rdf:type rdf:resource="#Classroom"/>
+  <partOfBuilding rdf:resource="#campus_1"/>
+  <hasComfortProfile rdf:resource="#profile_classroom"/>
+  <identifier rdf:datatype="http://www.w3.org/2001/XMLSchema#string">A102</identifier>
+  <blocId rdf:datatype="http://www.w3.org/2001/XMLSchema#string">blocA</blocId>
+  <areaM2 rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">60.0</areaM2>
+  <thermalResistance rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">6.0</thermalResistance>
+  <thermalCapacitance rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">1.5</thermalCapacitance>
+  <preconditioningMinutes rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">60</preconditioningMinutes>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#sensor_A102_temperature">
+  <rdf:type rdf:resource="https://saref.etsi.org/core/Sensor"/>
+  <locatedIn rdf:resource="#room_A102"/>
+  <core:measuresProperty rdf:resource="#property_temperature"/>
+  <identifier rdf:datatype="http://www.w3.org/2001/XMLSchema#string">sensor-A102-temperature</identifier>
+  <mqttTopic rdf:datatype="http://www.w3.org/2001/XMLSchema#string">campus/blocA/A102/capteur/temperature</mqttTopic>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#sensor_A102_luminosite">
+  <rdf:type rdf:resource="https://saref.etsi.org/core/Sensor"/>
+  <locatedIn rdf:resource="#room_A102"/>
+  <core:measuresProperty rdf:resource="#property_light"/>
+  <identifier rdf:datatype="http://www.w3.org/2001/XMLSchema#string">sensor-A102-luminosite</identifier>
+  <mqttTopic rdf:datatype="http://www.w3.org/2001/XMLSchema#string">campus/blocA/A102/capteur/luminosite</mqttTopic>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#sensor_A102_presence">
+  <rdf:type rdf:resource="https://saref.etsi.org/core/Sensor"/>
+  <locatedIn rdf:resource="#room_A102"/>
+  <core:measuresProperty rdf:resource="#property_occupancy"/>
+  <identifier rdf:datatype="http://www.w3.org/2001/XMLSchema#string">sensor-A102-presence</identifier>
+  <mqttTopic rdf:datatype="http://www.w3.org/2001/XMLSchema#string">campus/blocA/A102/capteur/presence</mqttTopic>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#sensor_A102_puissance">
+  <rdf:type rdf:resource="https://saref.etsi.org/core/Sensor"/>
+  <locatedIn rdf:resource="#room_A102"/>
+  <core:measuresProperty rdf:resource="#property_power"/>
+  <identifier rdf:datatype="http://www.w3.org/2001/XMLSchema#string">sensor-A102-puissance</identifier>
+  <mqttTopic rdf:datatype="http://www.w3.org/2001/XMLSchema#string">campus/blocA/A102/capteur/puissance</mqttTopic>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#hvac_unit_A102">
+  <rdf:type rdf:resource="#HVACUnit"/>
+  <locatedIn rdf:resource="#room_A102"/>
+  <identifier rdf:datatype="http://www.w3.org/2001/XMLSchema#string">hvac-unit-A102</identifier>
+  <ratedPowerKw rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">4.0</ratedPowerKw>
+  <hvacEfficiency rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">3.0</hvacEfficiency>
+  <mqttTopic rdf:datatype="http://www.w3.org/2001/XMLSchema#string">campus/blocA/A102/actionneur/hvac</mqttTopic>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#light_A102_fixture">
+  <rdf:type rdf:resource="#LightingFixture"/>
+  <locatedIn rdf:resource="#room_A102"/>
+  <identifier rdf:datatype="http://www.w3.org/2001/XMLSchema#string">light-A102-fixture</identifier>
+  <ratedPowerKw rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">0.6</ratedPowerKw>
+  <mqttTopic rdf:datatype="http://www.w3.org/2001/XMLSchema#string">campus/blocA/A102/actionneur/eclairage</mqttTopic>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#room_A103">
+  <rdf:type rdf:resource="#Office"/>
+  <partOfBuilding rdf:resource="#campus_1"/>
+  <hasComfortProfile rdf:resource="#profile_office"/>
+  <identifier rdf:datatype="http://www.w3.org/2001/XMLSchema#string">A103</identifier>
+  <blocId rdf:datatype="http://www.w3.org/2001/XMLSchema#string">blocA</blocId>
+  <areaM2 rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">25.0</areaM2>
+  <thermalResistance rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">9.0</thermalResistance>
+  <thermalCapacitance rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">0.8</thermalCapacitance>
+  <preconditioningMinutes rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">60</preconditioningMinutes>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#sensor_A103_temperature">
+  <rdf:type rdf:resource="https://saref.etsi.org/core/Sensor"/>
+  <locatedIn rdf:resource="#room_A103"/>
+  <core:measuresProperty rdf:resource="#property_temperature"/>
+  <identifier rdf:datatype="http://www.w3.org/2001/XMLSchema#string">sensor-A103-temperature</identifier>
+  <mqttTopic rdf:datatype="http://www.w3.org/2001/XMLSchema#string">campus/blocA/A103/capteur/temperature</mqttTopic>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#sensor_A103_luminosite">
+  <rdf:type rdf:resource="https://saref.etsi.org/core/Sensor"/>
+  <locatedIn rdf:resource="#room_A103"/>
+  <core:measuresProperty rdf:resource="#property_light"/>
+  <identifier rdf:datatype="http://www.w3.org/2001/XMLSchema#string">sensor-A103-luminosite</identifier>
+  <mqttTopic rdf:datatype="http://www.w3.org/2001/XMLSchema#string">campus/blocA/A103/capteur/luminosite</mqttTopic>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#sensor_A103_presence">
+  <rdf:type rdf:resource="https://saref.etsi.org/core/Sensor"/>
+  <locatedIn rdf:resource="#room_A103"/>
+  <core:measuresProperty rdf:resource="#property_occupancy"/>
+  <identifier rdf:datatype="http://www.w3.org/2001/XMLSchema#string">sensor-A103-presence</identifier>
+  <mqttTopic rdf:datatype="http://www.w3.org/2001/XMLSchema#string">campus/blocA/A103/capteur/presence</mqttTopic>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#sensor_A103_puissance">
+  <rdf:type rdf:resource="https://saref.etsi.org/core/Sensor"/>
+  <locatedIn rdf:resource="#room_A103"/>
+  <core:measuresProperty rdf:resource="#property_power"/>
+  <identifier rdf:datatype="http://www.w3.org/2001/XMLSchema#string">sensor-A103-puissance</identifier>
+  <mqttTopic rdf:datatype="http://www.w3.org/2001/XMLSchema#string">campus/blocA/A103/capteur/puissance</mqttTopic>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#hvac_unit_A103">
+  <rdf:type rdf:resource="#HVACUnit"/>
+  <locatedIn rdf:resource="#room_A103"/>
+  <identifier rdf:datatype="http://www.w3.org/2001/XMLSchema#string">hvac-unit-A103</identifier>
+  <ratedPowerKw rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">2.0</ratedPowerKw>
+  <hvacEfficiency rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">3.0</hvacEfficiency>
+  <mqttTopic rdf:datatype="http://www.w3.org/2001/XMLSchema#string">campus/blocA/A103/actionneur/hvac</mqttTopic>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#light_A103_fixture">
+  <rdf:type rdf:resource="#LightingFixture"/>
+  <locatedIn rdf:resource="#room_A103"/>
+  <identifier rdf:datatype="http://www.w3.org/2001/XMLSchema#string">light-A103-fixture</identifier>
+  <ratedPowerKw rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">0.3</ratedPowerKw>
+  <mqttTopic rdf:datatype="http://www.w3.org/2001/XMLSchema#string">campus/blocA/A103/actionneur/eclairage</mqttTopic>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#room_A104">
+  <rdf:type rdf:resource="#Laboratory"/>
+  <partOfBuilding rdf:resource="#campus_1"/>
+  <hasComfortProfile rdf:resource="#profile_laboratory"/>
+  <identifier rdf:datatype="http://www.w3.org/2001/XMLSchema#string">A104</identifier>
+  <blocId rdf:datatype="http://www.w3.org/2001/XMLSchema#string">blocA</blocId>
+  <areaM2 rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">80.0</areaM2>
+  <thermalResistance rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">5.0</thermalResistance>
+  <thermalCapacitance rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">2.0</thermalCapacitance>
+  <preconditioningMinutes rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">45</preconditioningMinutes>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#sensor_A104_temperature">
+  <rdf:type rdf:resource="https://saref.etsi.org/core/Sensor"/>
+  <locatedIn rdf:resource="#room_A104"/>
+  <core:measuresProperty rdf:resource="#property_temperature"/>
+  <identifier rdf:datatype="http://www.w3.org/2001/XMLSchema#string">sensor-A104-temperature</identifier>
+  <mqttTopic rdf:datatype="http://www.w3.org/2001/XMLSchema#string">campus/blocA/A104/capteur/temperature</mqttTopic>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#sensor_A104_luminosite">
+  <rdf:type rdf:resource="https://saref.etsi.org/core/Sensor"/>
+  <locatedIn rdf:resource="#room_A104"/>
+  <core:measuresProperty rdf:resource="#property_light"/>
+  <identifier rdf:datatype="http://www.w3.org/2001/XMLSchema#string">sensor-A104-luminosite</identifier>
+  <mqttTopic rdf:datatype="http://www.w3.org/2001/XMLSchema#string">campus/blocA/A104/capteur/luminosite</mqttTopic>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#sensor_A104_presence">
+  <rdf:type rdf:resource="https://saref.etsi.org/core/Sensor"/>
+  <locatedIn rdf:resource="#room_A104"/>
+  <core:measuresProperty rdf:resource="#property_occupancy"/>
+  <identifier rdf:datatype="http://www.w3.org/2001/XMLSchema#string">sensor-A104-presence</identifier>
+  <mqttTopic rdf:datatype="http://www.w3.org/2001/XMLSchema#string">campus/blocA/A104/capteur/presence</mqttTopic>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#sensor_A104_puissance">
+  <rdf:type rdf:resource="https://saref.etsi.org/core/Sensor"/>
+  <locatedIn rdf:resource="#room_A104"/>
+  <core:measuresProperty rdf:resource="#property_power"/>
+  <identifier rdf:datatype="http://www.w3.org/2001/XMLSchema#string">sensor-A104-puissance</identifier>
+  <mqttTopic rdf:datatype="http://www.w3.org/2001/XMLSchema#string">campus/blocA/A104/capteur/puissance</mqttTopic>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#hvac_unit_A104">
+  <rdf:type rdf:resource="#HVACUnit"/>
+  <locatedIn rdf:resource="#room_A104"/>
+  <identifier rdf:datatype="http://www.w3.org/2001/XMLSchema#string">hvac-unit-A104</identifier>
+  <ratedPowerKw rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">5.0</ratedPowerKw>
+  <hvacEfficiency rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">2.8</hvacEfficiency>
+  <mqttTopic rdf:datatype="http://www.w3.org/2001/XMLSchema#string">campus/blocA/A104/actionneur/hvac</mqttTopic>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#light_A104_fixture">
+  <rdf:type rdf:resource="#LightingFixture"/>
+  <locatedIn rdf:resource="#room_A104"/>
+  <identifier rdf:datatype="http://www.w3.org/2001/XMLSchema#string">light-A104-fixture</identifier>
+  <ratedPowerKw rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">0.9</ratedPowerKw>
+  <mqttTopic rdf:datatype="http://www.w3.org/2001/XMLSchema#string">campus/blocA/A104/actionneur/eclairage</mqttTopic>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#room_B201">
+  <rdf:type rdf:resource="#Classroom"/>
+  <partOfBuilding rdf:resource="#campus_1"/>
+  <hasComfortProfile rdf:resource="#profile_classroom"/>
+  <identifier rdf:datatype="http://www.w3.org/2001/XMLSchema#string">B201</identifier>
+  <blocId rdf:datatype="http://www.w3.org/2001/XMLSchema#string">blocB</blocId>
+  <areaM2 rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">60.0</areaM2>
+  <thermalResistance rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">6.0</thermalResistance>
+  <thermalCapacitance rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">1.5</thermalCapacitance>
+  <preconditioningMinutes rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">60</preconditioningMinutes>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#sensor_B201_temperature">
+  <rdf:type rdf:resource="https://saref.etsi.org/core/Sensor"/>
+  <locatedIn rdf:resource="#room_B201"/>
+  <core:measuresProperty rdf:resource="#property_temperature"/>
+  <identifier rdf:datatype="http://www.w3.org/2001/XMLSchema#string">sensor-B201-temperature</identifier>
+  <mqttTopic rdf:datatype="http://www.w3.org/2001/XMLSchema#string">campus/blocB/B201/capteur/temperature</mqttTopic>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#sensor_B201_luminosite">
+  <rdf:type rdf:resource="https://saref.etsi.org/core/Sensor"/>
+  <locatedIn rdf:resource="#room_B201"/>
+  <core:measuresProperty rdf:resource="#property_light"/>
+  <identifier rdf:datatype="http://www.w3.org/2001/XMLSchema#string">sensor-B201-luminosite</identifier>
+  <mqttTopic rdf:datatype="http://www.w3.org/2001/XMLSchema#string">campus/blocB/B201/capteur/luminosite</mqttTopic>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#sensor_B201_presence">
+  <rdf:type rdf:resource="https://saref.etsi.org/core/Sensor"/>
+  <locatedIn rdf:resource="#room_B201"/>
+  <core:measuresProperty rdf:resource="#property_occupancy"/>
+  <identifier rdf:datatype="http://www.w3.org/2001/XMLSchema#string">sensor-B201-presence</identifier>
+  <mqttTopic rdf:datatype="http://www.w3.org/2001/XMLSchema#string">campus/blocB/B201/capteur/presence</mqttTopic>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#sensor_B201_puissance">
+  <rdf:type rdf:resource="https://saref.etsi.org/core/Sensor"/>
+  <locatedIn rdf:resource="#room_B201"/>
+  <core:measuresProperty rdf:resource="#property_power"/>
+  <identifier rdf:datatype="http://www.w3.org/2001/XMLSchema#string">sensor-B201-puissance</identifier>
+  <mqttTopic rdf:datatype="http://www.w3.org/2001/XMLSchema#string">campus/blocB/B201/capteur/puissance</mqttTopic>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#hvac_unit_B201">
+  <rdf:type rdf:resource="#HVACUnit"/>
+  <locatedIn rdf:resource="#room_B201"/>
+  <identifier rdf:datatype="http://www.w3.org/2001/XMLSchema#string">hvac-unit-B201</identifier>
+  <ratedPowerKw rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">4.0</ratedPowerKw>
+  <hvacEfficiency rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">3.0</hvacEfficiency>
+  <mqttTopic rdf:datatype="http://www.w3.org/2001/XMLSchema#string">campus/blocB/B201/actionneur/hvac</mqttTopic>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#light_B201_fixture">
+  <rdf:type rdf:resource="#LightingFixture"/>
+  <locatedIn rdf:resource="#room_B201"/>
+  <identifier rdf:datatype="http://www.w3.org/2001/XMLSchema#string">light-B201-fixture</identifier>
+  <ratedPowerKw rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">0.6</ratedPowerKw>
+  <mqttTopic rdf:datatype="http://www.w3.org/2001/XMLSchema#string">campus/blocB/B201/actionneur/eclairage</mqttTopic>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#room_B202">
+  <rdf:type rdf:resource="#Classroom"/>
+  <partOfBuilding rdf:resource="#campus_1"/>
+  <hasComfortProfile rdf:resource="#profile_classroom"/>
+  <identifier rdf:datatype="http://www.w3.org/2001/XMLSchema#string">B202</identifier>
+  <blocId rdf:datatype="http://www.w3.org/2001/XMLSchema#string">blocB</blocId>
+  <areaM2 rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">60.0</areaM2>
+  <thermalResistance rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">6.0</thermalResistance>
+  <thermalCapacitance rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">1.5</thermalCapacitance>
+  <preconditioningMinutes rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">60</preconditioningMinutes>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#sensor_B202_temperature">
+  <rdf:type rdf:resource="https://saref.etsi.org/core/Sensor"/>
+  <locatedIn rdf:resource="#room_B202"/>
+  <core:measuresProperty rdf:resource="#property_temperature"/>
+  <identifier rdf:datatype="http://www.w3.org/2001/XMLSchema#string">sensor-B202-temperature</identifier>
+  <mqttTopic rdf:datatype="http://www.w3.org/2001/XMLSchema#string">campus/blocB/B202/capteur/temperature</mqttTopic>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#sensor_B202_luminosite">
+  <rdf:type rdf:resource="https://saref.etsi.org/core/Sensor"/>
+  <locatedIn rdf:resource="#room_B202"/>
+  <core:measuresProperty rdf:resource="#property_light"/>
+  <identifier rdf:datatype="http://www.w3.org/2001/XMLSchema#string">sensor-B202-luminosite</identifier>
+  <mqttTopic rdf:datatype="http://www.w3.org/2001/XMLSchema#string">campus/blocB/B202/capteur/luminosite</mqttTopic>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#sensor_B202_presence">
+  <rdf:type rdf:resource="https://saref.etsi.org/core/Sensor"/>
+  <locatedIn rdf:resource="#room_B202"/>
+  <core:measuresProperty rdf:resource="#property_occupancy"/>
+  <identifier rdf:datatype="http://www.w3.org/2001/XMLSchema#string">sensor-B202-presence</identifier>
+  <mqttTopic rdf:datatype="http://www.w3.org/2001/XMLSchema#string">campus/blocB/B202/capteur/presence</mqttTopic>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#sensor_B202_puissance">
+  <rdf:type rdf:resource="https://saref.etsi.org/core/Sensor"/>
+  <locatedIn rdf:resource="#room_B202"/>
+  <core:measuresProperty rdf:resource="#property_power"/>
+  <identifier rdf:datatype="http://www.w3.org/2001/XMLSchema#string">sensor-B202-puissance</identifier>
+  <mqttTopic rdf:datatype="http://www.w3.org/2001/XMLSchema#string">campus/blocB/B202/capteur/puissance</mqttTopic>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#hvac_unit_B202">
+  <rdf:type rdf:resource="#HVACUnit"/>
+  <locatedIn rdf:resource="#room_B202"/>
+  <identifier rdf:datatype="http://www.w3.org/2001/XMLSchema#string">hvac-unit-B202</identifier>
+  <ratedPowerKw rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">4.0</ratedPowerKw>
+  <hvacEfficiency rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">3.0</hvacEfficiency>
+  <mqttTopic rdf:datatype="http://www.w3.org/2001/XMLSchema#string">campus/blocB/B202/actionneur/hvac</mqttTopic>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#light_B202_fixture">
+  <rdf:type rdf:resource="#LightingFixture"/>
+  <locatedIn rdf:resource="#room_B202"/>
+  <identifier rdf:datatype="http://www.w3.org/2001/XMLSchema#string">light-B202-fixture</identifier>
+  <ratedPowerKw rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">0.6</ratedPowerKw>
+  <mqttTopic rdf:datatype="http://www.w3.org/2001/XMLSchema#string">campus/blocB/B202/actionneur/eclairage</mqttTopic>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#room_B203">
+  <rdf:type rdf:resource="#Office"/>
+  <partOfBuilding rdf:resource="#campus_1"/>
+  <hasComfortProfile rdf:resource="#profile_office"/>
+  <identifier rdf:datatype="http://www.w3.org/2001/XMLSchema#string">B203</identifier>
+  <blocId rdf:datatype="http://www.w3.org/2001/XMLSchema#string">blocB</blocId>
+  <areaM2 rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">25.0</areaM2>
+  <thermalResistance rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">9.0</thermalResistance>
+  <thermalCapacitance rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">0.8</thermalCapacitance>
+  <preconditioningMinutes rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">60</preconditioningMinutes>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#sensor_B203_temperature">
+  <rdf:type rdf:resource="https://saref.etsi.org/core/Sensor"/>
+  <locatedIn rdf:resource="#room_B203"/>
+  <core:measuresProperty rdf:resource="#property_temperature"/>
+  <identifier rdf:datatype="http://www.w3.org/2001/XMLSchema#string">sensor-B203-temperature</identifier>
+  <mqttTopic rdf:datatype="http://www.w3.org/2001/XMLSchema#string">campus/blocB/B203/capteur/temperature</mqttTopic>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#sensor_B203_luminosite">
+  <rdf:type rdf:resource="https://saref.etsi.org/core/Sensor"/>
+  <locatedIn rdf:resource="#room_B203"/>
+  <core:measuresProperty rdf:resource="#property_light"/>
+  <identifier rdf:datatype="http://www.w3.org/2001/XMLSchema#string">sensor-B203-luminosite</identifier>
+  <mqttTopic rdf:datatype="http://www.w3.org/2001/XMLSchema#string">campus/blocB/B203/capteur/luminosite</mqttTopic>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#sensor_B203_presence">
+  <rdf:type rdf:resource="https://saref.etsi.org/core/Sensor"/>
+  <locatedIn rdf:resource="#room_B203"/>
+  <core:measuresProperty rdf:resource="#property_occupancy"/>
+  <identifier rdf:datatype="http://www.w3.org/2001/XMLSchema#string">sensor-B203-presence</identifier>
+  <mqttTopic rdf:datatype="http://www.w3.org/2001/XMLSchema#string">campus/blocB/B203/capteur/presence</mqttTopic>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#sensor_B203_puissance">
+  <rdf:type rdf:resource="https://saref.etsi.org/core/Sensor"/>
+  <locatedIn rdf:resource="#room_B203"/>
+  <core:measuresProperty rdf:resource="#property_power"/>
+  <identifier rdf:datatype="http://www.w3.org/2001/XMLSchema#string">sensor-B203-puissance</identifier>
+  <mqttTopic rdf:datatype="http://www.w3.org/2001/XMLSchema#string">campus/blocB/B203/capteur/puissance</mqttTopic>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#hvac_unit_B203">
+  <rdf:type rdf:resource="#HVACUnit"/>
+  <locatedIn rdf:resource="#room_B203"/>
+  <identifier rdf:datatype="http://www.w3.org/2001/XMLSchema#string">hvac-unit-B203</identifier>
+  <ratedPowerKw rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">2.0</ratedPowerKw>
+  <hvacEfficiency rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">3.0</hvacEfficiency>
+  <mqttTopic rdf:datatype="http://www.w3.org/2001/XMLSchema#string">campus/blocB/B203/actionneur/hvac</mqttTopic>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#light_B203_fixture">
+  <rdf:type rdf:resource="#LightingFixture"/>
+  <locatedIn rdf:resource="#room_B203"/>
+  <identifier rdf:datatype="http://www.w3.org/2001/XMLSchema#string">light-B203-fixture</identifier>
+  <ratedPowerKw rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">0.3</ratedPowerKw>
+  <mqttTopic rdf:datatype="http://www.w3.org/2001/XMLSchema#string">campus/blocB/B203/actionneur/eclairage</mqttTopic>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#room_B204">
+  <rdf:type rdf:resource="#Amphitheatre"/>
+  <partOfBuilding rdf:resource="#campus_1"/>
+  <hasComfortProfile rdf:resource="#profile_amphitheatre"/>
+  <identifier rdf:datatype="http://www.w3.org/2001/XMLSchema#string">B204</identifier>
+  <blocId rdf:datatype="http://www.w3.org/2001/XMLSchema#string">blocB</blocId>
+  <areaM2 rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">200.0</areaM2>
+  <thermalResistance rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">2.5</thermalResistance>
+  <thermalCapacitance rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">5.0</thermalCapacitance>
+  <preconditioningMinutes rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">90</preconditioningMinutes>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#sensor_B204_temperature">
+  <rdf:type rdf:resource="https://saref.etsi.org/core/Sensor"/>
+  <locatedIn rdf:resource="#room_B204"/>
+  <core:measuresProperty rdf:resource="#property_temperature"/>
+  <identifier rdf:datatype="http://www.w3.org/2001/XMLSchema#string">sensor-B204-temperature</identifier>
+  <mqttTopic rdf:datatype="http://www.w3.org/2001/XMLSchema#string">campus/blocB/B204/capteur/temperature</mqttTopic>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#sensor_B204_luminosite">
+  <rdf:type rdf:resource="https://saref.etsi.org/core/Sensor"/>
+  <locatedIn rdf:resource="#room_B204"/>
+  <core:measuresProperty rdf:resource="#property_light"/>
+  <identifier rdf:datatype="http://www.w3.org/2001/XMLSchema#string">sensor-B204-luminosite</identifier>
+  <mqttTopic rdf:datatype="http://www.w3.org/2001/XMLSchema#string">campus/blocB/B204/capteur/luminosite</mqttTopic>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#sensor_B204_presence">
+  <rdf:type rdf:resource="https://saref.etsi.org/core/Sensor"/>
+  <locatedIn rdf:resource="#room_B204"/>
+  <core:measuresProperty rdf:resource="#property_occupancy"/>
+  <identifier rdf:datatype="http://www.w3.org/2001/XMLSchema#string">sensor-B204-presence</identifier>
+  <mqttTopic rdf:datatype="http://www.w3.org/2001/XMLSchema#string">campus/blocB/B204/capteur/presence</mqttTopic>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#sensor_B204_puissance">
+  <rdf:type rdf:resource="https://saref.etsi.org/core/Sensor"/>
+  <locatedIn rdf:resource="#room_B204"/>
+  <core:measuresProperty rdf:resource="#property_power"/>
+  <identifier rdf:datatype="http://www.w3.org/2001/XMLSchema#string">sensor-B204-puissance</identifier>
+  <mqttTopic rdf:datatype="http://www.w3.org/2001/XMLSchema#string">campus/blocB/B204/capteur/puissance</mqttTopic>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#hvac_unit_B204">
+  <rdf:type rdf:resource="#HVACUnit"/>
+  <locatedIn rdf:resource="#room_B204"/>
+  <identifier rdf:datatype="http://www.w3.org/2001/XMLSchema#string">hvac-unit-B204</identifier>
+  <ratedPowerKw rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">10.0</ratedPowerKw>
+  <hvacEfficiency rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">2.8</hvacEfficiency>
+  <mqttTopic rdf:datatype="http://www.w3.org/2001/XMLSchema#string">campus/blocB/B204/actionneur/hvac</mqttTopic>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#light_B204_fixture">
+  <rdf:type rdf:resource="#LightingFixture"/>
+  <locatedIn rdf:resource="#room_B204"/>
+  <identifier rdf:datatype="http://www.w3.org/2001/XMLSchema#string">light-B204-fixture</identifier>
+  <ratedPowerKw rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">2.0</ratedPowerKw>
+  <mqttTopic rdf:datatype="http://www.w3.org/2001/XMLSchema#string">campus/blocB/B204/actionneur/eclairage</mqttTopic>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#ev_charger_1">
+  <rdf:type rdf:resource="#EVCharger"/>
+  <identifier rdf:datatype="http://www.w3.org/2001/XMLSchema#string">ev-charger-1</identifier>
+  <ratedPowerKw rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">7.4</ratedPowerKw>
+  <mqttTopic rdf:datatype="http://www.w3.org/2001/XMLSchema#string">campus/parking/ev-charger-1/actionneur/recharge</mqttTopic>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#hvac_A101">
+  <rdf:type rdf:resource="#HVACAgent"/>
+  <controls rdf:resource="#hvac_unit_A101"/>
+  <managesRoom rdf:resource="#room_A101"/>
+  <identifier rdf:datatype="http://www.w3.org/2001/XMLSchema#string">hvac-A101</identifier>
+  <hasPriority rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">2</hasPriority>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#hvac_A102">
+  <rdf:type rdf:resource="#HVACAgent"/>
+  <controls rdf:resource="#hvac_unit_A102"/>
+  <managesRoom rdf:resource="#room_A102"/>
+  <identifier rdf:datatype="http://www.w3.org/2001/XMLSchema#string">hvac-A102</identifier>
+  <hasPriority rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">2</hasPriority>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#hvac_A103">
+  <rdf:type rdf:resource="#HVACAgent"/>
+  <controls rdf:resource="#hvac_unit_A103"/>
+  <managesRoom rdf:resource="#room_A103"/>
+  <identifier rdf:datatype="http://www.w3.org/2001/XMLSchema#string">hvac-A103</identifier>
+  <hasPriority rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">2</hasPriority>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#hvac_A104">
+  <rdf:type rdf:resource="#HVACAgent"/>
+  <controls rdf:resource="#hvac_unit_A104"/>
+  <managesRoom rdf:resource="#room_A104"/>
+  <identifier rdf:datatype="http://www.w3.org/2001/XMLSchema#string">hvac-A104</identifier>
+  <hasPriority rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">2</hasPriority>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#hvac_B201">
+  <rdf:type rdf:resource="#HVACAgent"/>
+  <controls rdf:resource="#hvac_unit_B201"/>
+  <managesRoom rdf:resource="#room_B201"/>
+  <identifier rdf:datatype="http://www.w3.org/2001/XMLSchema#string">hvac-B201</identifier>
+  <hasPriority rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">2</hasPriority>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#hvac_B202">
+  <rdf:type rdf:resource="#HVACAgent"/>
+  <controls rdf:resource="#hvac_unit_B202"/>
+  <managesRoom rdf:resource="#room_B202"/>
+  <identifier rdf:datatype="http://www.w3.org/2001/XMLSchema#string">hvac-B202</identifier>
+  <hasPriority rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">2</hasPriority>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#hvac_B203">
+  <rdf:type rdf:resource="#HVACAgent"/>
+  <controls rdf:resource="#hvac_unit_B203"/>
+  <managesRoom rdf:resource="#room_B203"/>
+  <identifier rdf:datatype="http://www.w3.org/2001/XMLSchema#string">hvac-B203</identifier>
+  <hasPriority rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">2</hasPriority>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#hvac_B204">
+  <rdf:type rdf:resource="#HVACAgent"/>
+  <controls rdf:resource="#hvac_unit_B204"/>
+  <managesRoom rdf:resource="#room_B204"/>
+  <identifier rdf:datatype="http://www.w3.org/2001/XMLSchema#string">hvac-B204</identifier>
+  <hasPriority rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">2</hasPriority>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#light_A101">
+  <rdf:type rdf:resource="#LightingAgent"/>
+  <controls rdf:resource="#light_A101_fixture"/>
+  <managesRoom rdf:resource="#room_A101"/>
+  <identifier rdf:datatype="http://www.w3.org/2001/XMLSchema#string">light-A101</identifier>
+  <hasPriority rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">3</hasPriority>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#light_A102">
+  <rdf:type rdf:resource="#LightingAgent"/>
+  <controls rdf:resource="#light_A102_fixture"/>
+  <managesRoom rdf:resource="#room_A102"/>
+  <identifier rdf:datatype="http://www.w3.org/2001/XMLSchema#string">light-A102</identifier>
+  <hasPriority rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">3</hasPriority>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#light_A103">
+  <rdf:type rdf:resource="#LightingAgent"/>
+  <controls rdf:resource="#light_A103_fixture"/>
+  <managesRoom rdf:resource="#room_A103"/>
+  <identifier rdf:datatype="http://www.w3.org/2001/XMLSchema#string">light-A103</identifier>
+  <hasPriority rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">3</hasPriority>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#light_A104">
+  <rdf:type rdf:resource="#LightingAgent"/>
+  <controls rdf:resource="#light_A104_fixture"/>
+  <managesRoom rdf:resource="#room_A104"/>
+  <identifier rdf:datatype="http://www.w3.org/2001/XMLSchema#string">light-A104</identifier>
+  <hasPriority rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">3</hasPriority>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#light_B201">
+  <rdf:type rdf:resource="#LightingAgent"/>
+  <controls rdf:resource="#light_B201_fixture"/>
+  <managesRoom rdf:resource="#room_B201"/>
+  <identifier rdf:datatype="http://www.w3.org/2001/XMLSchema#string">light-B201</identifier>
+  <hasPriority rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">3</hasPriority>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#light_B202">
+  <rdf:type rdf:resource="#LightingAgent"/>
+  <controls rdf:resource="#light_B202_fixture"/>
+  <managesRoom rdf:resource="#room_B202"/>
+  <identifier rdf:datatype="http://www.w3.org/2001/XMLSchema#string">light-B202</identifier>
+  <hasPriority rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">3</hasPriority>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#light_B203">
+  <rdf:type rdf:resource="#LightingAgent"/>
+  <controls rdf:resource="#light_B203_fixture"/>
+  <managesRoom rdf:resource="#room_B203"/>
+  <identifier rdf:datatype="http://www.w3.org/2001/XMLSchema#string">light-B203</identifier>
+  <hasPriority rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">3</hasPriority>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#light_B204">
+  <rdf:type rdf:resource="#LightingAgent"/>
+  <controls rdf:resource="#light_B204_fixture"/>
+  <managesRoom rdf:resource="#room_B204"/>
+  <identifier rdf:datatype="http://www.w3.org/2001/XMLSchema#string">light-B204</identifier>
+  <hasPriority rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">3</hasPriority>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#ev_1">
+  <rdf:type rdf:resource="#EVChargerAgent"/>
+  <controls rdf:resource="#ev_charger_1"/>
+  <identifier rdf:datatype="http://www.w3.org/2001/XMLSchema#string">ev-1</identifier>
+  <hasPriority rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">1</hasPriority>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#energy_1">
+  <rdf:type rdf:resource="#EnergyAgent"/>
+  <controls rdf:resource="#pv_array_1"/>
+  <identifier rdf:datatype="http://www.w3.org/2001/XMLSchema#string">energy-1</identifier>
+  <hasPriority rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">4</hasPriority>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#evt_mon_A101_1">
+  <rdf:type rdf:resource="#Lecture"/>
+  <takesPlaceIn rdf:resource="#room_A101"/>
+  <identifier rdf:datatype="http://www.w3.org/2001/XMLSchema#string">evt-mon-A101-1</identifier>
+  <label rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Systemes Multi-Agents</label>
+  <onDay rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Mon</onDay>
+  <startsAt rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">510</startsAt>
+  <endsAt rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">630</endsAt>
+  <expectedAttendance rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">35</expectedAttendance>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#evt_mon_A101_2">
+  <rdf:type rdf:resource="#Lecture"/>
+  <takesPlaceIn rdf:resource="#room_A101"/>
+  <identifier rdf:datatype="http://www.w3.org/2001/XMLSchema#string">evt-mon-A101-2</identifier>
+  <label rdf:datatype="http://www.w3.org/2001/XMLSchema#string">IoT</label>
+  <onDay rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Mon</onDay>
+  <startsAt rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">645</startsAt>
+  <endsAt rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">765</endsAt>
+  <expectedAttendance rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">30</expectedAttendance>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#evt_mon_A101_3">
+  <rdf:type rdf:resource="#Lecture"/>
+  <takesPlaceIn rdf:resource="#room_A101"/>
+  <identifier rdf:datatype="http://www.w3.org/2001/XMLSchema#string">evt-mon-A101-3</identifier>
+  <label rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Machine Learning</label>
+  <onDay rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Mon</onDay>
+  <startsAt rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">840</startsAt>
+  <endsAt rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">960</endsAt>
+  <expectedAttendance rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">40</expectedAttendance>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#evt_mon_A102_1">
+  <rdf:type rdf:resource="#Lecture"/>
+  <takesPlaceIn rdf:resource="#room_A102"/>
+  <identifier rdf:datatype="http://www.w3.org/2001/XMLSchema#string">evt-mon-A102-1</identifier>
+  <label rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Reseaux</label>
+  <onDay rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Mon</onDay>
+  <startsAt rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">510</startsAt>
+  <endsAt rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">630</endsAt>
+  <expectedAttendance rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">28</expectedAttendance>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#evt_mon_A102_2">
+  <rdf:type rdf:resource="#Lecture"/>
+  <takesPlaceIn rdf:resource="#room_A102"/>
+  <identifier rdf:datatype="http://www.w3.org/2001/XMLSchema#string">evt-mon-A102-2</identifier>
+  <label rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Bases de donnees</label>
+  <onDay rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Mon</onDay>
+  <startsAt rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">975</startsAt>
+  <endsAt rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">1095</endsAt>
+  <expectedAttendance rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">32</expectedAttendance>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#evt_mon_A103_1">
+  <rdf:type rdf:resource="#OfficeWork"/>
+  <takesPlaceIn rdf:resource="#room_A103"/>
+  <identifier rdf:datatype="http://www.w3.org/2001/XMLSchema#string">evt-mon-A103-1</identifier>
+  <label rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Administration</label>
+  <onDay rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Mon</onDay>
+  <startsAt rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">510</startsAt>
+  <endsAt rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">750</endsAt>
+  <expectedAttendance rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">3</expectedAttendance>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#evt_mon_A103_2">
+  <rdf:type rdf:resource="#OfficeWork"/>
+  <takesPlaceIn rdf:resource="#room_A103"/>
+  <identifier rdf:datatype="http://www.w3.org/2001/XMLSchema#string">evt-mon-A103-2</identifier>
+  <label rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Administration</label>
+  <onDay rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Mon</onDay>
+  <startsAt rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">840</startsAt>
+  <endsAt rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">1080</endsAt>
+  <expectedAttendance rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">3</expectedAttendance>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#evt_mon_A104_1">
+  <rdf:type rdf:resource="#LabSession"/>
+  <takesPlaceIn rdf:resource="#room_A104"/>
+  <identifier rdf:datatype="http://www.w3.org/2001/XMLSchema#string">evt-mon-A104-1</identifier>
+  <label rdf:datatype="http://www.w3.org/2001/XMLSchema#string">TP Systemes embarques</label>
+  <onDay rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Mon</onDay>
+  <startsAt rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">540</startsAt>
+  <endsAt rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">720</endsAt>
+  <expectedAttendance rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">20</expectedAttendance>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#evt_mon_A104_2">
+  <rdf:type rdf:resource="#LabSession"/>
+  <takesPlaceIn rdf:resource="#room_A104"/>
+  <identifier rdf:datatype="http://www.w3.org/2001/XMLSchema#string">evt-mon-A104-2</identifier>
+  <label rdf:datatype="http://www.w3.org/2001/XMLSchema#string">TP MQTT</label>
+  <onDay rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Mon</onDay>
+  <startsAt rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">840</startsAt>
+  <endsAt rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">1020</endsAt>
+  <expectedAttendance rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">20</expectedAttendance>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#evt_mon_B201_1">
+  <rdf:type rdf:resource="#Lecture"/>
+  <takesPlaceIn rdf:resource="#room_B201"/>
+  <identifier rdf:datatype="http://www.w3.org/2001/XMLSchema#string">evt-mon-B201-1</identifier>
+  <label rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Theorie des jeux</label>
+  <onDay rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Mon</onDay>
+  <startsAt rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">510</startsAt>
+  <endsAt rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">630</endsAt>
+  <expectedAttendance rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">38</expectedAttendance>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#evt_mon_B201_2">
+  <rdf:type rdf:resource="#Lecture"/>
+  <takesPlaceIn rdf:resource="#room_B201"/>
+  <identifier rdf:datatype="http://www.w3.org/2001/XMLSchema#string">evt-mon-B201-2</identifier>
+  <label rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Cours du soir</label>
+  <onDay rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Mon</onDay>
+  <startsAt rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">1020</startsAt>
+  <endsAt rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">1140</endsAt>
+  <expectedAttendance rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">25</expectedAttendance>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#evt_mon_B202_1">
+  <rdf:type rdf:resource="#Exam"/>
+  <takesPlaceIn rdf:resource="#room_B202"/>
+  <identifier rdf:datatype="http://www.w3.org/2001/XMLSchema#string">evt-mon-B202-1</identifier>
+  <label rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Examen Optimisation</label>
+  <onDay rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Mon</onDay>
+  <startsAt rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">645</startsAt>
+  <endsAt rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">765</endsAt>
+  <expectedAttendance rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">45</expectedAttendance>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#evt_mon_B202_2">
+  <rdf:type rdf:resource="#Lecture"/>
+  <takesPlaceIn rdf:resource="#room_B202"/>
+  <identifier rdf:datatype="http://www.w3.org/2001/XMLSchema#string">evt-mon-B202-2</identifier>
+  <label rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Statistiques</label>
+  <onDay rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Mon</onDay>
+  <startsAt rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">840</startsAt>
+  <endsAt rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">960</endsAt>
+  <expectedAttendance rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">35</expectedAttendance>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#evt_mon_B203_1">
+  <rdf:type rdf:resource="#OfficeWork"/>
+  <takesPlaceIn rdf:resource="#room_B203"/>
+  <identifier rdf:datatype="http://www.w3.org/2001/XMLSchema#string">evt-mon-B203-1</identifier>
+  <label rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Scolarite</label>
+  <onDay rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Mon</onDay>
+  <startsAt rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">510</startsAt>
+  <endsAt rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">750</endsAt>
+  <expectedAttendance rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">2</expectedAttendance>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#evt_mon_B203_2">
+  <rdf:type rdf:resource="#OfficeWork"/>
+  <takesPlaceIn rdf:resource="#room_B203"/>
+  <identifier rdf:datatype="http://www.w3.org/2001/XMLSchema#string">evt-mon-B203-2</identifier>
+  <label rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Scolarite</label>
+  <onDay rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Mon</onDay>
+  <startsAt rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">840</startsAt>
+  <endsAt rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">1080</endsAt>
+  <expectedAttendance rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">2</expectedAttendance>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#evt_mon_B204_1">
+  <rdf:type rdf:resource="#Exam"/>
+  <takesPlaceIn rdf:resource="#room_B204"/>
+  <identifier rdf:datatype="http://www.w3.org/2001/XMLSchema#string">evt-mon-B204-1</identifier>
+  <label rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Examen Analyse</label>
+  <onDay rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Mon</onDay>
+  <startsAt rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">600</startsAt>
+  <endsAt rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">720</endsAt>
+  <expectedAttendance rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">150</expectedAttendance>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#evt_mon_B204_2">
+  <rdf:type rdf:resource="#Lecture"/>
+  <takesPlaceIn rdf:resource="#room_B204"/>
+  <identifier rdf:datatype="http://www.w3.org/2001/XMLSchema#string">evt-mon-B204-2</identifier>
+  <label rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Conference</label>
+  <onDay rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Mon</onDay>
+  <startsAt rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">1020</startsAt>
+  <endsAt rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">1140</endsAt>
+  <expectedAttendance rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">120</expectedAttendance>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#evt_tue_A101_1">
+  <rdf:type rdf:resource="#Lecture"/>
+  <takesPlaceIn rdf:resource="#room_A101"/>
+  <identifier rdf:datatype="http://www.w3.org/2001/XMLSchema#string">evt-tue-A101-1</identifier>
+  <label rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Algorithmique</label>
+  <onDay rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Tue</onDay>
+  <startsAt rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">480</startsAt>
+  <endsAt rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">600</endsAt>
+  <expectedAttendance rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">35</expectedAttendance>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#evt_tue_A102_1">
+  <rdf:type rdf:resource="#Lecture"/>
+  <takesPlaceIn rdf:resource="#room_A102"/>
+  <identifier rdf:datatype="http://www.w3.org/2001/XMLSchema#string">evt-tue-A102-1</identifier>
+  <label rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Securite</label>
+  <onDay rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Tue</onDay>
+  <startsAt rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">600</startsAt>
+  <endsAt rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">720</endsAt>
+  <expectedAttendance rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">30</expectedAttendance>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#evt_tue_A103_1">
+  <rdf:type rdf:resource="#OfficeWork"/>
+  <takesPlaceIn rdf:resource="#room_A103"/>
+  <identifier rdf:datatype="http://www.w3.org/2001/XMLSchema#string">evt-tue-A103-1</identifier>
+  <label rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Administration</label>
+  <onDay rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Tue</onDay>
+  <startsAt rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">510</startsAt>
+  <endsAt rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">1080</endsAt>
+  <expectedAttendance rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">3</expectedAttendance>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#evt_tue_A104_1">
+  <rdf:type rdf:resource="#LabSession"/>
+  <takesPlaceIn rdf:resource="#room_A104"/>
+  <identifier rdf:datatype="http://www.w3.org/2001/XMLSchema#string">evt-tue-A104-1</identifier>
+  <label rdf:datatype="http://www.w3.org/2001/XMLSchema#string">TP Energie</label>
+  <onDay rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Tue</onDay>
+  <startsAt rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">840</startsAt>
+  <endsAt rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">1080</endsAt>
+  <expectedAttendance rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">18</expectedAttendance>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#evt_tue_B201_1">
+  <rdf:type rdf:resource="#Exam"/>
+  <takesPlaceIn rdf:resource="#room_B201"/>
+  <identifier rdf:datatype="http://www.w3.org/2001/XMLSchema#string">evt-tue-B201-1</identifier>
+  <label rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Examen du soir</label>
+  <onDay rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Tue</onDay>
+  <startsAt rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">1020</startsAt>
+  <endsAt rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">1200</endsAt>
+  <expectedAttendance rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">40</expectedAttendance>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#evt_tue_B204_1">
+  <rdf:type rdf:resource="#Lecture"/>
+  <takesPlaceIn rdf:resource="#room_B204"/>
+  <identifier rdf:datatype="http://www.w3.org/2001/XMLSchema#string">evt-tue-B204-1</identifier>
+  <label rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Amphi commun</label>
+  <onDay rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Tue</onDay>
+  <startsAt rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">540</startsAt>
+  <endsAt rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">720</endsAt>
+  <expectedAttendance rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">180</expectedAttendance>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#ev_session_mon_1">
+  <rdf:type rdf:resource="#EVSession"/>
+  <usesCharger rdf:resource="#ev_charger_1"/>
+  <identifier rdf:datatype="http://www.w3.org/2001/XMLSchema#string">ev-session-mon-1</identifier>
+  <onDay rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Mon</onDay>
+  <startsAt rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">510</startsAt>
+  <endsAt rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">750</endsAt>
+  <energyNeededKwh rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">18.0</energyNeededKwh>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#ev_session_mon_2">
+  <rdf:type rdf:resource="#EVSession"/>
+  <usesCharger rdf:resource="#ev_charger_1"/>
+  <identifier rdf:datatype="http://www.w3.org/2001/XMLSchema#string">ev-session-mon-2</identifier>
+  <onDay rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Mon</onDay>
+  <startsAt rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">810</startsAt>
+  <endsAt rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">1050</endsAt>
+  <energyNeededKwh rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">12.0</energyNeededKwh>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#ev_session_tue_1">
+  <rdf:type rdf:resource="#EVSession"/>
+  <usesCharger rdf:resource="#ev_charger_1"/>
+  <identifier rdf:datatype="http://www.w3.org/2001/XMLSchema#string">ev-session-tue-1</identifier>
+  <onDay rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Tue</onDay>
+  <startsAt rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">480</startsAt>
+  <endsAt rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">1020</endsAt>
+  <energyNeededKwh rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">25.0</energyNeededKwh>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#tariff_offpeak_night">
+  <rdf:type rdf:resource="#OffPeakPeriod"/>
+  <identifier rdf:datatype="http://www.w3.org/2001/XMLSchema#string">tariff-offpeak-night</identifier>
+  <periodStart rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">0</periodStart>
+  <periodEnd rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">420</periodEnd>
+  <basePrice rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">0.9</basePrice>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#tariff_standard_day">
+  <rdf:type rdf:resource="#StandardPeriod"/>
+  <identifier rdf:datatype="http://www.w3.org/2001/XMLSchema#string">tariff-standard-day</identifier>
+  <periodStart rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">420</periodStart>
+  <periodEnd rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">1020</periodEnd>
+  <basePrice rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">1.2</basePrice>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#tariff_peak_evening">
+  <rdf:type rdf:resource="#PeakPeriod"/>
+  <identifier rdf:datatype="http://www.w3.org/2001/XMLSchema#string">tariff-peak-evening</identifier>
+  <periodStart rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">1020</periodStart>
+  <periodEnd rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">1320</periodEnd>
+  <basePrice rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">1.7</basePrice>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#tariff_offpeak_late">
+  <rdf:type rdf:resource="#OffPeakPeriod"/>
+  <identifier rdf:datatype="http://www.w3.org/2001/XMLSchema#string">tariff-offpeak-late</identifier>
+  <periodStart rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">1320</periodStart>
+  <periodEnd rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">1440</periodEnd>
+  <basePrice rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">0.9</basePrice>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#slot_Mon_0000">
+  <rdf:type rdf:resource="#TimeSlot"/>
+  <nextSlot rdf:resource="#slot_Mon_0015"/>
+  <slotDay rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Mon</slotDay>
+  <slotStart rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">0</slotStart>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#slot_Mon_0015">
+  <rdf:type rdf:resource="#TimeSlot"/>
+  <nextSlot rdf:resource="#slot_Mon_0030"/>
+  <slotDay rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Mon</slotDay>
+  <slotStart rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">15</slotStart>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#slot_Mon_0030">
+  <rdf:type rdf:resource="#TimeSlot"/>
+  <nextSlot rdf:resource="#slot_Mon_0045"/>
+  <slotDay rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Mon</slotDay>
+  <slotStart rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">30</slotStart>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#slot_Mon_0045">
+  <rdf:type rdf:resource="#TimeSlot"/>
+  <nextSlot rdf:resource="#slot_Mon_0100"/>
+  <slotDay rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Mon</slotDay>
+  <slotStart rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">45</slotStart>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#slot_Mon_0100">
+  <rdf:type rdf:resource="#TimeSlot"/>
+  <nextSlot rdf:resource="#slot_Mon_0115"/>
+  <slotDay rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Mon</slotDay>
+  <slotStart rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">60</slotStart>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#slot_Mon_0115">
+  <rdf:type rdf:resource="#TimeSlot"/>
+  <nextSlot rdf:resource="#slot_Mon_0130"/>
+  <slotDay rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Mon</slotDay>
+  <slotStart rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">75</slotStart>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#slot_Mon_0130">
+  <rdf:type rdf:resource="#TimeSlot"/>
+  <nextSlot rdf:resource="#slot_Mon_0145"/>
+  <slotDay rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Mon</slotDay>
+  <slotStart rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">90</slotStart>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#slot_Mon_0145">
+  <rdf:type rdf:resource="#TimeSlot"/>
+  <nextSlot rdf:resource="#slot_Mon_0200"/>
+  <slotDay rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Mon</slotDay>
+  <slotStart rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">105</slotStart>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#slot_Mon_0200">
+  <rdf:type rdf:resource="#TimeSlot"/>
+  <nextSlot rdf:resource="#slot_Mon_0215"/>
+  <slotDay rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Mon</slotDay>
+  <slotStart rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">120</slotStart>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#slot_Mon_0215">
+  <rdf:type rdf:resource="#TimeSlot"/>
+  <nextSlot rdf:resource="#slot_Mon_0230"/>
+  <slotDay rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Mon</slotDay>
+  <slotStart rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">135</slotStart>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#slot_Mon_0230">
+  <rdf:type rdf:resource="#TimeSlot"/>
+  <nextSlot rdf:resource="#slot_Mon_0245"/>
+  <slotDay rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Mon</slotDay>
+  <slotStart rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">150</slotStart>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#slot_Mon_0245">
+  <rdf:type rdf:resource="#TimeSlot"/>
+  <nextSlot rdf:resource="#slot_Mon_0300"/>
+  <slotDay rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Mon</slotDay>
+  <slotStart rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">165</slotStart>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#slot_Mon_0300">
+  <rdf:type rdf:resource="#TimeSlot"/>
+  <nextSlot rdf:resource="#slot_Mon_0315"/>
+  <slotDay rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Mon</slotDay>
+  <slotStart rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">180</slotStart>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#slot_Mon_0315">
+  <rdf:type rdf:resource="#TimeSlot"/>
+  <nextSlot rdf:resource="#slot_Mon_0330"/>
+  <slotDay rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Mon</slotDay>
+  <slotStart rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">195</slotStart>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#slot_Mon_0330">
+  <rdf:type rdf:resource="#TimeSlot"/>
+  <nextSlot rdf:resource="#slot_Mon_0345"/>
+  <slotDay rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Mon</slotDay>
+  <slotStart rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">210</slotStart>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#slot_Mon_0345">
+  <rdf:type rdf:resource="#TimeSlot"/>
+  <nextSlot rdf:resource="#slot_Mon_0400"/>
+  <slotDay rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Mon</slotDay>
+  <slotStart rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">225</slotStart>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#slot_Mon_0400">
+  <rdf:type rdf:resource="#TimeSlot"/>
+  <nextSlot rdf:resource="#slot_Mon_0415"/>
+  <slotDay rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Mon</slotDay>
+  <slotStart rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">240</slotStart>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#slot_Mon_0415">
+  <rdf:type rdf:resource="#TimeSlot"/>
+  <nextSlot rdf:resource="#slot_Mon_0430"/>
+  <slotDay rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Mon</slotDay>
+  <slotStart rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">255</slotStart>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#slot_Mon_0430">
+  <rdf:type rdf:resource="#TimeSlot"/>
+  <nextSlot rdf:resource="#slot_Mon_0445"/>
+  <slotDay rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Mon</slotDay>
+  <slotStart rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">270</slotStart>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#slot_Mon_0445">
+  <rdf:type rdf:resource="#TimeSlot"/>
+  <nextSlot rdf:resource="#slot_Mon_0500"/>
+  <slotDay rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Mon</slotDay>
+  <slotStart rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">285</slotStart>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#slot_Mon_0500">
+  <rdf:type rdf:resource="#TimeSlot"/>
+  <nextSlot rdf:resource="#slot_Mon_0515"/>
+  <slotDay rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Mon</slotDay>
+  <slotStart rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">300</slotStart>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#slot_Mon_0515">
+  <rdf:type rdf:resource="#TimeSlot"/>
+  <nextSlot rdf:resource="#slot_Mon_0530"/>
+  <slotDay rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Mon</slotDay>
+  <slotStart rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">315</slotStart>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#slot_Mon_0530">
+  <rdf:type rdf:resource="#TimeSlot"/>
+  <nextSlot rdf:resource="#slot_Mon_0545"/>
+  <slotDay rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Mon</slotDay>
+  <slotStart rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">330</slotStart>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#slot_Mon_0545">
+  <rdf:type rdf:resource="#TimeSlot"/>
+  <nextSlot rdf:resource="#slot_Mon_0600"/>
+  <slotDay rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Mon</slotDay>
+  <slotStart rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">345</slotStart>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#slot_Mon_0600">
+  <rdf:type rdf:resource="#TimeSlot"/>
+  <nextSlot rdf:resource="#slot_Mon_0615"/>
+  <slotDay rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Mon</slotDay>
+  <slotStart rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">360</slotStart>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#slot_Mon_0615">
+  <rdf:type rdf:resource="#TimeSlot"/>
+  <nextSlot rdf:resource="#slot_Mon_0630"/>
+  <slotDay rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Mon</slotDay>
+  <slotStart rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">375</slotStart>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#slot_Mon_0630">
+  <rdf:type rdf:resource="#TimeSlot"/>
+  <nextSlot rdf:resource="#slot_Mon_0645"/>
+  <slotDay rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Mon</slotDay>
+  <slotStart rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">390</slotStart>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#slot_Mon_0645">
+  <rdf:type rdf:resource="#TimeSlot"/>
+  <nextSlot rdf:resource="#slot_Mon_0700"/>
+  <slotDay rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Mon</slotDay>
+  <slotStart rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">405</slotStart>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#slot_Mon_0700">
+  <rdf:type rdf:resource="#TimeSlot"/>
+  <nextSlot rdf:resource="#slot_Mon_0715"/>
+  <slotDay rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Mon</slotDay>
+  <slotStart rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">420</slotStart>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#slot_Mon_0715">
+  <rdf:type rdf:resource="#TimeSlot"/>
+  <nextSlot rdf:resource="#slot_Mon_0730"/>
+  <slotDay rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Mon</slotDay>
+  <slotStart rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">435</slotStart>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#slot_Mon_0730">
+  <rdf:type rdf:resource="#TimeSlot"/>
+  <nextSlot rdf:resource="#slot_Mon_0745"/>
+  <slotDay rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Mon</slotDay>
+  <slotStart rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">450</slotStart>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#slot_Mon_0745">
+  <rdf:type rdf:resource="#TimeSlot"/>
+  <nextSlot rdf:resource="#slot_Mon_0800"/>
+  <slotDay rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Mon</slotDay>
+  <slotStart rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">465</slotStart>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#slot_Mon_0800">
+  <rdf:type rdf:resource="#TimeSlot"/>
+  <nextSlot rdf:resource="#slot_Mon_0815"/>
+  <slotDay rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Mon</slotDay>
+  <slotStart rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">480</slotStart>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#slot_Mon_0815">
+  <rdf:type rdf:resource="#TimeSlot"/>
+  <nextSlot rdf:resource="#slot_Mon_0830"/>
+  <slotDay rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Mon</slotDay>
+  <slotStart rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">495</slotStart>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#slot_Mon_0830">
+  <rdf:type rdf:resource="#TimeSlot"/>
+  <nextSlot rdf:resource="#slot_Mon_0845"/>
+  <slotDay rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Mon</slotDay>
+  <slotStart rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">510</slotStart>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#slot_Mon_0845">
+  <rdf:type rdf:resource="#TimeSlot"/>
+  <nextSlot rdf:resource="#slot_Mon_0900"/>
+  <slotDay rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Mon</slotDay>
+  <slotStart rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">525</slotStart>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#slot_Mon_0900">
+  <rdf:type rdf:resource="#TimeSlot"/>
+  <nextSlot rdf:resource="#slot_Mon_0915"/>
+  <slotDay rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Mon</slotDay>
+  <slotStart rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">540</slotStart>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#slot_Mon_0915">
+  <rdf:type rdf:resource="#TimeSlot"/>
+  <nextSlot rdf:resource="#slot_Mon_0930"/>
+  <slotDay rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Mon</slotDay>
+  <slotStart rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">555</slotStart>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#slot_Mon_0930">
+  <rdf:type rdf:resource="#TimeSlot"/>
+  <nextSlot rdf:resource="#slot_Mon_0945"/>
+  <slotDay rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Mon</slotDay>
+  <slotStart rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">570</slotStart>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#slot_Mon_0945">
+  <rdf:type rdf:resource="#TimeSlot"/>
+  <nextSlot rdf:resource="#slot_Mon_1000"/>
+  <slotDay rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Mon</slotDay>
+  <slotStart rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">585</slotStart>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#slot_Mon_1000">
+  <rdf:type rdf:resource="#TimeSlot"/>
+  <nextSlot rdf:resource="#slot_Mon_1015"/>
+  <slotDay rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Mon</slotDay>
+  <slotStart rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">600</slotStart>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#slot_Mon_1015">
+  <rdf:type rdf:resource="#TimeSlot"/>
+  <nextSlot rdf:resource="#slot_Mon_1030"/>
+  <slotDay rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Mon</slotDay>
+  <slotStart rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">615</slotStart>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#slot_Mon_1030">
+  <rdf:type rdf:resource="#TimeSlot"/>
+  <nextSlot rdf:resource="#slot_Mon_1045"/>
+  <slotDay rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Mon</slotDay>
+  <slotStart rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">630</slotStart>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#slot_Mon_1045">
+  <rdf:type rdf:resource="#TimeSlot"/>
+  <nextSlot rdf:resource="#slot_Mon_1100"/>
+  <slotDay rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Mon</slotDay>
+  <slotStart rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">645</slotStart>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#slot_Mon_1100">
+  <rdf:type rdf:resource="#TimeSlot"/>
+  <nextSlot rdf:resource="#slot_Mon_1115"/>
+  <slotDay rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Mon</slotDay>
+  <slotStart rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">660</slotStart>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#slot_Mon_1115">
+  <rdf:type rdf:resource="#TimeSlot"/>
+  <nextSlot rdf:resource="#slot_Mon_1130"/>
+  <slotDay rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Mon</slotDay>
+  <slotStart rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">675</slotStart>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#slot_Mon_1130">
+  <rdf:type rdf:resource="#TimeSlot"/>
+  <nextSlot rdf:resource="#slot_Mon_1145"/>
+  <slotDay rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Mon</slotDay>
+  <slotStart rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">690</slotStart>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#slot_Mon_1145">
+  <rdf:type rdf:resource="#TimeSlot"/>
+  <nextSlot rdf:resource="#slot_Mon_1200"/>
+  <slotDay rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Mon</slotDay>
+  <slotStart rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">705</slotStart>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#slot_Mon_1200">
+  <rdf:type rdf:resource="#TimeSlot"/>
+  <nextSlot rdf:resource="#slot_Mon_1215"/>
+  <slotDay rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Mon</slotDay>
+  <slotStart rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">720</slotStart>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#slot_Mon_1215">
+  <rdf:type rdf:resource="#TimeSlot"/>
+  <nextSlot rdf:resource="#slot_Mon_1230"/>
+  <slotDay rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Mon</slotDay>
+  <slotStart rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">735</slotStart>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#slot_Mon_1230">
+  <rdf:type rdf:resource="#TimeSlot"/>
+  <nextSlot rdf:resource="#slot_Mon_1245"/>
+  <slotDay rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Mon</slotDay>
+  <slotStart rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">750</slotStart>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#slot_Mon_1245">
+  <rdf:type rdf:resource="#TimeSlot"/>
+  <nextSlot rdf:resource="#slot_Mon_1300"/>
+  <slotDay rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Mon</slotDay>
+  <slotStart rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">765</slotStart>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#slot_Mon_1300">
+  <rdf:type rdf:resource="#TimeSlot"/>
+  <nextSlot rdf:resource="#slot_Mon_1315"/>
+  <slotDay rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Mon</slotDay>
+  <slotStart rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">780</slotStart>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#slot_Mon_1315">
+  <rdf:type rdf:resource="#TimeSlot"/>
+  <nextSlot rdf:resource="#slot_Mon_1330"/>
+  <slotDay rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Mon</slotDay>
+  <slotStart rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">795</slotStart>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#slot_Mon_1330">
+  <rdf:type rdf:resource="#TimeSlot"/>
+  <nextSlot rdf:resource="#slot_Mon_1345"/>
+  <slotDay rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Mon</slotDay>
+  <slotStart rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">810</slotStart>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#slot_Mon_1345">
+  <rdf:type rdf:resource="#TimeSlot"/>
+  <nextSlot rdf:resource="#slot_Mon_1400"/>
+  <slotDay rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Mon</slotDay>
+  <slotStart rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">825</slotStart>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#slot_Mon_1400">
+  <rdf:type rdf:resource="#TimeSlot"/>
+  <nextSlot rdf:resource="#slot_Mon_1415"/>
+  <slotDay rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Mon</slotDay>
+  <slotStart rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">840</slotStart>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#slot_Mon_1415">
+  <rdf:type rdf:resource="#TimeSlot"/>
+  <nextSlot rdf:resource="#slot_Mon_1430"/>
+  <slotDay rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Mon</slotDay>
+  <slotStart rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">855</slotStart>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#slot_Mon_1430">
+  <rdf:type rdf:resource="#TimeSlot"/>
+  <nextSlot rdf:resource="#slot_Mon_1445"/>
+  <slotDay rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Mon</slotDay>
+  <slotStart rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">870</slotStart>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#slot_Mon_1445">
+  <rdf:type rdf:resource="#TimeSlot"/>
+  <nextSlot rdf:resource="#slot_Mon_1500"/>
+  <slotDay rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Mon</slotDay>
+  <slotStart rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">885</slotStart>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#slot_Mon_1500">
+  <rdf:type rdf:resource="#TimeSlot"/>
+  <nextSlot rdf:resource="#slot_Mon_1515"/>
+  <slotDay rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Mon</slotDay>
+  <slotStart rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">900</slotStart>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#slot_Mon_1515">
+  <rdf:type rdf:resource="#TimeSlot"/>
+  <nextSlot rdf:resource="#slot_Mon_1530"/>
+  <slotDay rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Mon</slotDay>
+  <slotStart rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">915</slotStart>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#slot_Mon_1530">
+  <rdf:type rdf:resource="#TimeSlot"/>
+  <nextSlot rdf:resource="#slot_Mon_1545"/>
+  <slotDay rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Mon</slotDay>
+  <slotStart rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">930</slotStart>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#slot_Mon_1545">
+  <rdf:type rdf:resource="#TimeSlot"/>
+  <nextSlot rdf:resource="#slot_Mon_1600"/>
+  <slotDay rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Mon</slotDay>
+  <slotStart rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">945</slotStart>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#slot_Mon_1600">
+  <rdf:type rdf:resource="#TimeSlot"/>
+  <nextSlot rdf:resource="#slot_Mon_1615"/>
+  <slotDay rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Mon</slotDay>
+  <slotStart rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">960</slotStart>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#slot_Mon_1615">
+  <rdf:type rdf:resource="#TimeSlot"/>
+  <nextSlot rdf:resource="#slot_Mon_1630"/>
+  <slotDay rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Mon</slotDay>
+  <slotStart rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">975</slotStart>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#slot_Mon_1630">
+  <rdf:type rdf:resource="#TimeSlot"/>
+  <nextSlot rdf:resource="#slot_Mon_1645"/>
+  <slotDay rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Mon</slotDay>
+  <slotStart rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">990</slotStart>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#slot_Mon_1645">
+  <rdf:type rdf:resource="#TimeSlot"/>
+  <nextSlot rdf:resource="#slot_Mon_1700"/>
+  <slotDay rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Mon</slotDay>
+  <slotStart rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">1005</slotStart>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#slot_Mon_1700">
+  <rdf:type rdf:resource="#TimeSlot"/>
+  <nextSlot rdf:resource="#slot_Mon_1715"/>
+  <slotDay rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Mon</slotDay>
+  <slotStart rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">1020</slotStart>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#slot_Mon_1715">
+  <rdf:type rdf:resource="#TimeSlot"/>
+  <nextSlot rdf:resource="#slot_Mon_1730"/>
+  <slotDay rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Mon</slotDay>
+  <slotStart rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">1035</slotStart>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#slot_Mon_1730">
+  <rdf:type rdf:resource="#TimeSlot"/>
+  <nextSlot rdf:resource="#slot_Mon_1745"/>
+  <slotDay rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Mon</slotDay>
+  <slotStart rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">1050</slotStart>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#slot_Mon_1745">
+  <rdf:type rdf:resource="#TimeSlot"/>
+  <nextSlot rdf:resource="#slot_Mon_1800"/>
+  <slotDay rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Mon</slotDay>
+  <slotStart rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">1065</slotStart>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#slot_Mon_1800">
+  <rdf:type rdf:resource="#TimeSlot"/>
+  <nextSlot rdf:resource="#slot_Mon_1815"/>
+  <slotDay rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Mon</slotDay>
+  <slotStart rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">1080</slotStart>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#slot_Mon_1815">
+  <rdf:type rdf:resource="#TimeSlot"/>
+  <nextSlot rdf:resource="#slot_Mon_1830"/>
+  <slotDay rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Mon</slotDay>
+  <slotStart rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">1095</slotStart>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#slot_Mon_1830">
+  <rdf:type rdf:resource="#TimeSlot"/>
+  <nextSlot rdf:resource="#slot_Mon_1845"/>
+  <slotDay rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Mon</slotDay>
+  <slotStart rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">1110</slotStart>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#slot_Mon_1845">
+  <rdf:type rdf:resource="#TimeSlot"/>
+  <nextSlot rdf:resource="#slot_Mon_1900"/>
+  <slotDay rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Mon</slotDay>
+  <slotStart rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">1125</slotStart>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#slot_Mon_1900">
+  <rdf:type rdf:resource="#TimeSlot"/>
+  <nextSlot rdf:resource="#slot_Mon_1915"/>
+  <slotDay rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Mon</slotDay>
+  <slotStart rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">1140</slotStart>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#slot_Mon_1915">
+  <rdf:type rdf:resource="#TimeSlot"/>
+  <nextSlot rdf:resource="#slot_Mon_1930"/>
+  <slotDay rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Mon</slotDay>
+  <slotStart rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">1155</slotStart>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#slot_Mon_1930">
+  <rdf:type rdf:resource="#TimeSlot"/>
+  <nextSlot rdf:resource="#slot_Mon_1945"/>
+  <slotDay rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Mon</slotDay>
+  <slotStart rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">1170</slotStart>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#slot_Mon_1945">
+  <rdf:type rdf:resource="#TimeSlot"/>
+  <nextSlot rdf:resource="#slot_Mon_2000"/>
+  <slotDay rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Mon</slotDay>
+  <slotStart rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">1185</slotStart>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#slot_Mon_2000">
+  <rdf:type rdf:resource="#TimeSlot"/>
+  <nextSlot rdf:resource="#slot_Mon_2015"/>
+  <slotDay rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Mon</slotDay>
+  <slotStart rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">1200</slotStart>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#slot_Mon_2015">
+  <rdf:type rdf:resource="#TimeSlot"/>
+  <nextSlot rdf:resource="#slot_Mon_2030"/>
+  <slotDay rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Mon</slotDay>
+  <slotStart rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">1215</slotStart>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#slot_Mon_2030">
+  <rdf:type rdf:resource="#TimeSlot"/>
+  <nextSlot rdf:resource="#slot_Mon_2045"/>
+  <slotDay rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Mon</slotDay>
+  <slotStart rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">1230</slotStart>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#slot_Mon_2045">
+  <rdf:type rdf:resource="#TimeSlot"/>
+  <nextSlot rdf:resource="#slot_Mon_2100"/>
+  <slotDay rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Mon</slotDay>
+  <slotStart rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">1245</slotStart>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#slot_Mon_2100">
+  <rdf:type rdf:resource="#TimeSlot"/>
+  <nextSlot rdf:resource="#slot_Mon_2115"/>
+  <slotDay rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Mon</slotDay>
+  <slotStart rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">1260</slotStart>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#slot_Mon_2115">
+  <rdf:type rdf:resource="#TimeSlot"/>
+  <nextSlot rdf:resource="#slot_Mon_2130"/>
+  <slotDay rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Mon</slotDay>
+  <slotStart rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">1275</slotStart>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#slot_Mon_2130">
+  <rdf:type rdf:resource="#TimeSlot"/>
+  <nextSlot rdf:resource="#slot_Mon_2145"/>
+  <slotDay rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Mon</slotDay>
+  <slotStart rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">1290</slotStart>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#slot_Mon_2145">
+  <rdf:type rdf:resource="#TimeSlot"/>
+  <nextSlot rdf:resource="#slot_Mon_2200"/>
+  <slotDay rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Mon</slotDay>
+  <slotStart rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">1305</slotStart>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#slot_Mon_2200">
+  <rdf:type rdf:resource="#TimeSlot"/>
+  <nextSlot rdf:resource="#slot_Mon_2215"/>
+  <slotDay rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Mon</slotDay>
+  <slotStart rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">1320</slotStart>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#slot_Mon_2215">
+  <rdf:type rdf:resource="#TimeSlot"/>
+  <nextSlot rdf:resource="#slot_Mon_2230"/>
+  <slotDay rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Mon</slotDay>
+  <slotStart rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">1335</slotStart>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#slot_Mon_2230">
+  <rdf:type rdf:resource="#TimeSlot"/>
+  <nextSlot rdf:resource="#slot_Mon_2245"/>
+  <slotDay rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Mon</slotDay>
+  <slotStart rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">1350</slotStart>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#slot_Mon_2245">
+  <rdf:type rdf:resource="#TimeSlot"/>
+  <nextSlot rdf:resource="#slot_Mon_2300"/>
+  <slotDay rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Mon</slotDay>
+  <slotStart rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">1365</slotStart>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#slot_Mon_2300">
+  <rdf:type rdf:resource="#TimeSlot"/>
+  <nextSlot rdf:resource="#slot_Mon_2315"/>
+  <slotDay rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Mon</slotDay>
+  <slotStart rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">1380</slotStart>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#slot_Mon_2315">
+  <rdf:type rdf:resource="#TimeSlot"/>
+  <nextSlot rdf:resource="#slot_Mon_2330"/>
+  <slotDay rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Mon</slotDay>
+  <slotStart rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">1395</slotStart>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#slot_Mon_2330">
+  <rdf:type rdf:resource="#TimeSlot"/>
+  <nextSlot rdf:resource="#slot_Mon_2345"/>
+  <slotDay rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Mon</slotDay>
+  <slotStart rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">1410</slotStart>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#slot_Mon_2345">
+  <rdf:type rdf:resource="#TimeSlot"/>
+  <slotDay rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Mon</slotDay>
+  <slotStart rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">1425</slotStart>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#slot_Tue_0000">
+  <rdf:type rdf:resource="#TimeSlot"/>
+  <nextSlot rdf:resource="#slot_Tue_0015"/>
+  <slotDay rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Tue</slotDay>
+  <slotStart rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">0</slotStart>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#slot_Tue_0015">
+  <rdf:type rdf:resource="#TimeSlot"/>
+  <nextSlot rdf:resource="#slot_Tue_0030"/>
+  <slotDay rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Tue</slotDay>
+  <slotStart rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">15</slotStart>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#slot_Tue_0030">
+  <rdf:type rdf:resource="#TimeSlot"/>
+  <nextSlot rdf:resource="#slot_Tue_0045"/>
+  <slotDay rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Tue</slotDay>
+  <slotStart rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">30</slotStart>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#slot_Tue_0045">
+  <rdf:type rdf:resource="#TimeSlot"/>
+  <nextSlot rdf:resource="#slot_Tue_0100"/>
+  <slotDay rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Tue</slotDay>
+  <slotStart rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">45</slotStart>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#slot_Tue_0100">
+  <rdf:type rdf:resource="#TimeSlot"/>
+  <nextSlot rdf:resource="#slot_Tue_0115"/>
+  <slotDay rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Tue</slotDay>
+  <slotStart rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">60</slotStart>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#slot_Tue_0115">
+  <rdf:type rdf:resource="#TimeSlot"/>
+  <nextSlot rdf:resource="#slot_Tue_0130"/>
+  <slotDay rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Tue</slotDay>
+  <slotStart rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">75</slotStart>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#slot_Tue_0130">
+  <rdf:type rdf:resource="#TimeSlot"/>
+  <nextSlot rdf:resource="#slot_Tue_0145"/>
+  <slotDay rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Tue</slotDay>
+  <slotStart rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">90</slotStart>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#slot_Tue_0145">
+  <rdf:type rdf:resource="#TimeSlot"/>
+  <nextSlot rdf:resource="#slot_Tue_0200"/>
+  <slotDay rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Tue</slotDay>
+  <slotStart rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">105</slotStart>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#slot_Tue_0200">
+  <rdf:type rdf:resource="#TimeSlot"/>
+  <nextSlot rdf:resource="#slot_Tue_0215"/>
+  <slotDay rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Tue</slotDay>
+  <slotStart rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">120</slotStart>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#slot_Tue_0215">
+  <rdf:type rdf:resource="#TimeSlot"/>
+  <nextSlot rdf:resource="#slot_Tue_0230"/>
+  <slotDay rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Tue</slotDay>
+  <slotStart rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">135</slotStart>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#slot_Tue_0230">
+  <rdf:type rdf:resource="#TimeSlot"/>
+  <nextSlot rdf:resource="#slot_Tue_0245"/>
+  <slotDay rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Tue</slotDay>
+  <slotStart rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">150</slotStart>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#slot_Tue_0245">
+  <rdf:type rdf:resource="#TimeSlot"/>
+  <nextSlot rdf:resource="#slot_Tue_0300"/>
+  <slotDay rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Tue</slotDay>
+  <slotStart rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">165</slotStart>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#slot_Tue_0300">
+  <rdf:type rdf:resource="#TimeSlot"/>
+  <nextSlot rdf:resource="#slot_Tue_0315"/>
+  <slotDay rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Tue</slotDay>
+  <slotStart rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">180</slotStart>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#slot_Tue_0315">
+  <rdf:type rdf:resource="#TimeSlot"/>
+  <nextSlot rdf:resource="#slot_Tue_0330"/>
+  <slotDay rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Tue</slotDay>
+  <slotStart rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">195</slotStart>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#slot_Tue_0330">
+  <rdf:type rdf:resource="#TimeSlot"/>
+  <nextSlot rdf:resource="#slot_Tue_0345"/>
+  <slotDay rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Tue</slotDay>
+  <slotStart rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">210</slotStart>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#slot_Tue_0345">
+  <rdf:type rdf:resource="#TimeSlot"/>
+  <nextSlot rdf:resource="#slot_Tue_0400"/>
+  <slotDay rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Tue</slotDay>
+  <slotStart rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">225</slotStart>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#slot_Tue_0400">
+  <rdf:type rdf:resource="#TimeSlot"/>
+  <nextSlot rdf:resource="#slot_Tue_0415"/>
+  <slotDay rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Tue</slotDay>
+  <slotStart rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">240</slotStart>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#slot_Tue_0415">
+  <rdf:type rdf:resource="#TimeSlot"/>
+  <nextSlot rdf:resource="#slot_Tue_0430"/>
+  <slotDay rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Tue</slotDay>
+  <slotStart rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">255</slotStart>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#slot_Tue_0430">
+  <rdf:type rdf:resource="#TimeSlot"/>
+  <nextSlot rdf:resource="#slot_Tue_0445"/>
+  <slotDay rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Tue</slotDay>
+  <slotStart rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">270</slotStart>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#slot_Tue_0445">
+  <rdf:type rdf:resource="#TimeSlot"/>
+  <nextSlot rdf:resource="#slot_Tue_0500"/>
+  <slotDay rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Tue</slotDay>
+  <slotStart rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">285</slotStart>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#slot_Tue_0500">
+  <rdf:type rdf:resource="#TimeSlot"/>
+  <nextSlot rdf:resource="#slot_Tue_0515"/>
+  <slotDay rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Tue</slotDay>
+  <slotStart rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">300</slotStart>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#slot_Tue_0515">
+  <rdf:type rdf:resource="#TimeSlot"/>
+  <nextSlot rdf:resource="#slot_Tue_0530"/>
+  <slotDay rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Tue</slotDay>
+  <slotStart rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">315</slotStart>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#slot_Tue_0530">
+  <rdf:type rdf:resource="#TimeSlot"/>
+  <nextSlot rdf:resource="#slot_Tue_0545"/>
+  <slotDay rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Tue</slotDay>
+  <slotStart rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">330</slotStart>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#slot_Tue_0545">
+  <rdf:type rdf:resource="#TimeSlot"/>
+  <nextSlot rdf:resource="#slot_Tue_0600"/>
+  <slotDay rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Tue</slotDay>
+  <slotStart rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">345</slotStart>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#slot_Tue_0600">
+  <rdf:type rdf:resource="#TimeSlot"/>
+  <nextSlot rdf:resource="#slot_Tue_0615"/>
+  <slotDay rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Tue</slotDay>
+  <slotStart rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">360</slotStart>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#slot_Tue_0615">
+  <rdf:type rdf:resource="#TimeSlot"/>
+  <nextSlot rdf:resource="#slot_Tue_0630"/>
+  <slotDay rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Tue</slotDay>
+  <slotStart rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">375</slotStart>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#slot_Tue_0630">
+  <rdf:type rdf:resource="#TimeSlot"/>
+  <nextSlot rdf:resource="#slot_Tue_0645"/>
+  <slotDay rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Tue</slotDay>
+  <slotStart rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">390</slotStart>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#slot_Tue_0645">
+  <rdf:type rdf:resource="#TimeSlot"/>
+  <nextSlot rdf:resource="#slot_Tue_0700"/>
+  <slotDay rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Tue</slotDay>
+  <slotStart rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">405</slotStart>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#slot_Tue_0700">
+  <rdf:type rdf:resource="#TimeSlot"/>
+  <nextSlot rdf:resource="#slot_Tue_0715"/>
+  <slotDay rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Tue</slotDay>
+  <slotStart rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">420</slotStart>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#slot_Tue_0715">
+  <rdf:type rdf:resource="#TimeSlot"/>
+  <nextSlot rdf:resource="#slot_Tue_0730"/>
+  <slotDay rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Tue</slotDay>
+  <slotStart rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">435</slotStart>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#slot_Tue_0730">
+  <rdf:type rdf:resource="#TimeSlot"/>
+  <nextSlot rdf:resource="#slot_Tue_0745"/>
+  <slotDay rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Tue</slotDay>
+  <slotStart rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">450</slotStart>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#slot_Tue_0745">
+  <rdf:type rdf:resource="#TimeSlot"/>
+  <nextSlot rdf:resource="#slot_Tue_0800"/>
+  <slotDay rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Tue</slotDay>
+  <slotStart rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">465</slotStart>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#slot_Tue_0800">
+  <rdf:type rdf:resource="#TimeSlot"/>
+  <nextSlot rdf:resource="#slot_Tue_0815"/>
+  <slotDay rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Tue</slotDay>
+  <slotStart rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">480</slotStart>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#slot_Tue_0815">
+  <rdf:type rdf:resource="#TimeSlot"/>
+  <nextSlot rdf:resource="#slot_Tue_0830"/>
+  <slotDay rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Tue</slotDay>
+  <slotStart rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">495</slotStart>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#slot_Tue_0830">
+  <rdf:type rdf:resource="#TimeSlot"/>
+  <nextSlot rdf:resource="#slot_Tue_0845"/>
+  <slotDay rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Tue</slotDay>
+  <slotStart rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">510</slotStart>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#slot_Tue_0845">
+  <rdf:type rdf:resource="#TimeSlot"/>
+  <nextSlot rdf:resource="#slot_Tue_0900"/>
+  <slotDay rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Tue</slotDay>
+  <slotStart rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">525</slotStart>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#slot_Tue_0900">
+  <rdf:type rdf:resource="#TimeSlot"/>
+  <nextSlot rdf:resource="#slot_Tue_0915"/>
+  <slotDay rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Tue</slotDay>
+  <slotStart rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">540</slotStart>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#slot_Tue_0915">
+  <rdf:type rdf:resource="#TimeSlot"/>
+  <nextSlot rdf:resource="#slot_Tue_0930"/>
+  <slotDay rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Tue</slotDay>
+  <slotStart rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">555</slotStart>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#slot_Tue_0930">
+  <rdf:type rdf:resource="#TimeSlot"/>
+  <nextSlot rdf:resource="#slot_Tue_0945"/>
+  <slotDay rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Tue</slotDay>
+  <slotStart rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">570</slotStart>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#slot_Tue_0945">
+  <rdf:type rdf:resource="#TimeSlot"/>
+  <nextSlot rdf:resource="#slot_Tue_1000"/>
+  <slotDay rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Tue</slotDay>
+  <slotStart rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">585</slotStart>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#slot_Tue_1000">
+  <rdf:type rdf:resource="#TimeSlot"/>
+  <nextSlot rdf:resource="#slot_Tue_1015"/>
+  <slotDay rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Tue</slotDay>
+  <slotStart rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">600</slotStart>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#slot_Tue_1015">
+  <rdf:type rdf:resource="#TimeSlot"/>
+  <nextSlot rdf:resource="#slot_Tue_1030"/>
+  <slotDay rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Tue</slotDay>
+  <slotStart rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">615</slotStart>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#slot_Tue_1030">
+  <rdf:type rdf:resource="#TimeSlot"/>
+  <nextSlot rdf:resource="#slot_Tue_1045"/>
+  <slotDay rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Tue</slotDay>
+  <slotStart rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">630</slotStart>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#slot_Tue_1045">
+  <rdf:type rdf:resource="#TimeSlot"/>
+  <nextSlot rdf:resource="#slot_Tue_1100"/>
+  <slotDay rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Tue</slotDay>
+  <slotStart rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">645</slotStart>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#slot_Tue_1100">
+  <rdf:type rdf:resource="#TimeSlot"/>
+  <nextSlot rdf:resource="#slot_Tue_1115"/>
+  <slotDay rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Tue</slotDay>
+  <slotStart rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">660</slotStart>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#slot_Tue_1115">
+  <rdf:type rdf:resource="#TimeSlot"/>
+  <nextSlot rdf:resource="#slot_Tue_1130"/>
+  <slotDay rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Tue</slotDay>
+  <slotStart rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">675</slotStart>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#slot_Tue_1130">
+  <rdf:type rdf:resource="#TimeSlot"/>
+  <nextSlot rdf:resource="#slot_Tue_1145"/>
+  <slotDay rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Tue</slotDay>
+  <slotStart rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">690</slotStart>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#slot_Tue_1145">
+  <rdf:type rdf:resource="#TimeSlot"/>
+  <nextSlot rdf:resource="#slot_Tue_1200"/>
+  <slotDay rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Tue</slotDay>
+  <slotStart rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">705</slotStart>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#slot_Tue_1200">
+  <rdf:type rdf:resource="#TimeSlot"/>
+  <nextSlot rdf:resource="#slot_Tue_1215"/>
+  <slotDay rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Tue</slotDay>
+  <slotStart rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">720</slotStart>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#slot_Tue_1215">
+  <rdf:type rdf:resource="#TimeSlot"/>
+  <nextSlot rdf:resource="#slot_Tue_1230"/>
+  <slotDay rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Tue</slotDay>
+  <slotStart rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">735</slotStart>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#slot_Tue_1230">
+  <rdf:type rdf:resource="#TimeSlot"/>
+  <nextSlot rdf:resource="#slot_Tue_1245"/>
+  <slotDay rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Tue</slotDay>
+  <slotStart rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">750</slotStart>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#slot_Tue_1245">
+  <rdf:type rdf:resource="#TimeSlot"/>
+  <nextSlot rdf:resource="#slot_Tue_1300"/>
+  <slotDay rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Tue</slotDay>
+  <slotStart rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">765</slotStart>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#slot_Tue_1300">
+  <rdf:type rdf:resource="#TimeSlot"/>
+  <nextSlot rdf:resource="#slot_Tue_1315"/>
+  <slotDay rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Tue</slotDay>
+  <slotStart rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">780</slotStart>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#slot_Tue_1315">
+  <rdf:type rdf:resource="#TimeSlot"/>
+  <nextSlot rdf:resource="#slot_Tue_1330"/>
+  <slotDay rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Tue</slotDay>
+  <slotStart rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">795</slotStart>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#slot_Tue_1330">
+  <rdf:type rdf:resource="#TimeSlot"/>
+  <nextSlot rdf:resource="#slot_Tue_1345"/>
+  <slotDay rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Tue</slotDay>
+  <slotStart rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">810</slotStart>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#slot_Tue_1345">
+  <rdf:type rdf:resource="#TimeSlot"/>
+  <nextSlot rdf:resource="#slot_Tue_1400"/>
+  <slotDay rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Tue</slotDay>
+  <slotStart rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">825</slotStart>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#slot_Tue_1400">
+  <rdf:type rdf:resource="#TimeSlot"/>
+  <nextSlot rdf:resource="#slot_Tue_1415"/>
+  <slotDay rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Tue</slotDay>
+  <slotStart rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">840</slotStart>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#slot_Tue_1415">
+  <rdf:type rdf:resource="#TimeSlot"/>
+  <nextSlot rdf:resource="#slot_Tue_1430"/>
+  <slotDay rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Tue</slotDay>
+  <slotStart rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">855</slotStart>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#slot_Tue_1430">
+  <rdf:type rdf:resource="#TimeSlot"/>
+  <nextSlot rdf:resource="#slot_Tue_1445"/>
+  <slotDay rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Tue</slotDay>
+  <slotStart rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">870</slotStart>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#slot_Tue_1445">
+  <rdf:type rdf:resource="#TimeSlot"/>
+  <nextSlot rdf:resource="#slot_Tue_1500"/>
+  <slotDay rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Tue</slotDay>
+  <slotStart rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">885</slotStart>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#slot_Tue_1500">
+  <rdf:type rdf:resource="#TimeSlot"/>
+  <nextSlot rdf:resource="#slot_Tue_1515"/>
+  <slotDay rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Tue</slotDay>
+  <slotStart rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">900</slotStart>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#slot_Tue_1515">
+  <rdf:type rdf:resource="#TimeSlot"/>
+  <nextSlot rdf:resource="#slot_Tue_1530"/>
+  <slotDay rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Tue</slotDay>
+  <slotStart rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">915</slotStart>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#slot_Tue_1530">
+  <rdf:type rdf:resource="#TimeSlot"/>
+  <nextSlot rdf:resource="#slot_Tue_1545"/>
+  <slotDay rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Tue</slotDay>
+  <slotStart rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">930</slotStart>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#slot_Tue_1545">
+  <rdf:type rdf:resource="#TimeSlot"/>
+  <nextSlot rdf:resource="#slot_Tue_1600"/>
+  <slotDay rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Tue</slotDay>
+  <slotStart rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">945</slotStart>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#slot_Tue_1600">
+  <rdf:type rdf:resource="#TimeSlot"/>
+  <nextSlot rdf:resource="#slot_Tue_1615"/>
+  <slotDay rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Tue</slotDay>
+  <slotStart rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">960</slotStart>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#slot_Tue_1615">
+  <rdf:type rdf:resource="#TimeSlot"/>
+  <nextSlot rdf:resource="#slot_Tue_1630"/>
+  <slotDay rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Tue</slotDay>
+  <slotStart rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">975</slotStart>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#slot_Tue_1630">
+  <rdf:type rdf:resource="#TimeSlot"/>
+  <nextSlot rdf:resource="#slot_Tue_1645"/>
+  <slotDay rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Tue</slotDay>
+  <slotStart rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">990</slotStart>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#slot_Tue_1645">
+  <rdf:type rdf:resource="#TimeSlot"/>
+  <nextSlot rdf:resource="#slot_Tue_1700"/>
+  <slotDay rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Tue</slotDay>
+  <slotStart rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">1005</slotStart>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#slot_Tue_1700">
+  <rdf:type rdf:resource="#TimeSlot"/>
+  <nextSlot rdf:resource="#slot_Tue_1715"/>
+  <slotDay rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Tue</slotDay>
+  <slotStart rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">1020</slotStart>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#slot_Tue_1715">
+  <rdf:type rdf:resource="#TimeSlot"/>
+  <nextSlot rdf:resource="#slot_Tue_1730"/>
+  <slotDay rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Tue</slotDay>
+  <slotStart rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">1035</slotStart>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#slot_Tue_1730">
+  <rdf:type rdf:resource="#TimeSlot"/>
+  <nextSlot rdf:resource="#slot_Tue_1745"/>
+  <slotDay rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Tue</slotDay>
+  <slotStart rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">1050</slotStart>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#slot_Tue_1745">
+  <rdf:type rdf:resource="#TimeSlot"/>
+  <nextSlot rdf:resource="#slot_Tue_1800"/>
+  <slotDay rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Tue</slotDay>
+  <slotStart rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">1065</slotStart>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#slot_Tue_1800">
+  <rdf:type rdf:resource="#TimeSlot"/>
+  <nextSlot rdf:resource="#slot_Tue_1815"/>
+  <slotDay rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Tue</slotDay>
+  <slotStart rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">1080</slotStart>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#slot_Tue_1815">
+  <rdf:type rdf:resource="#TimeSlot"/>
+  <nextSlot rdf:resource="#slot_Tue_1830"/>
+  <slotDay rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Tue</slotDay>
+  <slotStart rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">1095</slotStart>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#slot_Tue_1830">
+  <rdf:type rdf:resource="#TimeSlot"/>
+  <nextSlot rdf:resource="#slot_Tue_1845"/>
+  <slotDay rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Tue</slotDay>
+  <slotStart rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">1110</slotStart>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#slot_Tue_1845">
+  <rdf:type rdf:resource="#TimeSlot"/>
+  <nextSlot rdf:resource="#slot_Tue_1900"/>
+  <slotDay rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Tue</slotDay>
+  <slotStart rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">1125</slotStart>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#slot_Tue_1900">
+  <rdf:type rdf:resource="#TimeSlot"/>
+  <nextSlot rdf:resource="#slot_Tue_1915"/>
+  <slotDay rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Tue</slotDay>
+  <slotStart rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">1140</slotStart>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#slot_Tue_1915">
+  <rdf:type rdf:resource="#TimeSlot"/>
+  <nextSlot rdf:resource="#slot_Tue_1930"/>
+  <slotDay rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Tue</slotDay>
+  <slotStart rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">1155</slotStart>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#slot_Tue_1930">
+  <rdf:type rdf:resource="#TimeSlot"/>
+  <nextSlot rdf:resource="#slot_Tue_1945"/>
+  <slotDay rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Tue</slotDay>
+  <slotStart rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">1170</slotStart>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#slot_Tue_1945">
+  <rdf:type rdf:resource="#TimeSlot"/>
+  <nextSlot rdf:resource="#slot_Tue_2000"/>
+  <slotDay rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Tue</slotDay>
+  <slotStart rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">1185</slotStart>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#slot_Tue_2000">
+  <rdf:type rdf:resource="#TimeSlot"/>
+  <nextSlot rdf:resource="#slot_Tue_2015"/>
+  <slotDay rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Tue</slotDay>
+  <slotStart rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">1200</slotStart>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#slot_Tue_2015">
+  <rdf:type rdf:resource="#TimeSlot"/>
+  <nextSlot rdf:resource="#slot_Tue_2030"/>
+  <slotDay rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Tue</slotDay>
+  <slotStart rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">1215</slotStart>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#slot_Tue_2030">
+  <rdf:type rdf:resource="#TimeSlot"/>
+  <nextSlot rdf:resource="#slot_Tue_2045"/>
+  <slotDay rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Tue</slotDay>
+  <slotStart rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">1230</slotStart>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#slot_Tue_2045">
+  <rdf:type rdf:resource="#TimeSlot"/>
+  <nextSlot rdf:resource="#slot_Tue_2100"/>
+  <slotDay rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Tue</slotDay>
+  <slotStart rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">1245</slotStart>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#slot_Tue_2100">
+  <rdf:type rdf:resource="#TimeSlot"/>
+  <nextSlot rdf:resource="#slot_Tue_2115"/>
+  <slotDay rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Tue</slotDay>
+  <slotStart rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">1260</slotStart>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#slot_Tue_2115">
+  <rdf:type rdf:resource="#TimeSlot"/>
+  <nextSlot rdf:resource="#slot_Tue_2130"/>
+  <slotDay rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Tue</slotDay>
+  <slotStart rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">1275</slotStart>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#slot_Tue_2130">
+  <rdf:type rdf:resource="#TimeSlot"/>
+  <nextSlot rdf:resource="#slot_Tue_2145"/>
+  <slotDay rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Tue</slotDay>
+  <slotStart rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">1290</slotStart>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#slot_Tue_2145">
+  <rdf:type rdf:resource="#TimeSlot"/>
+  <nextSlot rdf:resource="#slot_Tue_2200"/>
+  <slotDay rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Tue</slotDay>
+  <slotStart rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">1305</slotStart>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#slot_Tue_2200">
+  <rdf:type rdf:resource="#TimeSlot"/>
+  <nextSlot rdf:resource="#slot_Tue_2215"/>
+  <slotDay rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Tue</slotDay>
+  <slotStart rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">1320</slotStart>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#slot_Tue_2215">
+  <rdf:type rdf:resource="#TimeSlot"/>
+  <nextSlot rdf:resource="#slot_Tue_2230"/>
+  <slotDay rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Tue</slotDay>
+  <slotStart rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">1335</slotStart>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#slot_Tue_2230">
+  <rdf:type rdf:resource="#TimeSlot"/>
+  <nextSlot rdf:resource="#slot_Tue_2245"/>
+  <slotDay rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Tue</slotDay>
+  <slotStart rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">1350</slotStart>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#slot_Tue_2245">
+  <rdf:type rdf:resource="#TimeSlot"/>
+  <nextSlot rdf:resource="#slot_Tue_2300"/>
+  <slotDay rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Tue</slotDay>
+  <slotStart rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">1365</slotStart>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#slot_Tue_2300">
+  <rdf:type rdf:resource="#TimeSlot"/>
+  <nextSlot rdf:resource="#slot_Tue_2315"/>
+  <slotDay rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Tue</slotDay>
+  <slotStart rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">1380</slotStart>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#slot_Tue_2315">
+  <rdf:type rdf:resource="#TimeSlot"/>
+  <nextSlot rdf:resource="#slot_Tue_2330"/>
+  <slotDay rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Tue</slotDay>
+  <slotStart rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">1395</slotStart>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#slot_Tue_2330">
+  <rdf:type rdf:resource="#TimeSlot"/>
+  <nextSlot rdf:resource="#slot_Tue_2345"/>
+  <slotDay rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Tue</slotDay>
+  <slotStart rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">1410</slotStart>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#slot_Tue_2345">
+  <rdf:type rdf:resource="#TimeSlot"/>
+  <slotDay rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Tue</slotDay>
+  <slotStart rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">1425</slotStart>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#R1_occupancy">
+  <rdf:type rdf:resource="http://www.w3.org/2003/11/swrl#Imp"/>
+  <swrl:body>
+    <rdf:Description>
+      <rdf:first>
+        <swrl:ClassAtom>
+          <swrl:classPredicate rdf:resource="#ScheduledEvent"/>
+          <swrl:argument1 rdf:resource="urn:swrl#e"/>
+        </swrl:ClassAtom>
+      </rdf:first>
+      <rdf:rest>
+        <rdf:Description>
+          <rdf:first>
+            <swrl:IndividualPropertyAtom>
+              <swrl:propertyPredicate rdf:resource="#takesPlaceIn"/>
+              <swrl:argument1 rdf:resource="urn:swrl#e"/>
+              <swrl:argument2 rdf:resource="urn:swrl#r"/>
+            </swrl:IndividualPropertyAtom>
+          </rdf:first>
+          <rdf:rest>
+            <rdf:Description>
+              <rdf:first>
+                <swrl:DatavaluedPropertyAtom>
+                  <swrl:propertyPredicate rdf:resource="#onDay"/>
+                  <swrl:argument1 rdf:resource="urn:swrl#e"/>
+                  <swrl:argument2 rdf:resource="urn:swrl#d"/>
+                </swrl:DatavaluedPropertyAtom>
+              </rdf:first>
+              <rdf:rest>
+                <rdf:Description>
+                  <rdf:first>
+                    <swrl:DatavaluedPropertyAtom>
+                      <swrl:propertyPredicate rdf:resource="#startsAt"/>
+                      <swrl:argument1 rdf:resource="urn:swrl#e"/>
+                      <swrl:argument2 rdf:resource="urn:swrl#a"/>
+                    </swrl:DatavaluedPropertyAtom>
+                  </rdf:first>
+                  <rdf:rest>
+                    <rdf:Description>
+                      <rdf:first>
+                        <swrl:DatavaluedPropertyAtom>
+                          <swrl:propertyPredicate rdf:resource="#endsAt"/>
+                          <swrl:argument1 rdf:resource="urn:swrl#e"/>
+                          <swrl:argument2 rdf:resource="urn:swrl#b"/>
+                        </swrl:DatavaluedPropertyAtom>
+                      </rdf:first>
+                      <rdf:rest>
+                        <rdf:Description>
+                          <rdf:first>
+                            <swrl:ClassAtom>
+                              <swrl:classPredicate rdf:resource="#TimeSlot"/>
+                              <swrl:argument1 rdf:resource="urn:swrl#s"/>
+                            </swrl:ClassAtom>
+                          </rdf:first>
+                          <rdf:rest>
+                            <rdf:Description>
+                              <rdf:first>
+                                <swrl:DatavaluedPropertyAtom>
+                                  <swrl:propertyPredicate rdf:resource="#slotDay"/>
+                                  <swrl:argument1 rdf:resource="urn:swrl#s"/>
+                                  <swrl:argument2 rdf:resource="urn:swrl#d"/>
+                                </swrl:DatavaluedPropertyAtom>
+                              </rdf:first>
+                              <rdf:rest>
+                                <rdf:Description>
+                                  <rdf:first>
+                                    <swrl:DatavaluedPropertyAtom>
+                                      <swrl:propertyPredicate rdf:resource="#slotStart"/>
+                                      <swrl:argument1 rdf:resource="urn:swrl#s"/>
+                                      <swrl:argument2 rdf:resource="urn:swrl#m"/>
+                                    </swrl:DatavaluedPropertyAtom>
+                                  </rdf:first>
+                                  <rdf:rest>
+                                    <rdf:Description>
+                                      <rdf:first>
+                                        <swrl:BuiltinAtom>
+                                          <swrl:builtin rdf:resource="http://www.w3.org/2003/11/swrlb#greaterThanOrEqual"/>
+                                          <swrl:arguments>
+                                            <rdf:Description>
+                                              <rdf:first rdf:resource="urn:swrl#m"/>
+                                              <rdf:rest>
+                                                <rdf:Description>
+                                                  <rdf:first rdf:resource="urn:swrl#a"/>
+                                                  <rdf:rest rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#nil"/>
+                                                </rdf:Description>
+                                              </rdf:rest>
+                                            </rdf:Description>
+                                          </swrl:arguments>
+                                        </swrl:BuiltinAtom>
+                                      </rdf:first>
+                                      <rdf:rest>
+                                        <rdf:Description>
+                                          <rdf:first>
+                                            <swrl:BuiltinAtom>
+                                              <swrl:builtin rdf:resource="http://www.w3.org/2003/11/swrlb#lessThan"/>
+                                              <swrl:arguments>
+                                                <rdf:Description>
+                                                  <rdf:first rdf:resource="urn:swrl#m"/>
+                                                  <rdf:rest>
+                                                    <rdf:Description>
+                                                      <rdf:first rdf:resource="urn:swrl#b"/>
+                                                      <rdf:rest rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#nil"/>
+                                                    </rdf:Description>
+                                                  </rdf:rest>
+                                                </rdf:Description>
+                                              </swrl:arguments>
+                                            </swrl:BuiltinAtom>
+                                          </rdf:first>
+                                          <rdf:rest rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#nil"/>
+                                        </rdf:Description>
+                                      </rdf:rest>
+                                    </rdf:Description>
+                                  </rdf:rest>
+                                </rdf:Description>
+                              </rdf:rest>
+                            </rdf:Description>
+                          </rdf:rest>
+                        </rdf:Description>
+                      </rdf:rest>
+                    </rdf:Description>
+                  </rdf:rest>
+                </rdf:Description>
+              </rdf:rest>
+            </rdf:Description>
+          </rdf:rest>
+        </rdf:Description>
+      </rdf:rest>
+    </rdf:Description>
+  </swrl:body>
+  <swrl:head>
+    <rdf:Description>
+      <rdf:first>
+        <swrl:IndividualPropertyAtom>
+          <swrl:propertyPredicate rdf:resource="#occupiedDuring"/>
+          <swrl:argument1 rdf:resource="urn:swrl#r"/>
+          <swrl:argument2 rdf:resource="urn:swrl#s"/>
+        </swrl:IndividualPropertyAtom>
+      </rdf:first>
+      <rdf:rest rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#nil"/>
+    </rdf:Description>
+  </swrl:head>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#R2_preconditioning">
+  <rdf:type rdf:resource="http://www.w3.org/2003/11/swrl#Imp"/>
+  <swrl:body>
+    <rdf:Description>
+      <rdf:first>
+        <swrl:IndividualPropertyAtom>
+          <swrl:propertyPredicate rdf:resource="#occupiedDuring"/>
+          <swrl:argument1 rdf:resource="urn:swrl#r"/>
+          <swrl:argument2 rdf:resource="urn:swrl#s2"/>
+        </swrl:IndividualPropertyAtom>
+      </rdf:first>
+      <rdf:rest>
+        <rdf:Description>
+          <rdf:first>
+            <swrl:DatavaluedPropertyAtom>
+              <swrl:propertyPredicate rdf:resource="#slotDay"/>
+              <swrl:argument1 rdf:resource="urn:swrl#s2"/>
+              <swrl:argument2 rdf:resource="urn:swrl#d"/>
+            </swrl:DatavaluedPropertyAtom>
+          </rdf:first>
+          <rdf:rest>
+            <rdf:Description>
+              <rdf:first>
+                <swrl:DatavaluedPropertyAtom>
+                  <swrl:propertyPredicate rdf:resource="#slotStart"/>
+                  <swrl:argument1 rdf:resource="urn:swrl#s2"/>
+                  <swrl:argument2 rdf:resource="urn:swrl#m2"/>
+                </swrl:DatavaluedPropertyAtom>
+              </rdf:first>
+              <rdf:rest>
+                <rdf:Description>
+                  <rdf:first>
+                    <swrl:DatavaluedPropertyAtom>
+                      <swrl:propertyPredicate rdf:resource="#preconditioningMinutes"/>
+                      <swrl:argument1 rdf:resource="urn:swrl#r"/>
+                      <swrl:argument2 rdf:resource="urn:swrl#h"/>
+                    </swrl:DatavaluedPropertyAtom>
+                  </rdf:first>
+                  <rdf:rest>
+                    <rdf:Description>
+                      <rdf:first>
+                        <swrl:ClassAtom>
+                          <swrl:classPredicate rdf:resource="#TimeSlot"/>
+                          <swrl:argument1 rdf:resource="urn:swrl#s1"/>
+                        </swrl:ClassAtom>
+                      </rdf:first>
+                      <rdf:rest>
+                        <rdf:Description>
+                          <rdf:first>
+                            <swrl:DatavaluedPropertyAtom>
+                              <swrl:propertyPredicate rdf:resource="#slotDay"/>
+                              <swrl:argument1 rdf:resource="urn:swrl#s1"/>
+                              <swrl:argument2 rdf:resource="urn:swrl#d"/>
+                            </swrl:DatavaluedPropertyAtom>
+                          </rdf:first>
+                          <rdf:rest>
+                            <rdf:Description>
+                              <rdf:first>
+                                <swrl:DatavaluedPropertyAtom>
+                                  <swrl:propertyPredicate rdf:resource="#slotStart"/>
+                                  <swrl:argument1 rdf:resource="urn:swrl#s1"/>
+                                  <swrl:argument2 rdf:resource="urn:swrl#m1"/>
+                                </swrl:DatavaluedPropertyAtom>
+                              </rdf:first>
+                              <rdf:rest>
+                                <rdf:Description>
+                                  <rdf:first>
+                                    <swrl:BuiltinAtom>
+                                      <swrl:builtin rdf:resource="http://www.w3.org/2003/11/swrlb#lessThan"/>
+                                      <swrl:arguments>
+                                        <rdf:Description>
+                                          <rdf:first rdf:resource="urn:swrl#m1"/>
+                                          <rdf:rest>
+                                            <rdf:Description>
+                                              <rdf:first rdf:resource="urn:swrl#m2"/>
+                                              <rdf:rest rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#nil"/>
+                                            </rdf:Description>
+                                          </rdf:rest>
+                                        </rdf:Description>
+                                      </swrl:arguments>
+                                    </swrl:BuiltinAtom>
+                                  </rdf:first>
+                                  <rdf:rest>
+                                    <rdf:Description>
+                                      <rdf:first>
+                                        <swrl:BuiltinAtom>
+                                          <swrl:builtin rdf:resource="http://www.w3.org/2003/11/swrlb#subtract"/>
+                                          <swrl:arguments>
+                                            <rdf:Description>
+                                              <rdf:first rdf:resource="urn:swrl#x"/>
+                                              <rdf:rest>
+                                                <rdf:Description>
+                                                  <rdf:first rdf:resource="urn:swrl#m2"/>
+                                                  <rdf:rest>
+                                                    <rdf:Description>
+                                                      <rdf:first rdf:resource="urn:swrl#h"/>
+                                                      <rdf:rest rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#nil"/>
+                                                    </rdf:Description>
+                                                  </rdf:rest>
+                                                </rdf:Description>
+                                              </rdf:rest>
+                                            </rdf:Description>
+                                          </swrl:arguments>
+                                        </swrl:BuiltinAtom>
+                                      </rdf:first>
+                                      <rdf:rest>
+                                        <rdf:Description>
+                                          <rdf:first>
+                                            <swrl:BuiltinAtom>
+                                              <swrl:builtin rdf:resource="http://www.w3.org/2003/11/swrlb#greaterThanOrEqual"/>
+                                              <swrl:arguments>
+                                                <rdf:Description>
+                                                  <rdf:first rdf:resource="urn:swrl#m1"/>
+                                                  <rdf:rest>
+                                                    <rdf:Description>
+                                                      <rdf:first rdf:resource="urn:swrl#x"/>
+                                                      <rdf:rest rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#nil"/>
+                                                    </rdf:Description>
+                                                  </rdf:rest>
+                                                </rdf:Description>
+                                              </swrl:arguments>
+                                            </swrl:BuiltinAtom>
+                                          </rdf:first>
+                                          <rdf:rest rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#nil"/>
+                                        </rdf:Description>
+                                      </rdf:rest>
+                                    </rdf:Description>
+                                  </rdf:rest>
+                                </rdf:Description>
+                              </rdf:rest>
+                            </rdf:Description>
+                          </rdf:rest>
+                        </rdf:Description>
+                      </rdf:rest>
+                    </rdf:Description>
+                  </rdf:rest>
+                </rdf:Description>
+              </rdf:rest>
+            </rdf:Description>
+          </rdf:rest>
+        </rdf:Description>
+      </rdf:rest>
+    </rdf:Description>
+  </swrl:body>
+  <swrl:head>
+    <rdf:Description>
+      <rdf:first>
+        <swrl:IndividualPropertyAtom>
+          <swrl:propertyPredicate rdf:resource="#preconditioningDuring"/>
+          <swrl:argument1 rdf:resource="urn:swrl#r"/>
+          <swrl:argument2 rdf:resource="urn:swrl#s1"/>
+        </swrl:IndividualPropertyAtom>
+      </rdf:first>
+      <rdf:rest rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#nil"/>
+    </rdf:Description>
+  </swrl:head>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#R3_tariff_period">
+  <rdf:type rdf:resource="http://www.w3.org/2003/11/swrl#Imp"/>
+  <swrl:body>
+    <rdf:Description>
+      <rdf:first>
+        <swrl:ClassAtom>
+          <swrl:classPredicate rdf:resource="#TariffPeriod"/>
+          <swrl:argument1 rdf:resource="urn:swrl#p"/>
+        </swrl:ClassAtom>
+      </rdf:first>
+      <rdf:rest>
+        <rdf:Description>
+          <rdf:first>
+            <swrl:DatavaluedPropertyAtom>
+              <swrl:propertyPredicate rdf:resource="#periodStart"/>
+              <swrl:argument1 rdf:resource="urn:swrl#p"/>
+              <swrl:argument2 rdf:resource="urn:swrl#a"/>
+            </swrl:DatavaluedPropertyAtom>
+          </rdf:first>
+          <rdf:rest>
+            <rdf:Description>
+              <rdf:first>
+                <swrl:DatavaluedPropertyAtom>
+                  <swrl:propertyPredicate rdf:resource="#periodEnd"/>
+                  <swrl:argument1 rdf:resource="urn:swrl#p"/>
+                  <swrl:argument2 rdf:resource="urn:swrl#b"/>
+                </swrl:DatavaluedPropertyAtom>
+              </rdf:first>
+              <rdf:rest>
+                <rdf:Description>
+                  <rdf:first>
+                    <swrl:ClassAtom>
+                      <swrl:classPredicate rdf:resource="#TimeSlot"/>
+                      <swrl:argument1 rdf:resource="urn:swrl#s"/>
+                    </swrl:ClassAtom>
+                  </rdf:first>
+                  <rdf:rest>
+                    <rdf:Description>
+                      <rdf:first>
+                        <swrl:DatavaluedPropertyAtom>
+                          <swrl:propertyPredicate rdf:resource="#slotStart"/>
+                          <swrl:argument1 rdf:resource="urn:swrl#s"/>
+                          <swrl:argument2 rdf:resource="urn:swrl#m"/>
+                        </swrl:DatavaluedPropertyAtom>
+                      </rdf:first>
+                      <rdf:rest>
+                        <rdf:Description>
+                          <rdf:first>
+                            <swrl:BuiltinAtom>
+                              <swrl:builtin rdf:resource="http://www.w3.org/2003/11/swrlb#greaterThanOrEqual"/>
+                              <swrl:arguments>
+                                <rdf:Description>
+                                  <rdf:first rdf:resource="urn:swrl#m"/>
+                                  <rdf:rest>
+                                    <rdf:Description>
+                                      <rdf:first rdf:resource="urn:swrl#a"/>
+                                      <rdf:rest rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#nil"/>
+                                    </rdf:Description>
+                                  </rdf:rest>
+                                </rdf:Description>
+                              </swrl:arguments>
+                            </swrl:BuiltinAtom>
+                          </rdf:first>
+                          <rdf:rest>
+                            <rdf:Description>
+                              <rdf:first>
+                                <swrl:BuiltinAtom>
+                                  <swrl:builtin rdf:resource="http://www.w3.org/2003/11/swrlb#lessThan"/>
+                                  <swrl:arguments>
+                                    <rdf:Description>
+                                      <rdf:first rdf:resource="urn:swrl#m"/>
+                                      <rdf:rest>
+                                        <rdf:Description>
+                                          <rdf:first rdf:resource="urn:swrl#b"/>
+                                          <rdf:rest rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#nil"/>
+                                        </rdf:Description>
+                                      </rdf:rest>
+                                    </rdf:Description>
+                                  </swrl:arguments>
+                                </swrl:BuiltinAtom>
+                              </rdf:first>
+                              <rdf:rest rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#nil"/>
+                            </rdf:Description>
+                          </rdf:rest>
+                        </rdf:Description>
+                      </rdf:rest>
+                    </rdf:Description>
+                  </rdf:rest>
+                </rdf:Description>
+              </rdf:rest>
+            </rdf:Description>
+          </rdf:rest>
+        </rdf:Description>
+      </rdf:rest>
+    </rdf:Description>
+  </swrl:body>
+  <swrl:head>
+    <rdf:Description>
+      <rdf:first>
+        <swrl:IndividualPropertyAtom>
+          <swrl:propertyPredicate rdf:resource="#inTariffPeriod"/>
+          <swrl:argument1 rdf:resource="urn:swrl#s"/>
+          <swrl:argument2 rdf:resource="urn:swrl#p"/>
+        </swrl:IndividualPropertyAtom>
+      </rdf:first>
+      <rdf:rest rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#nil"/>
+    </rdf:Description>
+  </swrl:head>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#R4_peak_slot">
+  <rdf:type rdf:resource="http://www.w3.org/2003/11/swrl#Imp"/>
+  <swrl:body>
+    <rdf:Description>
+      <rdf:first>
+        <swrl:IndividualPropertyAtom>
+          <swrl:propertyPredicate rdf:resource="#inTariffPeriod"/>
+          <swrl:argument1 rdf:resource="urn:swrl#s"/>
+          <swrl:argument2 rdf:resource="urn:swrl#p"/>
+        </swrl:IndividualPropertyAtom>
+      </rdf:first>
+      <rdf:rest>
+        <rdf:Description>
+          <rdf:first>
+            <swrl:ClassAtom>
+              <swrl:classPredicate rdf:resource="#PeakPeriod"/>
+              <swrl:argument1 rdf:resource="urn:swrl#p"/>
+            </swrl:ClassAtom>
+          </rdf:first>
+          <rdf:rest rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#nil"/>
+        </rdf:Description>
+      </rdf:rest>
+    </rdf:Description>
+  </swrl:body>
+  <swrl:head>
+    <rdf:Description>
+      <rdf:first>
+        <swrl:ClassAtom>
+          <swrl:classPredicate rdf:resource="#PeakSlot"/>
+          <swrl:argument1 rdf:resource="urn:swrl#s"/>
+        </swrl:ClassAtom>
+      </rdf:first>
+      <rdf:rest rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#nil"/>
+    </rdf:Description>
+  </swrl:head>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#R5_ev_presence">
+  <rdf:type rdf:resource="http://www.w3.org/2003/11/swrl#Imp"/>
+  <swrl:body>
+    <rdf:Description>
+      <rdf:first>
+        <swrl:ClassAtom>
+          <swrl:classPredicate rdf:resource="#EVSession"/>
+          <swrl:argument1 rdf:resource="urn:swrl#v"/>
+        </swrl:ClassAtom>
+      </rdf:first>
+      <rdf:rest>
+        <rdf:Description>
+          <rdf:first>
+            <swrl:IndividualPropertyAtom>
+              <swrl:propertyPredicate rdf:resource="#usesCharger"/>
+              <swrl:argument1 rdf:resource="urn:swrl#v"/>
+              <swrl:argument2 rdf:resource="urn:swrl#c"/>
+            </swrl:IndividualPropertyAtom>
+          </rdf:first>
+          <rdf:rest>
+            <rdf:Description>
+              <rdf:first>
+                <swrl:DatavaluedPropertyAtom>
+                  <swrl:propertyPredicate rdf:resource="#onDay"/>
+                  <swrl:argument1 rdf:resource="urn:swrl#v"/>
+                  <swrl:argument2 rdf:resource="urn:swrl#d"/>
+                </swrl:DatavaluedPropertyAtom>
+              </rdf:first>
+              <rdf:rest>
+                <rdf:Description>
+                  <rdf:first>
+                    <swrl:DatavaluedPropertyAtom>
+                      <swrl:propertyPredicate rdf:resource="#startsAt"/>
+                      <swrl:argument1 rdf:resource="urn:swrl#v"/>
+                      <swrl:argument2 rdf:resource="urn:swrl#a"/>
+                    </swrl:DatavaluedPropertyAtom>
+                  </rdf:first>
+                  <rdf:rest>
+                    <rdf:Description>
+                      <rdf:first>
+                        <swrl:DatavaluedPropertyAtom>
+                          <swrl:propertyPredicate rdf:resource="#endsAt"/>
+                          <swrl:argument1 rdf:resource="urn:swrl#v"/>
+                          <swrl:argument2 rdf:resource="urn:swrl#b"/>
+                        </swrl:DatavaluedPropertyAtom>
+                      </rdf:first>
+                      <rdf:rest>
+                        <rdf:Description>
+                          <rdf:first>
+                            <swrl:ClassAtom>
+                              <swrl:classPredicate rdf:resource="#TimeSlot"/>
+                              <swrl:argument1 rdf:resource="urn:swrl#s"/>
+                            </swrl:ClassAtom>
+                          </rdf:first>
+                          <rdf:rest>
+                            <rdf:Description>
+                              <rdf:first>
+                                <swrl:DatavaluedPropertyAtom>
+                                  <swrl:propertyPredicate rdf:resource="#slotDay"/>
+                                  <swrl:argument1 rdf:resource="urn:swrl#s"/>
+                                  <swrl:argument2 rdf:resource="urn:swrl#d"/>
+                                </swrl:DatavaluedPropertyAtom>
+                              </rdf:first>
+                              <rdf:rest>
+                                <rdf:Description>
+                                  <rdf:first>
+                                    <swrl:DatavaluedPropertyAtom>
+                                      <swrl:propertyPredicate rdf:resource="#slotStart"/>
+                                      <swrl:argument1 rdf:resource="urn:swrl#s"/>
+                                      <swrl:argument2 rdf:resource="urn:swrl#m"/>
+                                    </swrl:DatavaluedPropertyAtom>
+                                  </rdf:first>
+                                  <rdf:rest>
+                                    <rdf:Description>
+                                      <rdf:first>
+                                        <swrl:BuiltinAtom>
+                                          <swrl:builtin rdf:resource="http://www.w3.org/2003/11/swrlb#greaterThanOrEqual"/>
+                                          <swrl:arguments>
+                                            <rdf:Description>
+                                              <rdf:first rdf:resource="urn:swrl#m"/>
+                                              <rdf:rest>
+                                                <rdf:Description>
+                                                  <rdf:first rdf:resource="urn:swrl#a"/>
+                                                  <rdf:rest rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#nil"/>
+                                                </rdf:Description>
+                                              </rdf:rest>
+                                            </rdf:Description>
+                                          </swrl:arguments>
+                                        </swrl:BuiltinAtom>
+                                      </rdf:first>
+                                      <rdf:rest>
+                                        <rdf:Description>
+                                          <rdf:first>
+                                            <swrl:BuiltinAtom>
+                                              <swrl:builtin rdf:resource="http://www.w3.org/2003/11/swrlb#lessThan"/>
+                                              <swrl:arguments>
+                                                <rdf:Description>
+                                                  <rdf:first rdf:resource="urn:swrl#m"/>
+                                                  <rdf:rest>
+                                                    <rdf:Description>
+                                                      <rdf:first rdf:resource="urn:swrl#b"/>
+                                                      <rdf:rest rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#nil"/>
+                                                    </rdf:Description>
+                                                  </rdf:rest>
+                                                </rdf:Description>
+                                              </swrl:arguments>
+                                            </swrl:BuiltinAtom>
+                                          </rdf:first>
+                                          <rdf:rest rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#nil"/>
+                                        </rdf:Description>
+                                      </rdf:rest>
+                                    </rdf:Description>
+                                  </rdf:rest>
+                                </rdf:Description>
+                              </rdf:rest>
+                            </rdf:Description>
+                          </rdf:rest>
+                        </rdf:Description>
+                      </rdf:rest>
+                    </rdf:Description>
+                  </rdf:rest>
+                </rdf:Description>
+              </rdf:rest>
+            </rdf:Description>
+          </rdf:rest>
+        </rdf:Description>
+      </rdf:rest>
+    </rdf:Description>
+  </swrl:body>
+  <swrl:head>
+    <rdf:Description>
+      <rdf:first>
+        <swrl:IndividualPropertyAtom>
+          <swrl:propertyPredicate rdf:resource="#evPresentDuring"/>
+          <swrl:argument1 rdf:resource="urn:swrl#c"/>
+          <swrl:argument2 rdf:resource="urn:swrl#s"/>
+        </swrl:IndividualPropertyAtom>
+      </rdf:first>
+      <rdf:rest rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#nil"/>
+    </rdf:Description>
+  </swrl:head>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#R6_critical_occupancy">
+  <rdf:type rdf:resource="http://www.w3.org/2003/11/swrl#Imp"/>
+  <swrl:body>
+    <rdf:Description>
+      <rdf:first>
+        <swrl:ClassAtom>
+          <swrl:classPredicate rdf:resource="#Exam"/>
+          <swrl:argument1 rdf:resource="urn:swrl#e"/>
+        </swrl:ClassAtom>
+      </rdf:first>
+      <rdf:rest>
+        <rdf:Description>
+          <rdf:first>
+            <swrl:IndividualPropertyAtom>
+              <swrl:propertyPredicate rdf:resource="#takesPlaceIn"/>
+              <swrl:argument1 rdf:resource="urn:swrl#e"/>
+              <swrl:argument2 rdf:resource="urn:swrl#r"/>
+            </swrl:IndividualPropertyAtom>
+          </rdf:first>
+          <rdf:rest>
+            <rdf:Description>
+              <rdf:first>
+                <swrl:DatavaluedPropertyAtom>
+                  <swrl:propertyPredicate rdf:resource="#onDay"/>
+                  <swrl:argument1 rdf:resource="urn:swrl#e"/>
+                  <swrl:argument2 rdf:resource="urn:swrl#d"/>
+                </swrl:DatavaluedPropertyAtom>
+              </rdf:first>
+              <rdf:rest>
+                <rdf:Description>
+                  <rdf:first>
+                    <swrl:DatavaluedPropertyAtom>
+                      <swrl:propertyPredicate rdf:resource="#startsAt"/>
+                      <swrl:argument1 rdf:resource="urn:swrl#e"/>
+                      <swrl:argument2 rdf:resource="urn:swrl#a"/>
+                    </swrl:DatavaluedPropertyAtom>
+                  </rdf:first>
+                  <rdf:rest>
+                    <rdf:Description>
+                      <rdf:first>
+                        <swrl:DatavaluedPropertyAtom>
+                          <swrl:propertyPredicate rdf:resource="#endsAt"/>
+                          <swrl:argument1 rdf:resource="urn:swrl#e"/>
+                          <swrl:argument2 rdf:resource="urn:swrl#b"/>
+                        </swrl:DatavaluedPropertyAtom>
+                      </rdf:first>
+                      <rdf:rest>
+                        <rdf:Description>
+                          <rdf:first>
+                            <swrl:ClassAtom>
+                              <swrl:classPredicate rdf:resource="#TimeSlot"/>
+                              <swrl:argument1 rdf:resource="urn:swrl#s"/>
+                            </swrl:ClassAtom>
+                          </rdf:first>
+                          <rdf:rest>
+                            <rdf:Description>
+                              <rdf:first>
+                                <swrl:DatavaluedPropertyAtom>
+                                  <swrl:propertyPredicate rdf:resource="#slotDay"/>
+                                  <swrl:argument1 rdf:resource="urn:swrl#s"/>
+                                  <swrl:argument2 rdf:resource="urn:swrl#d"/>
+                                </swrl:DatavaluedPropertyAtom>
+                              </rdf:first>
+                              <rdf:rest>
+                                <rdf:Description>
+                                  <rdf:first>
+                                    <swrl:DatavaluedPropertyAtom>
+                                      <swrl:propertyPredicate rdf:resource="#slotStart"/>
+                                      <swrl:argument1 rdf:resource="urn:swrl#s"/>
+                                      <swrl:argument2 rdf:resource="urn:swrl#m"/>
+                                    </swrl:DatavaluedPropertyAtom>
+                                  </rdf:first>
+                                  <rdf:rest>
+                                    <rdf:Description>
+                                      <rdf:first>
+                                        <swrl:BuiltinAtom>
+                                          <swrl:builtin rdf:resource="http://www.w3.org/2003/11/swrlb#greaterThanOrEqual"/>
+                                          <swrl:arguments>
+                                            <rdf:Description>
+                                              <rdf:first rdf:resource="urn:swrl#m"/>
+                                              <rdf:rest>
+                                                <rdf:Description>
+                                                  <rdf:first rdf:resource="urn:swrl#a"/>
+                                                  <rdf:rest rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#nil"/>
+                                                </rdf:Description>
+                                              </rdf:rest>
+                                            </rdf:Description>
+                                          </swrl:arguments>
+                                        </swrl:BuiltinAtom>
+                                      </rdf:first>
+                                      <rdf:rest>
+                                        <rdf:Description>
+                                          <rdf:first>
+                                            <swrl:BuiltinAtom>
+                                              <swrl:builtin rdf:resource="http://www.w3.org/2003/11/swrlb#lessThan"/>
+                                              <swrl:arguments>
+                                                <rdf:Description>
+                                                  <rdf:first rdf:resource="urn:swrl#m"/>
+                                                  <rdf:rest>
+                                                    <rdf:Description>
+                                                      <rdf:first rdf:resource="urn:swrl#b"/>
+                                                      <rdf:rest rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#nil"/>
+                                                    </rdf:Description>
+                                                  </rdf:rest>
+                                                </rdf:Description>
+                                              </swrl:arguments>
+                                            </swrl:BuiltinAtom>
+                                          </rdf:first>
+                                          <rdf:rest rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#nil"/>
+                                        </rdf:Description>
+                                      </rdf:rest>
+                                    </rdf:Description>
+                                  </rdf:rest>
+                                </rdf:Description>
+                              </rdf:rest>
+                            </rdf:Description>
+                          </rdf:rest>
+                        </rdf:Description>
+                      </rdf:rest>
+                    </rdf:Description>
+                  </rdf:rest>
+                </rdf:Description>
+              </rdf:rest>
+            </rdf:Description>
+          </rdf:rest>
+        </rdf:Description>
+      </rdf:rest>
+    </rdf:Description>
+  </swrl:body>
+  <swrl:head>
+    <rdf:Description>
+      <rdf:first>
+        <swrl:IndividualPropertyAtom>
+          <swrl:propertyPredicate rdf:resource="#criticalOccupancyDuring"/>
+          <swrl:argument1 rdf:resource="urn:swrl#r"/>
+          <swrl:argument2 rdf:resource="urn:swrl#s"/>
+        </swrl:IndividualPropertyAtom>
+      </rdf:first>
+      <rdf:rest rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#nil"/>
+    </rdf:Description>
+  </swrl:head>
+</owl:NamedIndividual>
+
+<swrl:Variable rdf:about="urn:swrl#e"/>
+
+<swrl:Variable rdf:about="urn:swrl#r"/>
+
+<swrl:Variable rdf:about="urn:swrl#d"/>
+
+<swrl:Variable rdf:about="urn:swrl#a"/>
+
+<swrl:Variable rdf:about="urn:swrl#b"/>
+
+<swrl:Variable rdf:about="urn:swrl#s"/>
+
+<swrl:Variable rdf:about="urn:swrl#m"/>
+
+<swrl:Variable rdf:about="urn:swrl#s2"/>
+
+<swrl:Variable rdf:about="urn:swrl#m2"/>
+
+<swrl:Variable rdf:about="urn:swrl#h"/>
+
+<swrl:Variable rdf:about="urn:swrl#s1"/>
+
+<swrl:Variable rdf:about="urn:swrl#m1"/>
+
+<swrl:Variable rdf:about="urn:swrl#x"/>
+
+<swrl:Variable rdf:about="urn:swrl#p"/>
+
+<swrl:Variable rdf:about="urn:swrl#v"/>
+
+<swrl:Variable rdf:about="urn:swrl#c"/>
+
+<owl:AllDisjointClasses>
+  <owl:members rdf:parseType="Collection">
+    <rdf:Description rdf:about="#OffPeakPeriod"/>
+    <rdf:Description rdf:about="#StandardPeriod"/>
+    <rdf:Description rdf:about="#PeakPeriod"/>
+  </owl:members>
+</owl:AllDisjointClasses>
+
+<owl:AllDisjointClasses>
+  <owl:members rdf:parseType="Collection">
+    <rdf:Description rdf:about="#Lecture"/>
+    <rdf:Description rdf:about="#Exam"/>
+    <rdf:Description rdf:about="#LabSession"/>
+    <rdf:Description rdf:about="#OfficeWork"/>
+  </owl:members>
+</owl:AllDisjointClasses>
+
+<owl:AllDisjointClasses>
+  <owl:members rdf:parseType="Collection">
+    <rdf:Description rdf:about="#HVACAgent"/>
+    <rdf:Description rdf:about="#LightingAgent"/>
+    <rdf:Description rdf:about="#EVChargerAgent"/>
+    <rdf:Description rdf:about="#EnergyAgent"/>
+  </owl:members>
+</owl:AllDisjointClasses>
+
+<owl:AllDisjointClasses>
+  <owl:members rdf:parseType="Collection">
+    <rdf:Description rdf:about="#Classroom"/>
+    <rdf:Description rdf:about="#Office"/>
+    <rdf:Description rdf:about="#Laboratory"/>
+    <rdf:Description rdf:about="#Amphitheatre"/>
+  </owl:members>
+</owl:AllDisjointClasses>
+
+
+</rdf:RDF>

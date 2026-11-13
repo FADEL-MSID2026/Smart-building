@@ -1,0 +1,567 @@
+{
+  "_comment": "ABox source data for the smart-building knowledge base. All numeric values are ILLUSTRATIVE orders of magnitude chosen so that the power cap binds at peak hours; calibrate them before drawing quantitative conclusions. Times are minutes since midnight; slots last 15 min.",
+  "slot_minutes": 15,
+  "days": [
+    "Mon",
+    "Tue"
+  ],
+  "season": "heating",
+  "building": {
+    "id": "campus-1",
+    "p_max_kw": 15.0,
+    "pv_peak_kw": 15.0,
+    "battery_capacity_kwh": 20.0,
+    "battery_power_kw": 5.0,
+    "design_t_out_c": 5.0,
+    "p_sub_kw": 12.0,
+    "kappa": 0.8,
+    "gamma": 0.05,
+    "battery_soc_min": 0.3,
+    "battery_soc_max": 0.9,
+    "battery_soc_initial": 0.5
+  },
+  "comfort_profiles": [
+    {
+      "id": "profile-classroom",
+      "applies_to": "Classroom",
+      "setpoint_occupied_c": 21.0,
+      "setpoint_unoccupied_c": 16.0,
+      "weight_occupied": 10.0,
+      "weight_preconditioning": 4.0,
+      "weight_unoccupied": 0.5,
+      "exam_weight_factor": 2.0,
+      "lux_target_occupied": 500.0
+    },
+    {
+      "id": "profile-office",
+      "applies_to": "Office",
+      "setpoint_occupied_c": 21.0,
+      "setpoint_unoccupied_c": 16.0,
+      "weight_occupied": 8.0,
+      "weight_preconditioning": 3.0,
+      "weight_unoccupied": 0.5,
+      "exam_weight_factor": 1.0,
+      "lux_target_occupied": 500.0
+    },
+    {
+      "id": "profile-laboratory",
+      "applies_to": "Laboratory",
+      "setpoint_occupied_c": 20.0,
+      "setpoint_unoccupied_c": 17.0,
+      "weight_occupied": 12.0,
+      "weight_preconditioning": 5.0,
+      "weight_unoccupied": 2.0,
+      "exam_weight_factor": 1.0,
+      "lux_target_occupied": 750.0
+    },
+    {
+      "id": "profile-amphitheatre",
+      "applies_to": "Amphitheatre",
+      "setpoint_occupied_c": 21.0,
+      "setpoint_unoccupied_c": 15.0,
+      "weight_occupied": 14.0,
+      "weight_preconditioning": 6.0,
+      "weight_unoccupied": 0.3,
+      "exam_weight_factor": 2.0,
+      "lux_target_occupied": 400.0
+    }
+  ],
+  "rooms": [
+    {
+      "id": "A101",
+      "bloc": "blocA",
+      "type": "Classroom",
+      "area_m2": 60,
+      "r_c_per_kw": 6.0,
+      "c_kwh_per_c": 1.5,
+      "hvac_eta": 3.0,
+      "hvac_p_max_kw": 4.0,
+      "lighting_p_max_kw": 0.6
+    },
+    {
+      "id": "A102",
+      "bloc": "blocA",
+      "type": "Classroom",
+      "area_m2": 60,
+      "r_c_per_kw": 6.0,
+      "c_kwh_per_c": 1.5,
+      "hvac_eta": 3.0,
+      "hvac_p_max_kw": 4.0,
+      "lighting_p_max_kw": 0.6
+    },
+    {
+      "id": "A103",
+      "bloc": "blocA",
+      "type": "Office",
+      "area_m2": 25,
+      "r_c_per_kw": 9.0,
+      "c_kwh_per_c": 0.8,
+      "hvac_eta": 3.0,
+      "hvac_p_max_kw": 2.0,
+      "lighting_p_max_kw": 0.3
+    },
+    {
+      "id": "A104",
+      "bloc": "blocA",
+      "type": "Laboratory",
+      "area_m2": 80,
+      "r_c_per_kw": 5.0,
+      "c_kwh_per_c": 2.0,
+      "hvac_eta": 2.8,
+      "hvac_p_max_kw": 5.0,
+      "lighting_p_max_kw": 0.9
+    },
+    {
+      "id": "B201",
+      "bloc": "blocB",
+      "type": "Classroom",
+      "area_m2": 60,
+      "r_c_per_kw": 6.0,
+      "c_kwh_per_c": 1.5,
+      "hvac_eta": 3.0,
+      "hvac_p_max_kw": 4.0,
+      "lighting_p_max_kw": 0.6
+    },
+    {
+      "id": "B202",
+      "bloc": "blocB",
+      "type": "Classroom",
+      "area_m2": 60,
+      "r_c_per_kw": 6.0,
+      "c_kwh_per_c": 1.5,
+      "hvac_eta": 3.0,
+      "hvac_p_max_kw": 4.0,
+      "lighting_p_max_kw": 0.6
+    },
+    {
+      "id": "B203",
+      "bloc": "blocB",
+      "type": "Office",
+      "area_m2": 25,
+      "r_c_per_kw": 9.0,
+      "c_kwh_per_c": 0.8,
+      "hvac_eta": 3.0,
+      "hvac_p_max_kw": 2.0,
+      "lighting_p_max_kw": 0.3
+    },
+    {
+      "id": "B204",
+      "bloc": "blocB",
+      "type": "Amphitheatre",
+      "area_m2": 200,
+      "r_c_per_kw": 2.5,
+      "c_kwh_per_c": 5.0,
+      "hvac_eta": 2.8,
+      "hvac_p_max_kw": 10.0,
+      "lighting_p_max_kw": 2.0
+    }
+  ],
+  "agents": [
+    {
+      "id": "hvac-A101",
+      "type": "HVACAgent",
+      "controls": "hvac-unit-A101",
+      "priority": 2
+    },
+    {
+      "id": "hvac-A102",
+      "type": "HVACAgent",
+      "controls": "hvac-unit-A102",
+      "priority": 2
+    },
+    {
+      "id": "hvac-A103",
+      "type": "HVACAgent",
+      "controls": "hvac-unit-A103",
+      "priority": 2
+    },
+    {
+      "id": "hvac-A104",
+      "type": "HVACAgent",
+      "controls": "hvac-unit-A104",
+      "priority": 2
+    },
+    {
+      "id": "hvac-B201",
+      "type": "HVACAgent",
+      "controls": "hvac-unit-B201",
+      "priority": 2
+    },
+    {
+      "id": "hvac-B202",
+      "type": "HVACAgent",
+      "controls": "hvac-unit-B202",
+      "priority": 2
+    },
+    {
+      "id": "hvac-B203",
+      "type": "HVACAgent",
+      "controls": "hvac-unit-B203",
+      "priority": 2
+    },
+    {
+      "id": "hvac-B204",
+      "type": "HVACAgent",
+      "controls": "hvac-unit-B204",
+      "priority": 2
+    },
+    {
+      "id": "light-A101",
+      "type": "LightingAgent",
+      "controls": "light-A101-fixture",
+      "priority": 3
+    },
+    {
+      "id": "light-A102",
+      "type": "LightingAgent",
+      "controls": "light-A102-fixture",
+      "priority": 3
+    },
+    {
+      "id": "light-A103",
+      "type": "LightingAgent",
+      "controls": "light-A103-fixture",
+      "priority": 3
+    },
+    {
+      "id": "light-A104",
+      "type": "LightingAgent",
+      "controls": "light-A104-fixture",
+      "priority": 3
+    },
+    {
+      "id": "light-B201",
+      "type": "LightingAgent",
+      "controls": "light-B201-fixture",
+      "priority": 3
+    },
+    {
+      "id": "light-B202",
+      "type": "LightingAgent",
+      "controls": "light-B202-fixture",
+      "priority": 3
+    },
+    {
+      "id": "light-B203",
+      "type": "LightingAgent",
+      "controls": "light-B203-fixture",
+      "priority": 3
+    },
+    {
+      "id": "light-B204",
+      "type": "LightingAgent",
+      "controls": "light-B204-fixture",
+      "priority": 3
+    },
+    {
+      "id": "ev-1",
+      "type": "EVChargerAgent",
+      "controls": "ev-charger-1",
+      "priority": 1
+    },
+    {
+      "id": "energy-1",
+      "type": "EnergyAgent",
+      "controls": "pv-array-1",
+      "priority": 4
+    }
+  ],
+  "ev_chargers": [
+    {
+      "id": "ev-charger-1",
+      "bloc": "parking",
+      "p_max_kw": 7.4
+    }
+  ],
+  "ev_sessions": [
+    {
+      "id": "ev-session-mon-1",
+      "charger": "ev-charger-1",
+      "day": "Mon",
+      "arrival": 510,
+      "departure": 750,
+      "energy_needed_kwh": 18.0
+    },
+    {
+      "id": "ev-session-mon-2",
+      "charger": "ev-charger-1",
+      "day": "Mon",
+      "arrival": 810,
+      "departure": 1050,
+      "energy_needed_kwh": 12.0
+    },
+    {
+      "id": "ev-session-tue-1",
+      "charger": "ev-charger-1",
+      "day": "Tue",
+      "arrival": 480,
+      "departure": 1020,
+      "energy_needed_kwh": 25.0
+    }
+  ],
+  "_tariff_comment": "Three-period time-of-use structure (off-peak / standard / peak). Prices in MAD/kWh are illustrative, not official ONEE values. Agents perceive the period price c(t); the REAL grid cost adds a curvature gamma and an overrun penalty kappa above the subscribed power (contract, see building).",
+  "tariff_periods": [
+    {
+      "id": "tariff-offpeak-night",
+      "kind": "OffPeakPeriod",
+      "start": 0,
+      "end": 420,
+      "base_price": 0.9
+    },
+    {
+      "id": "tariff-standard-day",
+      "kind": "StandardPeriod",
+      "start": 420,
+      "end": 1020,
+      "base_price": 1.2
+    },
+    {
+      "id": "tariff-peak-evening",
+      "kind": "PeakPeriod",
+      "start": 1020,
+      "end": 1320,
+      "base_price": 1.7
+    },
+    {
+      "id": "tariff-offpeak-late",
+      "kind": "OffPeakPeriod",
+      "start": 1320,
+      "end": 1440,
+      "base_price": 0.9
+    }
+  ],
+  "events": [
+    {
+      "id": "evt-mon-A101-1",
+      "room": "A101",
+      "day": "Mon",
+      "start": 510,
+      "end": 630,
+      "kind": "Lecture",
+      "label": "Systemes Multi-Agents",
+      "attendance": 35
+    },
+    {
+      "id": "evt-mon-A101-2",
+      "room": "A101",
+      "day": "Mon",
+      "start": 645,
+      "end": 765,
+      "kind": "Lecture",
+      "label": "IoT",
+      "attendance": 30
+    },
+    {
+      "id": "evt-mon-A101-3",
+      "room": "A101",
+      "day": "Mon",
+      "start": 840,
+      "end": 960,
+      "kind": "Lecture",
+      "label": "Machine Learning",
+      "attendance": 40
+    },
+    {
+      "id": "evt-mon-A102-1",
+      "room": "A102",
+      "day": "Mon",
+      "start": 510,
+      "end": 630,
+      "kind": "Lecture",
+      "label": "Reseaux",
+      "attendance": 28
+    },
+    {
+      "id": "evt-mon-A102-2",
+      "room": "A102",
+      "day": "Mon",
+      "start": 975,
+      "end": 1095,
+      "kind": "Lecture",
+      "label": "Bases de donnees",
+      "attendance": 32
+    },
+    {
+      "id": "evt-mon-A103-1",
+      "room": "A103",
+      "day": "Mon",
+      "start": 510,
+      "end": 750,
+      "kind": "OfficeWork",
+      "label": "Administration",
+      "attendance": 3
+    },
+    {
+      "id": "evt-mon-A103-2",
+      "room": "A103",
+      "day": "Mon",
+      "start": 840,
+      "end": 1080,
+      "kind": "OfficeWork",
+      "label": "Administration",
+      "attendance": 3
+    },
+    {
+      "id": "evt-mon-A104-1",
+      "room": "A104",
+      "day": "Mon",
+      "start": 540,
+      "end": 720,
+      "kind": "LabSession",
+      "label": "TP Systemes embarques",
+      "attendance": 20
+    },
+    {
+      "id": "evt-mon-A104-2",
+      "room": "A104",
+      "day": "Mon",
+      "start": 840,
+      "end": 1020,
+      "kind": "LabSession",
+      "label": "TP MQTT",
+      "attendance": 20
+    },
+    {
+      "id": "evt-mon-B201-1",
+      "room": "B201",
+      "day": "Mon",
+      "start": 510,
+      "end": 630,
+      "kind": "Lecture",
+      "label": "Theorie des jeux",
+      "attendance": 38
+    },
+    {
+      "id": "evt-mon-B201-2",
+      "room": "B201",
+      "day": "Mon",
+      "start": 1020,
+      "end": 1140,
+      "kind": "Lecture",
+      "label": "Cours du soir",
+      "attendance": 25
+    },
+    {
+      "id": "evt-mon-B202-1",
+      "room": "B202",
+      "day": "Mon",
+      "start": 645,
+      "end": 765,
+      "kind": "Exam",
+      "label": "Examen Optimisation",
+      "attendance": 45
+    },
+    {
+      "id": "evt-mon-B202-2",
+      "room": "B202",
+      "day": "Mon",
+      "start": 840,
+      "end": 960,
+      "kind": "Lecture",
+      "label": "Statistiques",
+      "attendance": 35
+    },
+    {
+      "id": "evt-mon-B203-1",
+      "room": "B203",
+      "day": "Mon",
+      "start": 510,
+      "end": 750,
+      "kind": "OfficeWork",
+      "label": "Scolarite",
+      "attendance": 2
+    },
+    {
+      "id": "evt-mon-B203-2",
+      "room": "B203",
+      "day": "Mon",
+      "start": 840,
+      "end": 1080,
+      "kind": "OfficeWork",
+      "label": "Scolarite",
+      "attendance": 2
+    },
+    {
+      "id": "evt-mon-B204-1",
+      "room": "B204",
+      "day": "Mon",
+      "start": 600,
+      "end": 720,
+      "kind": "Exam",
+      "label": "Examen Analyse",
+      "attendance": 150
+    },
+    {
+      "id": "evt-mon-B204-2",
+      "room": "B204",
+      "day": "Mon",
+      "start": 1020,
+      "end": 1140,
+      "kind": "Lecture",
+      "label": "Conference",
+      "attendance": 120
+    },
+    {
+      "id": "evt-tue-A101-1",
+      "room": "A101",
+      "day": "Tue",
+      "start": 480,
+      "end": 600,
+      "kind": "Lecture",
+      "label": "Algorithmique",
+      "attendance": 35
+    },
+    {
+      "id": "evt-tue-A102-1",
+      "room": "A102",
+      "day": "Tue",
+      "start": 600,
+      "end": 720,
+      "kind": "Lecture",
+      "label": "Securite",
+      "attendance": 30
+    },
+    {
+      "id": "evt-tue-A103-1",
+      "room": "A103",
+      "day": "Tue",
+      "start": 510,
+      "end": 1080,
+      "kind": "OfficeWork",
+      "label": "Administration",
+      "attendance": 3
+    },
+    {
+      "id": "evt-tue-A104-1",
+      "room": "A104",
+      "day": "Tue",
+      "start": 840,
+      "end": 1080,
+      "kind": "LabSession",
+      "label": "TP Energie",
+      "attendance": 18
+    },
+    {
+      "id": "evt-tue-B201-1",
+      "room": "B201",
+      "day": "Tue",
+      "start": 1020,
+      "end": 1200,
+      "kind": "Exam",
+      "label": "Examen du soir",
+      "attendance": 40
+    },
+    {
+      "id": "evt-tue-B204-1",
+      "room": "B204",
+      "day": "Tue",
+      "start": 540,
+      "end": 720,
+      "kind": "Lecture",
+      "label": "Amphi commun",
+      "attendance": 180
+    }
+  ],
+  "_revision_2026_11_12": "p_max_kw 40 -> 15: with 40 kW the coupling constraint was never active (prototype journal, signal 1). design_t_out_c added: heating design outdoor temperature used to derive per-room pre-conditioning horizons (rule R2, revision).",
+  "_revision_2026_11_13": "Model change (decision A1, modelling doc): congestion_coeff removed; contract added (p_sub_kw, kappa, gamma); battery SOC bounds added (decision A3). p_max_kw / p_sub_kw are provisional and will be calibrated once, before any comparison, with the sole criterion stated in HYPOTHESES.md."
+}

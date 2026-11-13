@@ -50,3 +50,27 @@ Ce fichier ne se modifie pas après les calculs. Les résultats seront comparés
 
 - Aucun paramètre ne sera ajusté après avoir vu les résultats des comparaisons. Les seules exceptions sont les corrections de bogues, journalisées avec le commit correspondant.
 - Les seuils ci-dessus ne seront pas modifiés. Une hypothèse réfutée sera rapportée comme réfutée.
+
+---
+
+## Révision R1 (2026-11-13, avant toute comparaison entre scénarios ou topologies)
+
+**Ce qui change.** La définition de la *convergence durable* de S3. Les seuils de H2a, H2b et H2c ne changent pas.
+
+**Définition d'origine** (conservée ci-dessus) : max|πᵢ − π*|/π* ≤ 1 % et |Σℓ| ≤ 1 % de P_max.
+
+**Définition révisée** : Σᵢ|pᵢ − pᵢ*| ≤ 1 % de max(P*, 1 kW), où p* est l'allocation de S4, **et** l'équilibre est atteint, c'est-à-dire :
+
+- soit |Σℓ| ≤ 1 % de P_max ;
+- soit Σℓ < 0 avec un prix nul (surplus local inutilisé, complémentarité KKT).
+
+Le tout est maintenu pendant 50 itérations.
+
+**Pourquoi.** Le prix d'équilibre **n'est pas unique** quand personne ne veut consommer sur une plage de prix (soirée, salles vides) : tout prix de [0, c] est alors optimal pour la même allocation. Le critère sur le prix déclarait donc « non convergés » des créneaux où l'allocation optimale était atteinte. Ce défaut a été trouvé en vérifiant le code sur une journée (lundi, graine 0 ; `docs/journal.md`). Le critère révisé porte sur l'allocation, qui est unique (utilités strictement concaves). L'erreur de prix reste rapportée à titre descriptif.
+
+**Ce qui a été vu avant cette révision** (déclaré) : sur cette journée de vérification, 94 créneaux sur 96 convergent durablement sur chaque topologie. Les médianes sont de 236 itérations (anneau), 38 (maillage) et 32 (complet), pour N = 18 nœuds et sans perte. Ces chiffres ne sont pas des résultats de H2a : une seule journée, une seule graine, une seule taille. Ils restent néanmoins connus des auteurs au moment des expériences.
+
+**Corrections de modèle associées** (bogues ou incohérences de modèle, pas des ajustements aux résultats) :
+
+1. **S2.** La facture partagée est le coût **incrémental** causé par les consommateurs, Bill(P) − Bill(0), au lieu de Bill(P). Sinon, la nuit, le premier watt consommé héritait de toute la charge de la batterie, et le test de déviation trouvait des profils non certifiés (gain de 4,86).
+2. **S3.** Les prix sont projetés sur π ≥ 0 (faisabilité duale). Sans cette projection, les prix devenaient négatifs en cas de surplus PV ou batterie.
