@@ -1,0 +1,31 @@
+{
+  "_note": "EXPLORATORY, post hoc (written after the E1/E4 results)",
+  "A_E1": {
+    "cap_binding": {
+      "n": 25,
+      "norm_loss_worst_median": 3.5822729358343444,
+      "norm_loss_best_median": 0.08906886279378179,
+      "share_s2worst_below_s1": 0.72,
+      "share_s2best_below_s1": 0.0,
+      "share_multiple_gne": 0.88
+    },
+    "cap_not_binding": {
+      "n": 2,
+      "norm_loss_worst_median": 0.7426901849669543,
+      "norm_loss_best_median": 0.7426901849265947,
+      "share_s2worst_below_s1": 0.5,
+      "share_s2best_below_s1": 0.5,
+      "share_multiple_gne": 0.0
+    }
+  },
+  "B_E4": {
+    "none": {
+      "dh_first_hour_mean": 2.935526933064314,
+      "dh_rest_mean": 2.8685504236146557
+    },
+    "full": {
+      "dh_first_hour_mean": 20.657524106135366,
+      "dh_rest_mean": 4.461131064499387
+    }
+  }
+}

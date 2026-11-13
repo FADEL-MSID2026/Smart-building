@@ -37,7 +37,7 @@ class S3Config:
     loss: float = 0.0
     loss_mode: str = "wait"
     graph_seed: int = 7
-    engine: str = "memory"           # "memory" (experiments) or "mqtt" (real broker, demonstration)
+    engine: str = "memory"           # "memory" (reference), "fast" (vectorised, validated) or "mqtt" (broker)
     broker: object | None = None     # smas.comm.runtime.BrokerConfig when engine == "mqtt"
 
 
@@ -110,8 +110,13 @@ def decide(pb: SlotProblem, strategy: str, s3: S3Config, graph: np.ndarray | Non
                    "iterations": max(out.iterations.values()), "durable": out.stopped_by_monitor}
     if strategy == "S3":
         opt = solve_optimum(pb)                       # measurement only (never seen by the agents)
-        run = run_consensus(pb, graph, opt.price, gamma0=s3.gamma0, k_max=s3.k_max, loss=s3.loss,
-                            loss_mode=s3.loss_mode, seed=seed, p_star=opt.p)
+        if s3.engine == "fast":
+            from .consensus_fast import run_consensus_fast
+            run = run_consensus_fast(pb, graph, opt.price, opt.p, gamma0=s3.gamma0, k_max=s3.k_max,
+                                     loss=s3.loss, loss_mode=s3.loss_mode, seed=seed)
+        else:
+            run = run_consensus(pb, graph, opt.price, gamma0=s3.gamma0, k_max=s3.k_max, loss=s3.loss,
+                                loss_mode=s3.loss_mode, seed=seed, p_star=opt.p)
         p = np.clip(run.p, pb.p_min(), pb.p_max())
         breaker = p.sum() > pb.load_cap + 1e-9
         if breaker:                                   # physical protection if the negotiation ended off-balance

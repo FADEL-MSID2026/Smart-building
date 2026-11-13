@@ -76,3 +76,12 @@ Les 7 créneaux marqués « disjoncteur » en S3 dans les deux moteurs correspon
 | E3 | H2b, H2c | N = 18 (le bâtiment), pertes de 0 % et 10 %, modes « valeur périmée » et « attente », 10 graines de pertes |
 | E4 | H3, H3-abl | Boucle fermée S3 (maillage), quatre variantes d'ablation, 2 jours × 10 graines d'occupation |
 | E5 | H4 | Indice de Jain de S3 sur les salles réellement occupées, mêmes exécutions que E4 |
+
+## 2026-11-13 : campagne E1–E5 (voir RESULTATS.md)
+
+- **Arrêt de la première exécution.** `price_of_anarchy` a refusé un rapport dont le dénominateur W(S2) est ≤ 0 (3 créneaux du matin). Ces créneaux sont enregistrés comme « PoA non défini » ; la médiane de H1 est calculée sur les créneaux définis et le nombre d'exclusions est publié. Aucun seuil n'a été changé.
+- **Moteur de consensus vectorisé** (`smas/consensus_fast.py`). Il est validé contre le moteur de référence : prix à 10⁻⁹ près, mêmes itérations de convergence durable, mêmes trajectoires avec pertes (même ordre de tirages). La chaîne de validation est donc complète : MQTT = référence (au bit près), et référence = vectorisé (10⁻⁹). Il est 5 fois plus rapide.
+- **Analyses a posteriori** (`experiments/posthoc.py`), étiquetées exploratoires dans tous les documents :
+  - (A) l'inefficacité de S2 vient de la sélection d'équilibre sous plafond partagé ;
+  - (B) l'inconfort de la base de connaissances est concentré dans la première heure d'occupation (décision myope).
+- **Macros LaTeX.** La première version produisait 126 noms de commandes contenant des chiffres, invalides en LaTeX. Les chiffres sont maintenant écrits en lettres, et les macros compilent sous `pdflatex`.
