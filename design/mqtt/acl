@@ -1,0 +1,51 @@
+# ACL Mosquitto -- principe du moindre privilege.
+# %u = nom d'utilisateur MQTT = identifiant de l'agent ou du capteur.
+# Un agent ne peut ecrire QUE sur ses propres topics : il ne peut ni usurper
+# le prix d'un voisin, ni publier le statut d'un autre (attaque discutee en section Discussion).
+
+# ---------- Regles communes a tous les clients authentifies (patterns) ----------
+pattern write sma/agent/%u/statut
+pattern write sma/consensus/+/lambda/%u
+pattern write sma/consensus/+/decision/%u
+pattern write sma/nash/+/tour/%u
+pattern write sma/central/+/demande/%u
+pattern read  sma/agent/+/statut
+pattern read  sma/consensus/#
+pattern read  sma/nash/#
+pattern read  sma/central/+/allocation
+pattern read  sma/kb/#
+pattern read  sma/run/#
+
+# ---------- Agents de salle : lecture des capteurs, ecriture des commandes ----------
+# (le lien agent <-> salle vient de la base de connaissances ; une regle par agent est generee
+#  par scripts/gen_acl.py a partir de l'ontologie, par ex. :)
+user hvac-101
+topic read  campus/blocA/salle101/capteur/#
+topic write campus/blocA/salle101/actionneur/chauffage/cmd
+topic read  campus/blocA/salle101/actionneur/chauffage/etat
+
+# ---------- Capteurs et actionneurs ----------
+user sensor-101-t
+topic write campus/blocA/salle101/capteur/temperature
+
+user act-101-chauffage
+topic read  campus/blocA/salle101/actionneur/chauffage/cmd
+topic write campus/blocA/salle101/actionneur/chauffage/etat
+
+# ---------- Roles d'infrastructure ----------
+user energy-agent
+topic write campus/energie/#
+topic read  campus/+/+/actionneur/+/etat
+topic write sma/consensus/+/restart
+
+user kb-service
+topic write sma/kb/#
+
+user simulator
+topic write sma/run/#
+topic readwrite sma/metrics/#
+topic write sma/nash/+/certificat
+
+user coordinator
+topic read  sma/central/+/demande/+
+topic write sma/central/+/allocation

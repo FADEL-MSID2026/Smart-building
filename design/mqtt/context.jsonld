@@ -1,0 +1,40 @@
+{
+  "@context": {
+    "@version": 1.1,
+    "sosa": "http://www.w3.org/ns/sosa/",
+    "saref": "https://saref.etsi.org/core/",
+    "s4bldg": "https://saref.etsi.org/saref4bldg/",
+    "qudt": "http://qudt.org/schema/qudt/",
+    "unit": "http://qudt.org/vocab/unit/",
+    "prov": "http://www.w3.org/ns/prov#",
+    "xsd": "http://www.w3.org/2001/XMLSchema#",
+    "sb": "https://example.org/smart-building-mas/ontology#",
+
+    "msg_id": {"@id": "@id", "@type": "@id"},
+    "type": "@type",
+    "observation": "sosa:Observation",
+    "command": "saref:Command",
+    "state": "saref:State",
+    "status": "sb:AgentStatus",
+    "consensus": "sb:ConsensusMessage",
+    "control": "sb:ControlMessage",
+    "decision": "sb:Decision",
+    "kb": "sb:KnowledgeUpdate",
+    "metric": "sb:Metric",
+
+    "ts": {"@id": "sosa:resultTime", "@type": "xsd:dateTime"},
+    "source": {"@id": "prov:wasAttributedTo", "@type": "@vocab"},
+    "valeur": {"@id": "sosa:hasSimpleResult"},
+    "unite": {"@id": "qudt:unit", "@type": "@id"},
+    "run_id": {"@id": "sb:runId", "@type": "xsd:string"},
+    "cycle": {"@id": "sb:cycle", "@type": "xsd:integer"},
+    "iter": {"@id": "sb:iteration", "@type": "xsd:integer"},
+    "valid_until": {"@id": "sb:validUntil", "@type": "xsd:dateTime"},
+    "mode": {"@id": "sb:mode"},
+    "pi": {"@id": "sb:localPrice", "@type": "xsd:double"},
+    "z": {"@id": "sb:excessEstimate", "@type": "xsd:double"},
+    "deg": {"@id": "sb:degree", "@type": "xsd:integer"},
+    "etat": {"@id": "sb:status"},
+    "degre": {"@id": "sb:degree", "@type": "xsd:integer"}
+  }
+}
