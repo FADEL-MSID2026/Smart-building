@@ -4,46 +4,191 @@
   "title": "Message SMA batiment intelligent",
   "description": "Enveloppe commune a tous les messages MQTT. Les cles ts, source, valeur et unite reprennent l'exemple de l'enonce ; les autres servent a la deduplication, a l'isolement des runs et a l'indexation (cycle, iteration).",
   "type": "object",
-  "required": ["msg_id", "ts", "source", "run_id", "type", "valeur"],
+  "required": [
+    "msg_id",
+    "ts",
+    "source",
+    "run_id",
+    "type",
+    "valeur"
+  ],
   "additionalProperties": false,
   "properties": {
-    "@context": {"type": "string", "description": "IRI ou chemin du context.jsonld"},
-    "msg_id": {"type": "string", "format": "uuid"},
-    "ts": {"type": "string", "format": "date-time"},
-    "source": {"type": "string", "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$"},
-    "run_id": {"type": "string", "minLength": 4},
-    "type": {"enum": ["observation", "command", "state", "status", "consensus", "control", "decision", "kb", "metric"]},
+    "@context": {
+      "type": "string",
+      "description": "IRI ou chemin du context.jsonld"
+    },
+    "msg_id": {
+      "type": "string",
+      "format": "uuid"
+    },
+    "ts": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "source": {
+      "type": "string",
+      "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$"
+    },
+    "run_id": {
+      "type": "string",
+      "minLength": 4
+    },
+    "type": {
+      "enum": [
+        "command",
+        "consensus",
+        "control",
+        "decision",
+        "kb",
+        "metric",
+        "observation",
+        "state",
+        "status"
+      ]
+    },
     "valeur": {},
-    "unite": {"type": "string", "pattern": "^unit:[A-Za-z0-9_\\-]+$"},
-    "cycle": {"type": "integer", "minimum": 0},
-    "iter": {"type": "integer", "minimum": 0},
-    "valid_until": {"type": "string", "format": "date-time"},
-    "mode": {"enum": ["nominal", "fallback", "safe_default"]}
+    "unite": {
+      "type": "string",
+      "pattern": "^unit:[A-Za-z0-9_\\-]+$"
+    },
+    "cycle": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "iter": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "valid_until": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "mode": {
+      "enum": [
+        "nominal",
+        "fallback",
+        "safe_default"
+      ]
+    }
   },
   "allOf": [
     {
-      "if": {"properties": {"type": {"const": "observation"}}},
-      "then": {"required": ["unite"], "properties": {"valeur": {"type": "number"}}}
-    },
-    {
-      "if": {"properties": {"type": {"const": "command"}}},
-      "then": {"required": ["unite", "cycle", "valid_until"], "properties": {"valeur": {"type": "number", "minimum": 0}}}
-    },
-    {
-      "if": {"properties": {"type": {"const": "status"}}},
+      "if": {
+        "properties": {
+          "type": {
+            "const": "observation"
+          }
+        }
+      },
       "then": {
-        "properties": {"valeur": {"type": "object", "required": ["etat"],
-          "properties": {"etat": {"enum": ["online", "offline", "degraded"]}, "degre": {"type": "integer", "minimum": 0}},
-          "additionalProperties": false}}
+        "required": [
+          "unite"
+        ],
+        "properties": {
+          "valeur": {
+            "type": "number"
+          }
+        }
       }
     },
     {
-      "if": {"properties": {"type": {"const": "consensus"}}},
+      "if": {
+        "properties": {
+          "type": {
+            "const": "command"
+          }
+        }
+      },
       "then": {
-        "required": ["cycle", "iter"],
-        "properties": {"valeur": {"type": "object", "required": ["pi", "z", "deg"],
-          "properties": {"pi": {"type": "number"}, "z": {"type": "number"}, "deg": {"type": "integer", "minimum": 1}},
-          "additionalProperties": false}}
+        "required": [
+          "unite",
+          "cycle",
+          "valid_until"
+        ],
+        "properties": {
+          "valeur": {
+            "type": "number",
+            "minimum": 0
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "type": {
+            "const": "status"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "valeur": {
+            "type": "object",
+            "required": [
+              "etat"
+            ],
+            "properties": {
+              "etat": {
+                "enum": [
+                  "online",
+                  "offline",
+                  "degraded"
+                ]
+              },
+              "degre": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "voisins": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              }
+            },
+            "additionalProperties": false
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "type": {
+            "const": "consensus"
+          }
+        }
+      },
+      "then": {
+        "required": [
+          "cycle",
+          "iter"
+        ],
+        "properties": {
+          "valeur": {
+            "type": "object",
+            "required": [
+              "pi",
+              "z",
+              "deg"
+            ],
+            "properties": {
+              "pi": {
+                "type": "number"
+              },
+              "z": {
+                "type": "number"
+              },
+              "deg": {
+                "type": "integer",
+                "minimum": 1
+              }
+            },
+            "additionalProperties": false
+          }
+        }
       }
     }
   ]

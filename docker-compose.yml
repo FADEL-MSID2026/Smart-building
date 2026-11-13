@@ -1,0 +1,18 @@
+# Broker MQTT du projet (configuration de production : authentification + ACL).
+#   1. Générer le fichier de mots de passe (une fois) :
+#        docker compose run --rm mosquitto sh /mosquitto/config/gen_passwd.sh <mot-de-passe>
+#   2. Lancer :  docker compose up -d
+#   3. Démonstration : python scripts/run_day.py --strategy S3 --engine mqtt --password <mot-de-passe>
+services:
+  mosquitto:
+    image: eclipse-mosquitto:2.0.18
+    ports:
+      - "127.0.0.1:1883:1883"
+    volumes:
+      - ./design/mqtt/mosquitto.docker.conf:/mosquitto/config/mosquitto.conf:ro
+      - ./design/mqtt/acl:/mosquitto/config/acl:ro
+      - ./design/mqtt/gen_passwd.sh:/mosquitto/config/gen_passwd.sh:ro
+      - mosquitto-config:/mosquitto/data
+    restart: unless-stopped
+volumes:
+  mosquitto-config:

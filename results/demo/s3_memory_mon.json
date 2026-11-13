@@ -1,0 +1,29 @@
+{
+  "strategy": "S3",
+  "engine": "memory",
+  "day": "Mon",
+  "seed": 0,
+  "wall_time_s": 2.3,
+  "welfare": 153914.12,
+  "peak_import_kw": 15.0,
+  "slots_over_p_sub": 14,
+  "breaker_slots": 7,
+  "discomfort_degree_hours": 21.6,
+  "ev_unserved_kwh": 0.0,
+  "battery_soc_start_end": [
+    0.5,
+    0.5
+  ],
+  "rule_trace": {
+    "comfort:unoccupied": 525,
+    "comfort:preconditioning": 67,
+    "comfort:occupied": 160,
+    "comfort:critical": 16,
+    "R10_ev_urgency": 32,
+    "R8_battery_charge_offpeak": 11,
+    "R9_battery_idle": 75,
+    "R7_battery_discharge_peak": 10
+  },
+  "s3_iterations_median": 87.0,
+  "s3_slots_durable": 94
+}

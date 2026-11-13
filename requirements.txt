@@ -1,0 +1,7 @@
+numpy>=1.26
+scipy>=1.11
+matplotlib>=3.8
+owlready2==0.47
+paho-mqtt>=2.0,<3
+jsonschema>=4.20
+pytest>=8

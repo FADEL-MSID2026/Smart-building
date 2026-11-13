@@ -47,7 +47,7 @@ TOPIC_RE = re.compile(
     rf"|campus/{SEG}/{SEG}/actionneur/(?:chauffage|eclairage|borne)/(?:cmd|etat)"
     rf"|campus/energie/(?:pv|batterie|reseau)/mesure/(?:puissance|soc)"
     rf"|sma/agent/{ID}/statut"
-    rf"|sma/consensus/{CYCLE}/(?:lambda/{ID}|decision/{ID}|restart)"
+    rf"|sma/consensus/{CYCLE}/(?:lambda/{ID}|decision/{ID}|restart|stop)"
     rf"|sma/nash/{CYCLE}/(?:tour/{ID}|certificat)"
     rf"|sma/central/{CYCLE}/(?:demande/{ID}|allocation)"
     r"|sma/kb/(?:tarif|occupation|contrat)"

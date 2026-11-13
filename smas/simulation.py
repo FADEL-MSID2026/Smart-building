@@ -37,6 +37,8 @@ class S3Config:
     loss: float = 0.0
     loss_mode: str = "wait"
     graph_seed: int = 7
+    engine: str = "memory"           # "memory" (experiments) or "mqtt" (real broker, demonstration)
+    broker: object | None = None     # smas.comm.runtime.BrokerConfig when engine == "mqtt"
 
 
 @dataclass
@@ -95,10 +97,21 @@ def decide(pb: SlotProblem, strategy: str, s3: S3Config, graph: np.ndarray | Non
         worst = min(runs, key=lambda r: pb.welfare(r.p))
         return worst.p, {"breaker": False, "price": float("nan"),
                          "nash_max_gain": max(r.max_gain for r in runs)}
+    if strategy == "S3" and s3.engine == "mqtt":
+        from .comm.runtime import run_cycle_mqtt
+        out = run_cycle_mqtt(pb, graph, cycle=int(pb.meta.get("minute", 0)) // 15, broker=s3.broker,
+                             gamma0=s3.gamma0, k_max=s3.k_max, run_id=pb.meta.get("run_id"))
+        p = np.clip(np.array([out.p[i] for i in pb.ids]), pb.p_min(), pb.p_max())
+        breaker = p.sum() > pb.load_cap + 1e-9
+        if breaker:
+            flex = p - pb.p_min()
+            p = pb.p_min() + flex * (pb.load_cap - pb.p_min().sum()) / max(flex.sum(), 1e-12)
+        return p, {"breaker": breaker, "price": float(np.mean(list(out.pi.values()))),
+                   "iterations": max(out.iterations.values()), "durable": out.stopped_by_monitor}
     if strategy == "S3":
-        pi_star = solve_optimum(pb).price            # measurement only
-        run = run_consensus(pb, graph, pi_star, gamma0=s3.gamma0, k_max=s3.k_max, loss=s3.loss,
-                            loss_mode=s3.loss_mode, seed=seed)
+        opt = solve_optimum(pb)                       # measurement only (never seen by the agents)
+        run = run_consensus(pb, graph, opt.price, gamma0=s3.gamma0, k_max=s3.k_max, loss=s3.loss,
+                            loss_mode=s3.loss_mode, seed=seed, p_star=opt.p)
         p = np.clip(run.p, pb.p_min(), pb.p_max())
         breaker = p.sum() > pb.load_cap + 1e-9
         if breaker:                                   # physical protection if the negotiation ended off-balance
@@ -126,6 +139,7 @@ def simulate_day(provider: ParameterProvider, strategy: str, day: str = "Mon", s
     rooms = [a.room_id for a in hvacs]
     graph = make_graph(s3.topology, len(consumers) + 1, seed=s3.graph_seed) if strategy == "S3" else None
 
+    run_id = f"run-{day.lower()}-{strategy.lower()}-s{seed}-{np.random.default_rng().integers(1 << 30):x}"
     rng = np.random.default_rng(seed)
     room_types = {r: base.room_physics(r).room_type for r in rooms}
     occ = true_occupancy(base.events(day), room_types, day, slot_min, rng, noise)
@@ -146,7 +160,7 @@ def simulate_day(provider: ParameterProvider, strategy: str, day: str = "Mon", s
         utils = [a.utility(provider, ctx) for a in consumers]
         L = energy.local_supply(provider, ctx)
         pb = SlotProblem(ids, utils, cost, provider.tariff(day, ctx.minute).price, L,
-                         meta={"minute": ctx.minute, "temps": temps[k].copy()})
+                         meta={"minute": ctx.minute, "temps": temps[k].copy(), "run_id": run_id})
         p, info = decide(pb, strategy, s3, graph, nash_orders, seed=seed * 1000 + k)
         for a, x in zip(consumers, p):
             a.apply(float(x), ctx)

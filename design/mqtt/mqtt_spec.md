@@ -22,7 +22,7 @@ physique     = "campus/", bloc, "/", salle, "/", ( capteur | actionneur )
 capteur      = "capteur/", grandeur ;
 actionneur   = "actionneur/", equipement, "/", ( "cmd" | "etat" ) ;
 agents       = "sma/agent/", id, "/statut"
-             | "sma/consensus/", cycle, "/", ( "lambda/", id | "decision/", id | "restart" )
+             | "sma/consensus/", cycle, "/", ( "lambda/", id | "decision/", id | "restart" | "stop" )
              | "sma/nash/", cycle, "/", ( "tour/", id | "certificat" )
              | "sma/central/", cycle, "/", ( "demande/", id | "allocation" )
              | "sma/kb/", predicat
@@ -65,6 +65,7 @@ La version complète, avec une justification par ligne, est dans `topics.csv`. R
 | `sma/agent/{id}/statut` | agent, et broker (LWT) | 1 | oui | Présence des agents, y compris pour un abonné tardif. Filtrée par `run_id` et par `ts` (T6). |
 | `sma/consensus/{cycle}/lambda/{id}` | agent | 1 | **non** | Chaque itération compte pour l'invariant Σz = Σℓ. Retenue, une valeur d'un ancien cycle polluerait le suivant. |
 | `sma/consensus/{cycle}/restart` | EnergyAgent | 1 | non | Tous les agents doivent redémarrer sur la même topologie. |
+| `sma/consensus/{cycle}/stop` | EnergyAgent | 1 | non | Arrêt commun à l'itération `stop_at`. Ajouté à l'étape 5 : un agent ne peut pas décider seul de s'arrêter, sinon ses voisins l'attendent indéfiniment. L'EnergyAgent observe l'excès exact grâce à l'invariant Σz = Σℓ. |
 | `sma/consensus/{cycle}/decision/{id}` | agent | 1 | oui | Résultat consultable, écrasé au cycle suivant. |
 | `sma/nash/{cycle}/tour/{id}` | agent (S2) | 1 | non | La part de facture dépend de P : chaque coup doit être reçu. |
 | `sma/central/{cycle}/…` | agents, coordinateur (S4) | 1 | allocation : oui | Référence centrale. |

@@ -29,3 +29,32 @@ Le plafond P_max = 15 kW est actif à l'ouverture (7 h–8 h : pré-chauffage si
 | (c) Plafond actif | 30–31 (π* = 23 et 16 MAD/kWh) | convergence lente, non durable en 3000 itérations | comportement réel, rapporté comme « plafonné » |
 
 *Après correction* : 94/96 sur chaque topologie. Médianes sans perte, N = 18 : anneau 236, maillage 38, complet 32 itérations. Ces diagnostics sont déclarés dans HYPOTHESES.md (R1).
+
+## 2026-11-13 : couche MQTT (S3 sur broker réel)
+
+- **Équivalence.** Le runtime MQTT réutilise `ConsensusNode`, et les poids de Metropolis sont calculés localement par la même fonction (`local_weights`) dans les deux moteurs. Sur 120 itérations d'un créneau réel (08:45, P_sous dépassé), les prix MQTT sont **identiques au bit près** à ceux du moteur en mémoire, sur l'anneau et sur le graphe complet. Conséquence : les expériences de l'étape 6 peuvent utiliser le moteur en mémoire. Seul le temps de communication diffère.
+- **Latence.** Une première version mettait environ 165 ms par itération. Deux causes : l'algorithme de Nagle combiné aux ACK retardés (≈ 40 ms par saut), et un arrêt séquentiel des boucles réseau de paho (jusqu'à 1 s par client). Corrections : `TCP_NODELAY` côté client, `set_tcp_nodelay true` côté broker, et déconnexion avant `loop_stop`. Résultat : **18 ms par itération** et 0,24 s de délai fixe (18 nœuds, anneau, broker local). Mosquitto n'accepte pas de commentaire en fin de ligne de configuration : cette erreur a fait échouer un démarrage.
+- **Condition de course trouvée par le test d'intégration.** Le moniteur fixait `stop_at` à partir de la dernière itération complète qu'il avait observée. Les nœuds ayant avancé entre-temps, un nœud finissait une itération plus loin que les autres (389 contre 390). Correction : `stop_at` = itération la plus avancée observée + 5, et une vérification toutes les 10 ms. Le test passe sur 3 exécutions consécutives.
+- **Détection de panne.** En protocole synchrone, une panne bloque de proche en proche tous les nœuds : au bout d'un délai, *tous* paraissent silencieux. La règle retenue désigne comme fautif le ou les nœuds dont la dernière itération est la plus ancienne, à condition qu'elle soit en retard sur le nœud le plus avancé. Un seuil en nombre d'itérations aurait donné de fausses alertes sur l'anneau, où l'écart naturel entre nœuds atteint le diamètre du graphe.
+
+### Démonstration : lundi complet, S3 sur Mosquitto avec authentification et ACL (graine 0, maillage)
+
+| Mesure | MQTT | En mémoire |
+|---|---|---|
+| Bien-être | 153 908,15 | 153 914,12 |
+| Pic d'import (kW) | 15,0 | 15,0 |
+| Créneaux > P_sous | 14 | 14 |
+| Degrés-heures d'inconfort | 21,62 | 21,60 |
+| VE non servi (kWh) | 0 | 0 |
+| SOC batterie (début → fin) | 0,5 → 0,5 | 0,5 → 0,5 |
+| Créneaux convergés | 94 (arrêt par le moniteur) | 94 (critère durable) |
+| Itérations (médiane) | 109 | 87 |
+| Temps total | 601 s | quelques secondes |
+
+**Lecture.** L'écart de bien-être vient seulement du critère d'arrêt. En mémoire, le critère connaît l'allocation optimale p\*, ce qui sert uniquement à la mesure. Le moniteur MQTT ne connaît que la dispersion des prix et l'excès, et il attend 50 itérations stables plus une marge de 5. Il s'arrête donc plus tard, d'où la médiane de 109 contre 87.
+
+Les 7 créneaux marqués « disjoncteur » en S3 dans les deux moteurs correspondent à deux situations :
+- les 2 créneaux où le plafond est actif et où la négociation n'a pas convergé ;
+- des créneaux où l'équilibre n'est atteint qu'à la tolérance près (1 % de P_max), l'excédent résiduel étant écrêté par la protection.
+
+À préciser dans l'article : « disjoncteur » désigne ici cette protection, pas un échec de S3.

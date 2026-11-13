@@ -94,6 +94,15 @@ def metropolis_weights(a: np.ndarray, alive: np.ndarray | None = None) -> np.nda
     return w
 
 
+def local_weights(node_id: str, degree: int, neighbor_degrees: dict[str, int]) -> dict[str, float]:
+    """Metropolis weights of ONE node from purely local information (its degree and its
+    neighbours' degrees, announced in their status messages). Used by both engines, in the
+    same key order, so that in-memory and MQTT executions are bit-identical."""
+    w = {j: 1.0 / (1.0 + max(degree, dj)) for j, dj in sorted(neighbor_degrees.items())}
+    w[node_id] = 1.0 - sum(w[j] for j in sorted(neighbor_degrees))
+    return w
+
+
 def algebraic_connectivity(a: np.ndarray) -> float:
     lap = np.diag(a.sum(axis=1)) - a.astype(float)
     return float(np.sort(np.linalg.eigvalsh(lap))[1])
@@ -212,7 +221,14 @@ def run_consensus(pb: SlotProblem, adjacency: np.ndarray, pi_star: float, *, gam
         raise ValueError(f"adjacency must be {m}x{m} (consumers + supplier)")
     tol_excess = 0.01 * pb.cost.p_max if tol_excess is None else tol_excess
     alive = np.ones(m, dtype=bool)
-    w = metropolis_weights(adjacency, alive)
+    excluded = np.zeros(m, dtype=bool)
+
+    def weights_of(i: int) -> dict[str, float]:
+        nbrs = [j for j in np.flatnonzero(adjacency[i]) if not excluded[j]]
+        deg = {j: int(sum(1 for q in np.flatnonzero(adjacency[j]) if not excluded[q])) for j in nbrs}
+        return local_weights(nodes[i].node_id, len(nbrs), {nodes[j].node_id: deg[j] for j in nbrs})
+
+    W = [weights_of(i) for i in range(m)]
     last_seen = {(i, j): nodes[j].outgoing() for i in range(m) for j in range(m) if adjacency[i, j]}
     scale = max(pi_star, 1.0)
     tol_alloc = tol_price * max(float(np.sum(p_star)), 1.0)
@@ -234,7 +250,8 @@ def run_consensus(pb: SlotProblem, adjacency: np.ndarray, pi_star: float, *, gam
             sup = nodes[-1]
             cm, c, L = pb.cost, pb.tariff, pb.local_supply
             sup.response = (lambda pi, _x=frozen: -(L - _x + cm.supply_response(pi, c)))
-            w = metropolis_weights(adjacency, alive)
+            excluded[dead] = True
+            W = [weights_of(i) for i in range(m)]
             for i, nd in enumerate(nodes):
                 if alive[i]:
                     nd.restart()
@@ -245,9 +262,9 @@ def run_consensus(pb: SlotProblem, adjacency: np.ndarray, pi_star: float, *, gam
         for i, nd in enumerate(nodes):
             if not alive[i]:
                 continue
-            weights, values = {nd.node_id: w[i, i]}, {nd.node_id: snapshot[i]}
+            weights, values = W[i], {nd.node_id: snapshot[i]}
             for j in np.flatnonzero(adjacency[i]):
-                if not alive[j] and failed_at == -1:
+                if excluded[j]:
                     continue                     # excluded after detection
                 if not alive[j]:
                     values_j = last_seen[(i, j)]  # silent neighbour before detection: last value
@@ -263,7 +280,6 @@ def run_consensus(pb: SlotProblem, adjacency: np.ndarray, pi_star: float, *, gam
                 else:
                     values_j = snapshot[j]
                 last_seen[(i, j)] = values_j
-                weights[nodes[j].node_id] = w[i, j]
                 values[nodes[j].node_id] = values_j
             nd.update(weights, values)
         rounds += 1 + iteration_extra

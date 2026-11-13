@@ -37,6 +37,7 @@ user energy-agent
 topic write campus/energie/#
 topic read  campus/+/+/actionneur/+/etat
 topic write sma/consensus/+/restart
+topic write sma/consensus/+/stop
 
 user kb-service
 topic write sma/kb/#
