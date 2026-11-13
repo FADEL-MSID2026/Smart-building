@@ -139,6 +139,8 @@ Juste après, il publie `online`, retenu lui aussi.
 | Silencieuse | 6 s | 10,6 s | 9 s |
 | Silencieuse | 10 s | 16,7 s | 15 s |
 
+Mesures finales après correctif `TCP_NODELAY` (étape 7, `experiments/mqtt_measurements.py`, `results/mqtt_measurements.json`), silence mesuré depuis le dernier paquet : **3,5 à 3,7 s** pour un keep-alive de 2 s et **15,6 à 15,7 s** pour 10 s. Ce sont les valeurs citées dans l'article.
+
 Le délai réel varie et dépasse le plus souvent la théorie, de 1,5 à 5 s. Deux raisons :
 
 - le compte à rebours part du dernier paquet reçu, et non de l'instant de la panne ;

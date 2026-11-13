@@ -85,3 +85,9 @@ Les 7 créneaux marqués « disjoncteur » en S3 dans les deux moteurs correspon
   - (A) l'inefficacité de S2 vient de la sélection d'équilibre sous plafond partagé ;
   - (B) l'inconfort de la base de connaissances est concentré dans la première heure d'occupation (décision myope).
 - **Macros LaTeX.** La première version produisait 126 noms de commandes contenant des chiffres, invalides en LaTeX. Les chiffres sont maintenant écrits en lettres, et les macros compilent sous `pdflatex`.
+
+## Étape 7 — Article IEEE (2026-11-13)
+- `paper/main.tex` (IEEEtran conference, 8 pages), `paper/numbers.tex` généré par `experiments/paper_numbers.py` : aucun chiffre saisi à la main.
+- Compilation : `cd paper && pdflatex main && bibtex main && pdflatex main && pdflatex main`.
+- Les champs `todo` de `refs.bib` (ignorés par BibTeX) listent les métadonnées à compléter depuis les pages éditeur.
+- À compléter par le groupe : auteurs, affiliation, URL du dépôt (`\RepoURL`).
