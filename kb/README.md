@@ -114,7 +114,13 @@ la fois `Office` et `Classroom`.
 
 **Capteurs et actionneurs.** Chaque salle porte 4 capteurs et 2 actionneurs.
 Leur topic MQTT est stocké dans la propriété `mqttTopic`, par exemple
-`campus/blocA/A101/capteur/temperature`. L'arborescence MQTT de l'étape 3 est
+`campus/blocA/A101/capteur/temperature`. Pour un actionneur, `mqttTopic` est la
+**base** du topic, sans le rôle : `campus/blocA/A101/actionneur/chauffage`, auquel
+l'agent ajoute `/cmd` ou l'actionneur `/etat`. Les noms d'équipement sont ceux de
+la grammaire MQTT (`chauffage`, `eclairage`, `borne`) et les segments sont
+alphanumériques : la borne `ev-charger-1` publie sous
+`campus/parking/evcharger1/actionneur/borne`. Un test vérifie que chaque topic de
+la base, complété par `/cmd` et `/etat`, est accepté par la grammaire. L'arborescence MQTT de l'étape 3 est
 ainsi dérivée de la base de connaissances, au lieu d'être codée en dur dans les
 agents.
 

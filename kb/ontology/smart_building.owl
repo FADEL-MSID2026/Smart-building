@@ -609,7 +609,7 @@
   <identifier rdf:datatype="http://www.w3.org/2001/XMLSchema#string">hvac-unit-A101</identifier>
   <ratedPowerKw rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">4.0</ratedPowerKw>
   <hvacEfficiency rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">3.0</hvacEfficiency>
-  <mqttTopic rdf:datatype="http://www.w3.org/2001/XMLSchema#string">campus/blocA/A101/actionneur/hvac</mqttTopic>
+  <mqttTopic rdf:datatype="http://www.w3.org/2001/XMLSchema#string">campus/blocA/A101/actionneur/chauffage</mqttTopic>
 </owl:NamedIndividual>
 
 <owl:NamedIndividual rdf:about="#light_A101_fixture">
@@ -670,7 +670,7 @@
   <identifier rdf:datatype="http://www.w3.org/2001/XMLSchema#string">hvac-unit-A102</identifier>
   <ratedPowerKw rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">4.0</ratedPowerKw>
   <hvacEfficiency rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">3.0</hvacEfficiency>
-  <mqttTopic rdf:datatype="http://www.w3.org/2001/XMLSchema#string">campus/blocA/A102/actionneur/hvac</mqttTopic>
+  <mqttTopic rdf:datatype="http://www.w3.org/2001/XMLSchema#string">campus/blocA/A102/actionneur/chauffage</mqttTopic>
 </owl:NamedIndividual>
 
 <owl:NamedIndividual rdf:about="#light_A102_fixture">
@@ -731,7 +731,7 @@
   <identifier rdf:datatype="http://www.w3.org/2001/XMLSchema#string">hvac-unit-A103</identifier>
   <ratedPowerKw rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">2.0</ratedPowerKw>
   <hvacEfficiency rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">3.0</hvacEfficiency>
-  <mqttTopic rdf:datatype="http://www.w3.org/2001/XMLSchema#string">campus/blocA/A103/actionneur/hvac</mqttTopic>
+  <mqttTopic rdf:datatype="http://www.w3.org/2001/XMLSchema#string">campus/blocA/A103/actionneur/chauffage</mqttTopic>
 </owl:NamedIndividual>
 
 <owl:NamedIndividual rdf:about="#light_A103_fixture">
@@ -792,7 +792,7 @@
   <identifier rdf:datatype="http://www.w3.org/2001/XMLSchema#string">hvac-unit-A104</identifier>
   <ratedPowerKw rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">5.0</ratedPowerKw>
   <hvacEfficiency rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">2.8</hvacEfficiency>
-  <mqttTopic rdf:datatype="http://www.w3.org/2001/XMLSchema#string">campus/blocA/A104/actionneur/hvac</mqttTopic>
+  <mqttTopic rdf:datatype="http://www.w3.org/2001/XMLSchema#string">campus/blocA/A104/actionneur/chauffage</mqttTopic>
 </owl:NamedIndividual>
 
 <owl:NamedIndividual rdf:about="#light_A104_fixture">
@@ -853,7 +853,7 @@
   <identifier rdf:datatype="http://www.w3.org/2001/XMLSchema#string">hvac-unit-B201</identifier>
   <ratedPowerKw rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">4.0</ratedPowerKw>
   <hvacEfficiency rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">3.0</hvacEfficiency>
-  <mqttTopic rdf:datatype="http://www.w3.org/2001/XMLSchema#string">campus/blocB/B201/actionneur/hvac</mqttTopic>
+  <mqttTopic rdf:datatype="http://www.w3.org/2001/XMLSchema#string">campus/blocB/B201/actionneur/chauffage</mqttTopic>
 </owl:NamedIndividual>
 
 <owl:NamedIndividual rdf:about="#light_B201_fixture">
@@ -914,7 +914,7 @@
   <identifier rdf:datatype="http://www.w3.org/2001/XMLSchema#string">hvac-unit-B202</identifier>
   <ratedPowerKw rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">4.0</ratedPowerKw>
   <hvacEfficiency rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">3.0</hvacEfficiency>
-  <mqttTopic rdf:datatype="http://www.w3.org/2001/XMLSchema#string">campus/blocB/B202/actionneur/hvac</mqttTopic>
+  <mqttTopic rdf:datatype="http://www.w3.org/2001/XMLSchema#string">campus/blocB/B202/actionneur/chauffage</mqttTopic>
 </owl:NamedIndividual>
 
 <owl:NamedIndividual rdf:about="#light_B202_fixture">
@@ -975,7 +975,7 @@
   <identifier rdf:datatype="http://www.w3.org/2001/XMLSchema#string">hvac-unit-B203</identifier>
   <ratedPowerKw rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">2.0</ratedPowerKw>
   <hvacEfficiency rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">3.0</hvacEfficiency>
-  <mqttTopic rdf:datatype="http://www.w3.org/2001/XMLSchema#string">campus/blocB/B203/actionneur/hvac</mqttTopic>
+  <mqttTopic rdf:datatype="http://www.w3.org/2001/XMLSchema#string">campus/blocB/B203/actionneur/chauffage</mqttTopic>
 </owl:NamedIndividual>
 
 <owl:NamedIndividual rdf:about="#light_B203_fixture">
@@ -1036,7 +1036,7 @@
   <identifier rdf:datatype="http://www.w3.org/2001/XMLSchema#string">hvac-unit-B204</identifier>
   <ratedPowerKw rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">10.0</ratedPowerKw>
   <hvacEfficiency rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">2.8</hvacEfficiency>
-  <mqttTopic rdf:datatype="http://www.w3.org/2001/XMLSchema#string">campus/blocB/B204/actionneur/hvac</mqttTopic>
+  <mqttTopic rdf:datatype="http://www.w3.org/2001/XMLSchema#string">campus/blocB/B204/actionneur/chauffage</mqttTopic>
 </owl:NamedIndividual>
 
 <owl:NamedIndividual rdf:about="#light_B204_fixture">
@@ -1051,7 +1051,7 @@
   <rdf:type rdf:resource="#EVCharger"/>
   <identifier rdf:datatype="http://www.w3.org/2001/XMLSchema#string">ev-charger-1</identifier>
   <ratedPowerKw rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">7.4</ratedPowerKw>
-  <mqttTopic rdf:datatype="http://www.w3.org/2001/XMLSchema#string">campus/parking/ev-charger-1/actionneur/recharge</mqttTopic>
+  <mqttTopic rdf:datatype="http://www.w3.org/2001/XMLSchema#string">campus/parking/evcharger1/actionneur/borne</mqttTopic>
 </owl:NamedIndividual>
 
 <owl:NamedIndividual rdf:about="#hvac_A101">

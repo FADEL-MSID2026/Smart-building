@@ -25,15 +25,17 @@ package "Agents" #F7F7F7 {
     #state : dict
     #p_last : float
     +update_state(obs : Observation) : void
-    +query_parameters(cycle : int) : UtilityParams
+    +query_parameters(t : int) : ComfortParams
+    +build_utility(params : ComfortParams) : UtilityFunction
     +best_response(price : float) : float
     +decide(price : float) : Command
     +local_contribution(price : float) : float
   }
   note right of UtilityAgent
     Etat : S_t = Model(S_t-1, O_t, A_t-1)
-    Decision : a*_t = argmax_a U(a)
-             = clip(a_0 - price/(2 w beta^2), p_min, p_max)
+    Decision : p* = argmax_p U(p),  U(p) = 100 - w (a0 + beta p - ref)^2 - price p
+       p* = clip( (ref - a0)/beta - price/(2 w beta^2), p_min, p_max )
+    (code : smas/utility.py, QuadraticComfortUtility.best_response)
   end note
 
   class HVACAgent {
@@ -57,7 +59,7 @@ package "Agents" #F7F7F7 {
     +exogenous_load(offline_ids : set) : float
   }
   class CoordinatorAgent <<S4 only>> {
-    +solve_optimum(demands) : Allocation
+    +solve_optimum(problem) : OptimumResult
   }
 
   enum AgentStatus {
@@ -84,6 +86,8 @@ package "Utility & physics" #FFFFFF {
   note bottom of QuadraticComfortUtility
     D(p) = (a0 + beta p - ref)^2
     U(p) = 100 - w D(p) - price p
+    p* = clip((ref - a0)/beta - price/(2 w beta^2), p_min, p_max)
+    lipschitz() = 1/(2 w beta^2)
   end note
 
   abstract class PhysicalModel {
@@ -120,10 +124,10 @@ package "Utility & physics" #FFFFFF {
 package "Knowledge base (OWL + SWRL)" #F7F7F7 {
   interface ParameterProvider <<interface>> {
     +comfort(room_id, t) : ComfortParams
-    +tariff(t) : float
+    +tariff(t) : Tariff
     +ev_demand(charger_id, t) : EVDemand
-    +battery_rule(t, soc) : float
-    +contract() : Contract
+    +battery_rule(t, soc) : BatteryDecision
+    +building_limits() : BuildingLimits
     +explain(entity_id, t) : RuleTrace
   }
   class KnowledgeBase {
@@ -163,7 +167,7 @@ package "IoT devices" #FFFFFF {
     +read() : Observation
   }
   class Actuator {
-    +kind : str
+    +kind : ActuatorKind
     +safe_default : float
     +apply(cmd : Command) : ActuatorState
   }
@@ -172,6 +176,95 @@ package "IoT devices" #FFFFFF {
     LUMINOSITY
     PRESENCE
     POWER
+  }
+  enum ActuatorKind {
+    CHAUFFAGE
+    ECLAIRAGE
+    BORNE
+  }
+  note bottom of ActuatorKind
+    Valeur = segment {equipement} du topic
+    campus/{bloc}/{salle}/actionneur/{equipement}/(cmd|etat)
+    (grammaire MQTT, ontologie mqttTopic, ACL, tests)
+  end note
+}
+
+
+package "Value objects <<dataType>> (immutables, sans identite)" #FFFFFF {
+  class Observation <<dataType>> {
+    +sensor_id : str
+    +kind : SensorKind
+    +value : float
+    +unit : str
+    +ts : datetime
+  }
+  note bottom of Observation : SOSA Observation (contexte JSON-LD)
+  class Command <<dataType>> {
+    +actuator_topic : str
+    +power_kw : float
+    +valid_until : datetime
+    +mode : CommandMode
+  }
+  class ActuatorState <<dataType>> {
+    +applied_kw : float
+    +mode : CommandMode
+    +ts : datetime
+  }
+  enum CommandMode {
+    NOMINAL
+    FALLBACK
+    SAFE_DEFAULT
+  }
+  class ComfortParams <<dataType>> {
+    +state : str
+    +weight : float
+    +setpoint_c : float
+    +lux_target : float
+  }
+  class Tariff <<dataType>> {
+    +period_id : str
+    +period_kind : str
+    +price : float
+  }
+  class EVDemand <<dataType>> {
+    +session_id : str
+    +charger_id : str
+    +arrival : int
+    +departure : int
+    +energy_needed_kwh : float
+    +p_max_kw : float
+  }
+  class BatteryDecision <<dataType>> {
+    +power_kw : float
+    +rule : str
+  }
+  class BuildingLimits <<dataType>> {
+    +p_max_kw : float
+    +p_sub_kw : float
+    +kappa : float
+    +gamma : float
+    +pv_peak_kw : float
+    +battery_capacity_kwh : float
+    +battery_power_kw : float
+    +soc_min : float
+    +soc_max : float
+    +soc_initial : float
+  }
+  class OptimumResult <<dataType>> {
+    +p : vector
+    +price : float
+    +cap_multiplier : float
+    +supply : float
+  }
+  class DayResult <<dataType>> {
+    +strategy : str
+    +provider : str
+    +day : str
+    +seed : int
+    +p : matrix
+    +welfare : vector
+    +price : vector
+    +temperatures : matrix
   }
 }
 
@@ -197,9 +290,21 @@ package "Communication (MQTT)" #F7F7F7 {
     +to_json() : str
     {static} +from_json(raw : str) : Message
   }
+  enum MessageType {
+    OBSERVATION
+    COMMAND
+    STATE
+    STATUS
+    CONSENSUS
+    DECISION
+    CONTROL
+    KB
+    METRIC
+  }
+  note bottom of MessageType : = enum "type" de message.schema.json
   class TopicScheme {
-    +sensor(bloc, salle, kind) : str
-    +command(bloc, salle, kind) : str
+    +sensor(bloc, salle, kind : SensorKind) : str
+    +command(bloc, salle, kind : ActuatorKind) : str
     +status(agent_id) : str
     +consensus(cycle, agent_id) : str
     +validate(topic : str) : bool
@@ -263,7 +368,7 @@ package "Simulation & metrics" #F7F7F7 {
     +seed : int
     +dt_h : float
     +horizon : int
-    +run(strategy : str) : RunResult
+    +run_day(strategy : str, day : str) : DayResult
   }
   class Building {
     +bloc_ids : list
@@ -332,4 +437,16 @@ Room "1" -- "1" HVACAgent : gere <
 Simulator *-- "1" Building
 Simulator o-- "1" MetricsCollector
 MetricsCollector ..> CostModel : W(p)
+Message --> "1" MessageType
+Sensor ..> Observation : produit
+Actuator ..> Command : consomme
+Actuator ..> ActuatorState : publie (retenu)
+UtilityAgent ..> Command : emet
+ParameterProvider ..> ComfortParams
+ParameterProvider ..> Tariff
+ParameterProvider ..> EVDemand
+ParameterProvider ..> BatteryDecision
+ParameterProvider ..> BuildingLimits
+CentralizedStrategy ..> OptimumResult
+Simulator ..> DayResult
 @enduml

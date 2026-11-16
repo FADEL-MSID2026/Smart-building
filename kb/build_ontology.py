@@ -345,7 +345,7 @@ def build(data_path: Path = DEFAULT_DATA, out_path: Path = DEFAULT_OUT) -> Path:
             hvac.locatedIn = room
             hvac.ratedPowerKw = float(r["hvac_p_max_kw"])
             hvac.hvacEfficiency = float(r["hvac_eta"])
-            hvac.mqttTopic = f"{base}/actionneur/hvac"
+            hvac.mqttTopic = f"{base}/actionneur/chauffage"
             devices[hvac.identifier] = hvac
 
             light = LightingFixture(f"light_{r['id']}_fixture", namespace=onto)
@@ -360,7 +360,8 @@ def build(data_path: Path = DEFAULT_DATA, out_path: Path = DEFAULT_OUT) -> Path:
             evc = EVCharger(ch["id"].replace("-", "_"), namespace=onto)
             evc.identifier = ch["id"]
             evc.ratedPowerKw = float(ch["p_max_kw"])
-            evc.mqttTopic = f"campus/{ch['bloc']}/{ch['id']}/actionneur/recharge"
+            # MQTT segments are alphanumeric (grammar `salle`), so "ev-charger-1" -> "evcharger1".
+            evc.mqttTopic = f"campus/{ch['bloc']}/{_segment(ch['id'])}/actionneur/borne"
             devices[ch["id"]] = evc
 
         for a in data["agents"]:
@@ -426,6 +427,12 @@ def main() -> None:
     args = ap.parse_args()
     path = build(args.data, args.out)
     print(f"Ontology written to {path}")
+
+
+
+def _segment(identifier: str) -> str:
+    """Turn an identifier into a valid MQTT `salle` segment (alphanumeric only)."""
+    return "".join(ch for ch in identifier if ch.isalnum())
 
 
 if __name__ == "__main__":

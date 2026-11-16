@@ -1,7 +1,7 @@
 {
- "owl_sha256": "4e59bbcadd14aefc7e3d2d11110f2d33302286ae56714fa16e985e604c346ea7",
+ "owl_sha256": "7a807d5f2a85d203743ea5278afb628d0bb7de0b8de956098430ca62e405917b",
  "reasoner": "Pellet (via Owlready2)",
- "reasoning_seconds": 6.34,
+ "reasoning_seconds": 5.22,
  "rules": {
   "occupiedDuring": "R1_occupancy",
   "preconditioningDuring": "R2_preconditioning",

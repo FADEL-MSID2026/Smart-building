@@ -141,7 +141,7 @@ def test_invalid_queries(kb):
 def test_static_facts(kb):
     assert kb.building_limits().p_max_kw == DATA["building"]["p_max_kw"]
     assert len(kb.agents()) == len(DATA["agents"])
-    assert kb.agents()["hvac-B204"].actuator_topic == "campus/blocB/B204/actionneur/hvac"
+    assert kb.agents()["hvac-B204"].actuator_topic == "campus/blocB/B204/actionneur/chauffage"
     assert kb.room_physics("A104").hvac_p_max_kw == 5.0
     assert kb.tariff("Mon", 1100).price == pytest.approx(1.70)
     lim = kb.building_limits()
@@ -208,3 +208,14 @@ def test_flat_tariff_preserves_daily_mean_price(kb):
     ab = AblatedProvider(kb, tariff=False)
     prices = [kb.tariff("Mon", m).price for m in range(0, 1440, kb.slot_minutes)]
     assert ab.tariff("Mon", 0).price == pytest.approx(sum(prices) / len(prices))
+
+
+def test_actuator_topics_follow_mqtt_grammar(kb):
+    """Every actuator topic stored in the ontology, completed with its role, is accepted by
+    the MQTT grammar of the design (single source of truth for equipment names)."""
+    from smas.comm.messages import TOPIC_RE
+    topics = {a.actuator_topic for a in kb.agents().values() if a.actuator_topic}
+    assert {t.rsplit("/", 1)[1] for t in topics} == {"chauffage", "eclairage", "borne"}
+    for t in topics:
+        for role in ("cmd", "etat"):
+            assert TOPIC_RE.fullmatch(f"{t}/{role}"), f"{t}/{role}"

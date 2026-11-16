@@ -91,3 +91,9 @@ Les 7 créneaux marqués « disjoncteur » en S3 dans les deux moteurs correspon
 - Compilation : `cd paper && pdflatex main && bibtex main && pdflatex main && pdflatex main`.
 - Les champs `todo` de `refs.bib` (ignorés par BibTeX) listent les métadonnées à compléter depuis les pages éditeur.
 - À compléter par le groupe : auteurs, affiliation, URL du dépôt (`\RepoURL`).
+
+## Revue de l'étape 4 (2026-11-16)
+Trois défauts signalés en revue, tous confirmés et corrigés :
+1. **Formule du diagramme de classes et du README de conception** : `clip(a0 − π/(2wβ²))` était faux. Remplacé par `clip((ref − a0)/β − π/(2wβ²), p_min, p_max)`, conforme à `smas/utility.py` et à l'article. Le test `test_diagram_formula_matches_code` compare la forme fermée au code sur 200 tirages.
+2. **Noms d'actionneurs** : l'ontologie générait `actionneur/hvac` et `actionneur/recharge`, hors grammaire. La borne `ev-charger-1` violait aussi la règle des segments alphanumériques. Ontologie alignée sur la grammaire (`chauffage`, `eclairage`, `borne`, segment `evcharger1`), base régénérée, cache Pellet recalculé. Le test `test_actuator_topics_follow_mqtt_grammar` valide chaque topic de la base contre `TOPIC_RE`. Aucun résultat expérimental n'en dépend.
+3. **Types non déclarés** : 10 types (ActuatorState, Allocation, ComfortParams, Command, Contract, EVDemand, MessageType, Observation, RunResult, UtilityParams). Déclarés en value objects `<<dataType>>` sous les noms du code (Allocation → OptimumResult, Contract → BuildingLimits, RunResult → DayResult, UtilityParams → ComfortParams). MessageType, CommandMode et ActuatorKind deviennent des énumérations calquées sur `message.schema.json` et la grammaire. Contrôle statique `design/uml/check_classes.py`, intégré aux tests ; il rejette bien l'ancienne version.

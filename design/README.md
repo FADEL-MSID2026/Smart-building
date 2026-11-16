@@ -4,7 +4,7 @@ Ce dossier contient les trois éléments de conception obligatoires (énoncé, s
 
 | Élément | Source | Rendu |
 |---|---|---|
-| Diagramme de classes complet (43 éléments : classes, interfaces, énumérations) | `uml/classes.puml` | `rendu/classes.{png,svg}` |
+| Diagramme de classes complet (56 éléments : classes, interfaces, énumérations, value objects `<<dataType>>`) ; contrôle : `python design/uml/check_classes.py` | `uml/classes.puml` | `rendu/classes.{png,svg}` |
 | Diagramme de classes condensé, pour l'article | `uml/classes_article.puml` | `rendu/classes_article.{png,svg}` |
 | Séquence d'un cycle nominal (`loop` du consensus, `alt` convergence ou délai) | `uml/sequence_nominal.puml` | `rendu/sequence_nominal.{png,svg}` |
 | Séquence du cas de panne (agent déconnecté pendant le consensus) | `uml/sequence_panne.puml` | `rendu/sequence_panne.{png,svg}` |
@@ -28,7 +28,7 @@ Pour l'article, utiliser les SVG convertis en PDF, et `figure*` pour les diagram
 
 1. **Le patron Strategy pour les quatre scénarios.** `UtilityAgent` délègue `run_cycle()` à une `CoordinationStrategy` : S1 `Selfish`, S2 `Nash`, S3 `Consensus`, S4 `Centralized`. Les agents, la base de connaissances et la physique sont **identiques** dans les quatre scénarios. Seule la coordination change, et c'est la condition d'une comparaison honnête.
 2. **`ParameterProvider` est une interface.** `KnowledgeBase` (OWL+SWRL, inférences de Pellet mises en cache) et `AblatedProvider` (connaissances partiellement retirées) l'implémentent. L'ablation de Q3 se fait donc sans toucher aux agents. `AblatedProvider` est un *décorateur* de `KnowledgeBase`.
-3. **La décision repose sur la fonction d'utilité, pas sur l'agent.** `UtilityFunction.best_response()` donne la forme explicite p\* = clip(a₀ − π/(2wβ²), p_min, p_max). `lipschitz()` fournit la pente maximale qui sert à normaliser le pas du consensus (modélisation, section 5 : un pas mal normalisé produit un cycle limite).
+3. **La décision repose sur la fonction d'utilité, pas sur l'agent.** `UtilityFunction.best_response()` donne la forme explicite p\* = clip((ref − a₀)/β − π/(2wβ²), p_min, p_max), qui découle de D(p) = (a₀ + βp − ref)² (code : `smas/utility.py`). `lipschitz()` fournit la pente maximale qui sert à normaliser le pas du consensus (modélisation, section 5 : un pas mal normalisé produit un cycle limite).
 4. **Séparation de la physique.** `PhysicalModel` (1R1C, éclairement, VE) est composée dans l'agent. Changer de modèle thermique ne modifie pas la décision.
 5. **`Game` est construit par S2 et porte `deviation_gain()`.** Le certificat d'équilibre fait partie du modèle, pas d'un script annexe.
 6. **`CoordinatorAgent` n'existe que dans S4.** Il est la référence centralisée, et son absence dans S3 est le point de l'étude.
