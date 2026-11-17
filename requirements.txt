@@ -1,6 +1,9 @@
 numpy>=1.26
 scipy>=1.11
 matplotlib>=3.8
+# 0.47 imposee : les jars Jena embarques par owlready2 >= 0.51 exigent Java 25 (class file 69) ;
+# avec Java 17/21, `python -m kb.materialize` (raisonneur Pellet) echoue. Les tests seuls passent
+# car ils relisent le cache materialized.json.
 owlready2==0.47
 paho-mqtt>=2.0,<3
 jsonschema>=4.20

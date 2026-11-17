@@ -1,6 +1,8 @@
 # ACL Mosquitto -- principe du moindre privilege.
 # %u = nom d'utilisateur MQTT = identifiant de l'agent ou du capteur.
-# Un agent ne peut ecrire QUE sur ses propres topics : il ne peut ni usurper
+# (le lien agent <-> salle vient de la base de connaissances ; exemple pour la salle 101,
+#  comptes de conception utilises par validate_design.py et scripts/broker_demo_acl.sh :)# (le lien agent <-> salle vient de la base de connaissances ; exemple pour la salle 101,
+#  comptes de conception utilises par validate_design.py et scripts/broker_demo_acl.sh :)# Un agent ne peut ecrire QUE sur ses propres topics : il ne peut ni usurper
 # le prix d'un voisin, ni publier le statut d'un autre (attaque discutee en section Discussion).
 
 # ---------- Regles communes a tous les clients authentifies (patterns) ----------
@@ -17,8 +19,10 @@ pattern read  sma/kb/#
 pattern read  sma/run/#
 
 # ---------- Agents de salle : lecture des capteurs, ecriture des commandes ----------
-# (le lien agent <-> salle vient de la base de connaissances ; une regle par agent est generee
-#  par scripts/gen_acl.py a partir de l'ontologie, par ex. :)
+# (le lien agent <-> salle vient de la base de connaissances ; exemple pour la salle 101,
+#  comptes de conception utilises par validate_design.py et scripts/broker_demo_acl.sh :)
+
+
 user hvac-101
 topic read  campus/blocA/salle101/capteur/#
 topic write campus/blocA/salle101/actionneur/chauffage/cmd

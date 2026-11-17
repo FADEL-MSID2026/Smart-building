@@ -1,5 +1,17 @@
-__pycache__/
-.pytest_cache/
-*.pyc
+# Environnements Python
+venv/
 .venv/
+env/
+# Caches
+__pycache__/
+*.pyc
+.pytest_cache/
+.ipynb_checkpoints/
+# Sorties volumineuses regenerables
 results/runs/
+# Editeurs et systeme
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+*:Zone.Identifier
