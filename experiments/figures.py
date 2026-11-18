@@ -38,7 +38,7 @@ TOPO = {"ring": (BLUE, "o", "Ring"), "mesh": (ORANGE, "s", "Mesh"), "complete": 
 
 def save(fig, name: str) -> None:
     FIG.mkdir(exist_ok=True)
-    fig.savefig(FIG / f"{name}.pdf")
+    fig.savefig(FIG / f"{name}.pdf", metadata={"CreationDate": None})  # reproducible bytes
     fig.savefig(FIG / f"{name}.png")
     plt.close(fig)
 
