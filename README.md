@@ -11,7 +11,7 @@ Dix-huit agents IoT à utilité partagent la puissance d'un bâtiment de 8 salle
 | **S3** | Consensus distribué sur le prix interne, sans coordinateur, sur MQTT. |
 | **S4** | Optimum social centralisé (référence), validé par SciPy SLSQP. |
 
-L'article IEEE, le dossier de conception (UML, spécification MQTT) et la présentation sont remis séparément. Ce dépôt contient le simulateur, la base de connaissances, les résultats bruts de la campagne et de quoi reproduire chaque figure de l'article.
+Ce dépôt contient le simulateur, la base de connaissances, le dossier de conception (UML, spécification MQTT), les résultats bruts de la campagne et de quoi reproduire chaque figure de l'article. L'article IEEE et la présentation sont remis séparément.
 
 ## Contenu du dépôt
 
@@ -29,11 +29,12 @@ smas/          le simulateur
   comm/           messages MQTT (topics, schéma JSON, déduplication) et exécution de S3 sur le broker
 kb/            base de connaissances : ontologie OWL + règles SWRL (Pellet), documentée dans kb/README.md
 broker/        configuration Mosquitto (authentification, ACL par agent) et génération des mots de passe
+design/        dossier de conception : diagrammes UML (PlantUML et rendus), spécification MQTT, schéma JSON, validation
 scripts/       lancement des scénarios, du broker et des démonstrations
 experiments/   campagne E1–E5, analyses exploratoires, figures, chiffres de l'article
 results/       résultats bruts versionnés (CSV, summary.json, posthoc.json, demo/)
 figures/       figures de l'article (PDF et PNG), générées depuis results/
-tests/         114 tests (pytest)
+tests/         117 tests (pytest)
 ```
 
 ## Installation
@@ -58,7 +59,7 @@ sudo apt install mosquitto mosquitto-clients     # broker MQTT et outils mosquit
 Vérification de l'installation :
 
 ```bash
-python -m pytest -q        # attendu : 114 passed (environ 1 min) ; les tests MQTT lancent leur propre Mosquitto
+python -m pytest -q        # attendu : 117 passed (environ 1 min) ; les tests MQTT lancent leur propre Mosquitto
 ```
 
 ## Lancer le broker MQTT
@@ -160,6 +161,15 @@ git status --short results/ figures/*.pdf # attendu : vide, chaque résultat et 
 ```
 
 `python experiments/paper_numbers.py` génère les chiffres cités par l'article dans `paper/numbers.tex` (dossier ignoré par git) : aucun chiffre de l'article n'est tapé à la main. Les PNG peuvent différer de quelques pixels d'un environnement à l'autre (rendu des polices) ; les données tracées sont identiques.
+
+## Dossier de conception
+
+Le dossier `design/` contient les diagrammes de classes et de séquence (sources PlantUML `design/uml/*.puml`, rendus `design/rendu/`) et la spécification MQTT (`design/mqtt/mqtt_spec.md` : tableau des topics, QoS, messages retenus, LWT ; schéma JSON `design/mqtt/message.schema.json`). Il est documenté dans `design/README.md`. Deux scripts le vérifient, à lancer depuis la racine :
+
+```bash
+python design/uml/check_classes.py      # chaque type cité dans le diagramme de classes est déclaré
+python design/mqtt/validate_design.py   # T1–T7 sur un vrai Mosquitto : grammaire, schéma, ACL, QoS 1, LWT, retained, commandes
+```
 
 ## Base de connaissances
 
