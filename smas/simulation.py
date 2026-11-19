@@ -6,7 +6,7 @@ applied to the physics (actuator feedback) -> metrics are recorded on the
 TRUE occupancy (different from the timetable read by the knowledge base).
 
 ``record_problems=True`` keeps every SlotProblem, so that S1, S2 and S4 can be
-compared on identical instances (HYPOTHESES.md, "Instances identiques").
+compared on identical instances (protocole pré-enregistré, « instances identiques » ; voir l'article).
 The MQTT runtime (``smas.comm.runtime``) executes S3 on a real broker and is
 tested to produce the same decisions as this engine.
 """

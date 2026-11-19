@@ -1,4 +1,4 @@
-"""Experiments E1-E5 (plan fixed in docs/journal.md BEFORE any comparison; hypotheses in HYPOTHESES.md).
+"""Experiments E1-E5 (plan and hypotheses fixed BEFORE any comparison: first commits of this repository).
 
     python experiments/run_experiments.py            # all, ~15-25 min on 2 cores
     python experiments/run_experiments.py --only E1

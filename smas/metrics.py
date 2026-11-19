@@ -1,4 +1,4 @@
-"""Metrics defined in HYPOTHESES.md (before any result)."""
+"""Metrics of the pre-registered protocol (defined before any result; see the article)."""
 from __future__ import annotations
 
 import numpy as np

@@ -1,8 +1,8 @@
 # Collaborative Energy Management in Smart Buildings with Knowledge-Based Utility Agents
 
-*Distributed Consensus and Nash Equilibrium under a Power Cap* — Master MSID S3, module « Systèmes Multi-Agents appliqués à l'IoT », sujet 1.
+*Distributed Consensus and Nash Equilibrium under a Power Cap* — simulateur Python du projet de groupe, Master MSID S3, module « Systèmes Multi-Agents appliqués à l'IoT », sujet 1.
 
-Des agents IoT à utilité partagent la puissance d'un bâtiment : HVAC et éclairage par salle, borne de recharge, PV et batterie. Leurs utilités sont paramétrées par une base de connaissances OWL+SWRL. Quatre mécanismes de coordination sont comparés, sur un broker MQTT réel :
+Dix-huit agents IoT à utilité partagent la puissance d'un bâtiment de 8 salles, sous un plafond de 15 kW : un HVAC et un éclairage par salle, une borne de recharge et un agent énergie (PV et batterie). Leurs utilités sont paramétrées par une base de connaissances OWL+SWRL. Le simulateur compare quatre mécanismes de coordination, sur un broker MQTT réel :
 
 | Scénario | Mécanisme |
 |---|---|
@@ -11,95 +11,185 @@ Des agents IoT à utilité partagent la puissance d'un bâtiment : HVAC et écla
 | **S3** | Consensus distribué sur le prix interne, sans coordinateur, sur MQTT. |
 | **S4** | Optimum social centralisé (référence), validé par SciPy SLSQP. |
 
-## État d'avancement (guide méthodologique)
+L'article IEEE, le dossier de conception (UML, spécification MQTT) et la présentation sont remis séparément. Ce dépôt contient le simulateur, la base de connaissances, les résultats bruts de la campagne et de quoi reproduire chaque figure de l'article.
 
-| Étape | Contenu | État |
-|---|---|---|
-| 1–2 | Problématique, état de l'art, bibliographie (`refs.bib`) | fait |
-| 3 | Modélisation (document « Modélisation ») | fait |
-| 4 | Conception UML et MQTT (`design/`) | fait, validée sur broker réel |
-| 5 | Implémentation, tests, démonstration sur broker | **fait** |
-| 6 | Expérimentations (H1–H4, `HYPOTHESES.md`) | à faire |
-| 7 | Article IEEE et soutenance | à faire |
+## Contenu du dépôt
+
+```
+smas/          le simulateur
+  agents.py       agents HVAC, éclairage, borne VE et EnergyAgent, construits depuis la base de connaissances
+  utility.py      utilité U = 100 − w·(a + β·p − ref)² − π·p et meilleure réponse explicite
+  cost.py         coût réel du bâtiment (tarif, courbure γ, pénalité κ au-delà de la puissance souscrite)
+  problem.py      SlotProblem : une période de 15 min, partagée par S1–S4
+  solvers.py      S1 (égoïste), S2 (jeu et équilibre de Nash certifié), S4 (optimum)
+  consensus.py    S3 : algorithme de consensus (logique d'un agent), moteur de référence, pertes, pannes
+  consensus_fast.py  moteur vectorisé utilisé pour la campagne
+  simulation.py   journée en boucle fermée ; l'inconfort est mesuré sur une occupation réelle ≠ emploi du temps
+  physics.py, occupancy.py, metrics.py   modèle thermique 1R1C, occupation réelle, PoA, Jain, degrés-heures
+  comm/           messages MQTT (topics, schéma JSON, déduplication) et exécution de S3 sur le broker
+kb/            base de connaissances : ontologie OWL + règles SWRL (Pellet), documentée dans kb/README.md
+broker/        configuration Mosquitto (authentification, ACL par agent) et génération des mots de passe
+scripts/       lancement des scénarios, du broker et des démonstrations
+experiments/   campagne E1–E5, analyses exploratoires, figures, chiffres de l'article
+results/       résultats bruts versionnés (CSV, summary.json, posthoc.json, demo/)
+figures/       figures de l'article (PDF et PNG), générées depuis results/
+tests/         114 tests (pytest)
+```
 
 ## Installation
 
 ```bash
-python -m venv .venv && source .venv/bin/activate
+python -m venv venv && source venv/bin/activate
 pip install -r requirements.txt
+sudo apt install mosquitto mosquitto-clients     # broker MQTT et outils mosquitto_pub / mosquitto_sub
 ```
 
-- **Broker** : Mosquitto ≥ 2.0, installé localement ou via Docker (voir plus bas).
-- **Base de connaissances** : l'ontologie (`kb/ontology/smart_building.owl`) et le cache des inférences de Pellet (`materialized.json`) sont versionnés. **Java n'est nécessaire que pour modifier les règles** :
+| Prérequis | Version | Rôle |
+|---|---|---|
+| Python | ≥ 3.12 | tout le projet |
+| numpy, scipy, matplotlib, paho-mqtt, jsonschema, pytest | voir `requirements.txt` | calcul, MQTT, figures, tests |
+| owlready2 | **0.47 exactement** | base de connaissances ; à partir de la 0.51, le raisonneur Pellet fourni exige Java 25 |
+| Mosquitto | ≥ 2.0 | broker MQTT des tests et de S3 |
+| Java | 17, 21 ou 25 | **seulement** pour recalculer les inférences après une modification des règles |
 
-  ```bash
-  python -m kb.build_ontology && python -m kb.materialize
-  ```
+- Mesa n'est pas utilisé : le simulateur et la boucle des agents sont écrits directement en Python, et `requirements.txt` ne liste que ce que le code importe.
+- Avec Python 3.12.0 à 3.12.3, sqlite3 émet un faux avertissement sur les requêtes d'owlready2 (bug CPython gh-117995, corrigé en 3.12.4) ; `pytest.ini` le filtre, et seulement lui.
 
-## Tests
+Vérification de l'installation :
 
 ```bash
-python -m pytest -q        # 93 tests ; ceux de tests/test_comm.py lancent un Mosquitto privé (ignorés s'il est absent)
+python -m pytest -q        # attendu : 114 passed (environ 1 min) ; les tests MQTT lancent leur propre Mosquitto
 ```
 
-| Fichier | Ce qui est vérifié |
-|---|---|
-| `tests/test_kb.py` | Règles SWRL comparées à un oracle Python, cache à jour, règles batterie et VE, ablation de Q3 |
-| `tests/test_core.py` | S4 = SLSQP (25 problèmes aléatoires) ; S2 certifié (gain de déviation ≤ 10⁻⁶) ; S3 converge vers S4 ; mode « attente » sans biais, mode « valeur périmée » biaisé ; redémarrage après panne |
-| `tests/test_comm.py` | Grammaire des topics, schéma JSON, déduplication. **Sur broker réel avec ACL** : S3 MQTT **identique au bit près** au moteur en mémoire (anneau, complet) ; arrêt commun décidé par le moniteur ; panne silencieuse détectée, nœud exclu, redémarrage |
+## Lancer le broker MQTT
 
-Le dossier de conception a son propre script de validation, `design/mqtt/validate_design.py`, qui vérifie l'ACL, le LWT, le cycle de vie des messages retenus et la QoS.
+Le broker est configuré avec authentification et ACL (`broker/mosquitto.conf`, `broker/acl`) : chaque agent n'écrit que sur ses propres topics.
 
-## Lancer les quatre scénarios
-
-**En mémoire** (rapide, pour les expériences) :
+**Mosquitto local** (recommandé) :
 
 ```bash
-python scripts/run_day.py --strategy S1
-python scripts/run_day.py --strategy S2
-python scripts/run_day.py --strategy S3 --topology ring
-python scripts/run_day.py --strategy S4
-```
-
-**S3 sur le broker**, un client MQTT par agent :
-
-```bash
-# avec Docker
-docker compose run --rm mosquitto sh /mosquitto/config/gen_passwd.sh <mdp>
-docker compose up -d
-python scripts/run_day.py --strategy S3 --engine mqtt --password <mdp>
-
-# ou avec un Mosquitto local, même configuration (auth + ACL)
-PID=$(scripts/broker_dev.sh <mdp> 18883 | tail -1)
-python scripts/run_day.py --strategy S3 --engine mqtt --port 18883 --password <mdp>
+PID=$(scripts/broker_dev.sh <mot_de_passe> 18883 | tail -1)    # crée un compte par agent et démarre le broker
+# ... utiliser le broker sur le port 18883 ...
 kill $PID
 ```
 
-Une journée complète (96 négociations) prend environ 10 min sur le broker. Le résultat de référence est dans `results/demo/`.
+**Avec Docker** (même configuration ; non testé) :
 
-## Organisation du code
-
+```bash
+docker compose run --rm mosquitto sh /mosquitto/config/gen_passwd.sh <mot_de_passe>
+docker compose up -d
 ```
-kb/          base de connaissances OWL + SWRL (Pellet), façade ParameterProvider, ablation (AblatedProvider)
-smas/
-  utility.py     U = 100 − w·D(p) − prix·p, meilleure réponse explicite
-  cost.py        coût réel (tarif, courbure γ, pénalité κ au-delà de P_sous), offre du fournisseur
-  problem.py     SlotProblem : une période, partagée par S1–S4
-  solvers.py     S1, S2 (certifié), S4
-  consensus.py   S3 : ConsensusNode (logique d'un agent), moteur en mémoire, pertes, panne
-  agents.py      HVAC / Éclairage / VE / EnergyAgent construits depuis la base
-  simulation.py  journée en boucle fermée ; occupation RÉELLE ≠ emploi du temps (guide §21.4)
-  metrics.py     PoA, perte normalisée, Jain, degrés-heures
-  comm/          messages (schéma, topics, dédup, voisins) et runtime MQTT de S3
-design/      UML (PlantUML + rendus), spécification MQTT, schéma JSON, JSON-LD, Mosquitto, ACL
-docs/        journal de bord daté (diagnostics, corrections)
-HYPOTHESES.md   hypothèses pré-enregistrées + révision R1 datée
+
+Si le port est déjà pris, un autre broker tourne : `sudo systemctl stop mosquitto` ou `pkill mosquitto`.
+
+## Exécuter les quatre scénarios
+
+Une journée de 96 créneaux de 15 minutes, lundi, en mémoire :
+
+```bash
+python scripts/run_day.py --strategy S1
+python scripts/run_day.py --strategy S2        # ~40 s : 20 ordres de jeu par créneau
+python scripts/run_day.py --strategy S3        # options : --topology ring|mesh|complete
+python scripts/run_day.py --strategy S4
+```
+
+Valeurs attendues (lundi, graine 0) :
+
+| Scénario | Bien-être W | Pointe (kW) | Créneaux disjoncteur | Inconfort (°C·h) |
+|---|---|---|---|---|
+| S1 | 153 264,86 | 15,0 | 14 | 18,37 |
+| S2 | 147 681,04 | 15,0 | 0 | 15,25 |
+| S3 | 153 914,12 | 15,0 | 7 | 21,60 |
+| S4 | 153 907,31 | 15,0 | 0 | 21,63 |
+
+**S3 sur le broker**, un client MQTT et un thread par agent (une journée prend environ 10 min) :
+
+```bash
+PID=$(scripts/broker_dev.sh <mot_de_passe> 18883 | tail -1)
+python scripts/run_day.py --strategy S3 --engine mqtt --port 18883 --password <mot_de_passe> --out /tmp/S3_mqtt.json
+kill $PID
+```
+
+Référence : `results/demo/s3_mqtt_mon.json` (bien-être à 0,004 % de la version en mémoire, 94 créneaux arrêtés proprement). L'exécution MQTT est identique au bit près au moteur de référence en mémoire (`tests/test_comm.py`).
+
+**Une seule négociation**, de la base de connaissances au broker, avec panne d'agent en option :
+
+```bash
+python scripts/demo_un_creneau.py --heure 09:45                                     # S1 à S4 en mémoire, sans broker
+python scripts/demo_un_creneau.py --heure 09:45 --port 18883 --password <mot_de_passe>
+python scripts/demo_un_creneau.py --heure 09:45 --port 18883 --password <mot_de_passe> --panne hvac-b201
+```
+
+Pour suivre les messages en direct dans un second terminal :
+
+```bash
+mosquitto_sub -p 18883 -u simulator -P <mot_de_passe> -v \
+  -t 'sma/consensus/+/lambda/energy-agent' -t 'sma/consensus/+/restart' -t 'sma/consensus/+/stop'
+```
+
+**L'ACL en action**, avec les comptes de la salle 101 :
+
+```bash
+export MQTT_SENSOR_PASSWORD=... MQTT_HVAC_PASSWORD=... MQTT_ACTUATOR_PASSWORD=...
+PID=$(scripts/broker_demo_acl.sh 1883)
+cd scripts && python demo_connexion_acl.py && cd ..    # le capteur publie, hvac-101 reçoit ; un mauvais mot de passe est refusé
+kill $PID
+```
+
+## Reproduire les figures de l'article
+
+Les résultats bruts de la campagne sont versionnés dans `results/`, si bien que les figures se reproduisent en quelques secondes :
+
+```bash
+python experiments/posthoc.py             # analyses exploratoires -> results/posthoc.json
+python experiments/figures.py             # figures/*.pdf (identiques au bit près) et figures/*.png
+```
+
+| Figure de l'article | Fichier | Données |
+|---|---|---|
+| Sélection d'équilibre (Q1) | `figures/fig_h1_equilibrium_selection.pdf` | `results/e1_slots.csv` |
+| Itérations selon la topologie (Q2) | `figures/fig_h2a_topology_scaling.pdf` | `results/summary.json` (E2) |
+| Pertes de messages (Q2) | `figures/fig_h2b_message_loss.pdf` | `results/summary.json` (E3) |
+| Ablation de la base de connaissances (Q3) | `figures/fig_h3_knowledge_ablation.pdf` | `results/summary.json` (E4) |
+
+Pour tout recalculer depuis zéro, relancer d'abord la campagne :
+
+```bash
+python experiments/run_experiments.py     # E1–E5, ~4 min sur 2 cœurs ; --only E1 pour une seule
+git status --short results/ figures/*.pdf # attendu : vide, chaque résultat et chaque figure publiés sont reproduits
+```
+
+`python experiments/paper_numbers.py` génère les chiffres cités par l'article dans `paper/numbers.tex` (dossier ignoré par git) : aucun chiffre de l'article n'est tapé à la main. Les PNG peuvent différer de quelques pixels d'un environnement à l'autre (rendu des polices) ; les données tracées sont identiques.
+
+## Base de connaissances
+
+L'ontologie `kb/ontology/smart_building.owl` est alignée sur SAREF et SAREF4BLDG. Ses règles SWRL (R1 occupation, R2 préchauffage, R3 période tarifaire, R4 pointe, R5 présence VE, R6 examen) sont inférées par Pellet ; les règles R7 à R10 (batterie, urgence VE) sont en Python dans `kb/knowledge_base.py`. La documentation complète est dans `kb/README.md`.
+
+Les inférences sont mises en cache dans `kb/ontology/materialized.json`, versionné. Java n'est nécessaire que pour modifier les règles :
+
+```bash
+python -m kb.materialize --check     # attendu : up to date (sans Java)
+python -m kb.build_ontology && python -m kb.materialize    # après une modification des règles (Java requis)
+```
+
+La base explique chaque décision :
+
+```bash
+python -c "from kb.knowledge_base import KnowledgeBase as K; print(K().explain('A101', 'Mon', 7*60 + 45))"
 ```
 
 ## Intégrité scientifique
 
-- **Hypothèses écrites avant tout calcul**, dans le premier commit. Une révision (R1), datée et justifiée, s'ajoute en dessous sans remplacer l'original.
-- **Le bien-être n'utilise que des coûts réels.** Le prix interne et la part de facture sont des transferts.
-- **S2 n'est appelé « équilibre » qu'après certification**, et S4 est validé contre un solveur indépendant.
-- **L'inconfort est mesuré sur une occupation tirée d'un modèle différent** de l'emploi du temps lu par la base, pour éviter une victoire programmée de Q3.
-- **Toutes les valeurs numériques du bâtiment sont des ordres de grandeur illustratifs** (`kb/data/campus.json`), pas des mesures.
+- Les hypothèses et leurs seuils de réfutation ont été écrits avant tout calcul ; l'historique des commits en garde la trace (13/11, 15:39).
+- Le bien-être n'utilise que des coûts réels ; le prix interne et la part de facture sont des transferts.
+- S2 n'est appelé « équilibre » qu'après certification, et S4 est validé contre un solveur indépendant.
+- L'inconfort est mesuré sur une occupation tirée d'un modèle différent de l'emploi du temps lu par la base.
+- Les valeurs numériques du bâtiment (`kb/data/campus.json`) sont des ordres de grandeur illustratifs, pas des mesures.
+
+## Contributions
+
+Chaque membre commite sous son propre nom (`git config user.name` et `user.email` avant le premier commit). Les commits signés « Groupe SMA » correspondent au travail commun des premières étapes.
+
+- [Nom 1] — [contributions]
+- [Nom 2] — [contributions]
+- [Nom 3] — [contributions]

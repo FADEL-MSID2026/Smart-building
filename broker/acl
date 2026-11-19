@@ -18,7 +18,7 @@ pattern read  sma/run/#
 
 # ---------- Agents de salle : lecture des capteurs, ecriture des commandes ----------
 # (le lien agent <-> salle vient de la base de connaissances ; exemple pour la salle 101,
-#  comptes de conception utilises par validate_design.py et scripts/broker_demo_acl.sh :)
+#  comptes de conception utilises par scripts/broker_demo_acl.sh et la validation de conception :)
 user hvac-101
 topic read  campus/blocA/salle101/capteur/#
 topic write campus/blocA/salle101/actionneur/chauffage/cmd

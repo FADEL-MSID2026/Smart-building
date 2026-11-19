@@ -1,7 +1,7 @@
 """Communication layer: unit tests, then integration tests on a REAL Mosquitto broker.
 
 Integration tests start a private broker with the production configuration
-(design/mqtt/mosquitto.conf: authentication + ACL) and are skipped if the
+(broker/mosquitto.conf: authentication + ACL) and are skipped if the
 `mosquitto` executable is not installed.
 """
 from __future__ import annotations
@@ -89,8 +89,8 @@ def broker(tmp_path_factory, kb):
         subprocess.run(["mosquitto_passwd", "-b", str(passwd), u, PASSWORD], check=True,
                        stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
     acl = d / "acl"
-    acl.write_text((ROOT / "design/mqtt/acl").read_text())
-    conf = (ROOT / "design/mqtt/mosquitto.conf").read_text()
+    acl.write_text((ROOT / "broker/acl").read_text())
+    conf = (ROOT / "broker/mosquitto.conf").read_text()
     conf = (conf.replace("listener 1883 127.0.0.1", f"listener {port} 127.0.0.1")
             .replace("/mosquitto/config/passwd", str(passwd)).replace("/mosquitto/config/acl", str(acl)))
     (d / "mosquitto.conf").write_text(conf)
@@ -147,12 +147,16 @@ def test_mqtt_runtime_stops_on_monitor_and_matches_optimum(broker, building_slot
     assert np.abs(p - opt.p).sum() <= 0.01 * max(opt.p.sum(), 1.0)
 
 
-def test_mqtt_runtime_survives_silent_failure(broker, building_slot):
+@pytest.mark.parametrize("topology", ["complete", "mesh"])
+def test_mqtt_runtime_survives_silent_failure(broker, building_slot, topology):
+    """Exactly ONE restart, excluding only the victim. On the mesh, the victim's neighbours stay
+    blocked while it is silent: before the fix they were excluded too at the next check."""
     pb = building_slot
     victim = pb.ids[0]
-    out = run_cycle_mqtt(pb, make_graph("complete", pb.n + 1), cycle=9, broker=broker, k_max=3000,
+    cycle = 9 if topology == "complete" else 19
+    out = run_cycle_mqtt(pb, make_graph(topology, pb.n + 1), cycle=cycle, broker=broker, k_max=3000,
                          fail=(victim, 20), tau_iter=0.2)
-    assert out.restarts and out.restarts[0]["exclus"] == [victim]
+    assert [r["exclus"] for r in out.restarts] == [[victim]]
     assert victim not in out.pi
     assert out.stopped_by_monitor
     pis = np.array(list(out.pi.values()))

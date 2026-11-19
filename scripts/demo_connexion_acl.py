@@ -2,7 +2,7 @@
 
 Usage : MQTT_SENSOR_PASSWORD=... MQTT_HVAC_PASSWORD=... python scripts/demo_connexion_acl.py
 Ce n'est pas un test pytest : la verification automatique equivalente est le test T3 de
-design/mqtt/validate_design.py.
+la validation de conception (test T3 du dossier de conception, remis séparément).
 """
 import time
 

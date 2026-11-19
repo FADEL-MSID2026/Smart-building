@@ -183,7 +183,7 @@ class ConsensusRun:
 
 def kkt_converged(p: np.ndarray, p_star: np.ndarray, excess: float, pi_max: float, *,
                   tol_alloc: float, tol_excess: float, tol_price_abs: float = 1e-3) -> bool:
-    """Revised criterion (HYPOTHESES.md, revision R1): allocation within tolerance of S4 AND
+    """Revised criterion (pre-registered protocol, revision R1; see the article): allocation within tolerance of S4 AND
     balance, where a negative excess is allowed only at a zero price (surplus)."""
     alloc_ok = float(np.abs(p - p_star).sum()) <= tol_alloc
     balance_ok = abs(excess) <= tol_excess or (excess < 0.0 and pi_max <= tol_price_abs)

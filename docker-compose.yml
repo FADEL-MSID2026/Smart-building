@@ -9,9 +9,9 @@ services:
     ports:
       - "127.0.0.1:1883:1883"
     volumes:
-      - ./design/mqtt/mosquitto.docker.conf:/mosquitto/config/mosquitto.conf:ro
-      - ./design/mqtt/acl:/mosquitto/config/acl:ro
-      - ./design/mqtt/gen_passwd.sh:/mosquitto/config/gen_passwd.sh:ro
+      - ./broker/mosquitto.docker.conf:/mosquitto/config/mosquitto.conf:ro
+      - ./broker/acl:/mosquitto/config/acl:ro
+      - ./broker/gen_passwd.sh:/mosquitto/config/gen_passwd.sh:ro
       - mosquitto-config:/mosquitto/data
     restart: unless-stopped
 volumes:

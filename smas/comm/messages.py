@@ -1,6 +1,6 @@
 """Message envelope, topic scheme, deduplication and neighbour table (MQTT spec, sections 2-6).
 
-These classes were first written and tested in ``design/mqtt/validate_design.py``
+These classes were first written and tested in the design validation script (design dossier)
 (design stage); this is their production version, with the same tests.
 """
 from __future__ import annotations

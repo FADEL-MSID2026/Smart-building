@@ -15,3 +15,6 @@ results/runs/
 .DS_Store
 Thumbs.db
 *:Zone.Identifier
+# Livrables remis séparément (hors dépôt) : article IEEE et rendus des diagrammes
+paper/
+design/rendu/

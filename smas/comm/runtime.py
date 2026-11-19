@@ -1,6 +1,6 @@
 """S3 executed on a REAL MQTT broker: one paho client and one thread per agent.
 
-Protocol of one cycle (sequence diagrams, design/uml):
+Protocol of one cycle (sequence diagrams of the design dossier):
 
 1. every node connects with a Last Will (status offline, retained) and publishes
    its status online, retained, with its degree and its neighbour list;
@@ -321,6 +321,13 @@ class _EnergyNode(_Node):
         payload = {"exclus": sorted(silent), "iter0": iter0, "degres": deg}
         self.restarts.append(payload)
         self.epoch_start, self.ok_streak = iter0, 0
+        # Survivors that were blocked by the failed node have an old last message: without this
+        # reset they would look silent at the next check and be excluded too (cascade of false
+        # positives found by the defence demo, 3 runs out of 6 on the mesh). Each survivor gets
+        # a fresh detect_after * tau window, counted from the restart.
+        for i in self.all_ids:
+            if i not in new_excl:
+                self.last_time[i] = now
         self.publish(TopicScheme.restart(self.cycle),
                      make_message(SUPPLIER, "control", payload, self.run_id, cycle=self.cycle))
         self.restart_msg = payload                              # the local node restarts too
