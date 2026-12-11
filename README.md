@@ -142,7 +142,7 @@ Les résultats bruts de la campagne sont versionnés dans `results/`, si bien qu
 
 ```bash
 python experiments/posthoc.py             # analyses exploratoires -> results/posthoc.json
-python experiments/figures.py             # figures/*.pdf (identiques au bit près) et figures/*.png
+python experiments/figures.py             # figures/*.pdf et *.png (dessin identique ; les octets peuvent varier avec la version de zlib)
 ```
 
 | Figure de l'article | Fichier | Données |
@@ -156,7 +156,7 @@ Pour tout recalculer depuis zéro, relancer d'abord la campagne :
 
 ```bash
 python experiments/run_experiments.py     # E1–E5, ~4 min sur 2 cœurs ; --only E1 pour une seule
-git status --short results/ figures/*.pdf # attendu : vide, chaque résultat et chaque figure publiés sont reproduits
+git status --short results/               # attendu : vide, chaque résultat publié est reproduit au bit près
 ```
 
 `python experiments/paper_numbers.py` génère les chiffres cités par l'article dans `paper/numbers.tex` (dossier ignoré par git) : aucun chiffre de l'article n'est tapé à la main. Les PNG peuvent différer de quelques pixels d'un environnement à l'autre (rendu des polices) ; les données tracées sont identiques.
