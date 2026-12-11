@@ -1,6 +1,6 @@
 # Collaborative Energy Management in Smart Buildings with Knowledge-Based Utility Agents
 
-sujet1: « Systèmes Multi-Agents appliqués à l'IoT ».
+*Distributed Consensus and Nash Equilibrium under a Power Cap* — simulateur Python du projet de groupe, Master MSID S3, module « Systèmes Multi-Agents appliqués à l'IoT », sujet 1.
 
 Dix-huit agents IoT à utilité partagent la puissance d'un bâtiment de 8 salles, sous un plafond de 15 kW : un HVAC et un éclairage par salle, une borne de recharge et un agent énergie (PV et batterie). Leurs utilités sont paramétrées par une base de connaissances OWL+SWRL. Le simulateur compare quatre mécanismes de coordination, sur un broker MQTT réel :
 
@@ -11,7 +11,7 @@ Dix-huit agents IoT à utilité partagent la puissance d'un bâtiment de 8 salle
 | **S3** | Consensus distribué sur le prix interne, sans coordinateur, sur MQTT. |
 | **S4** | Optimum social centralisé (référence), validé par SciPy SLSQP. |
 
-Ce dépôt contient le simulateur, la base de connaissances, le dossier de conception (UML, spécification MQTT), les résultats bruts de la campagne 
+L'article IEEE, le dossier de conception (UML, spécification MQTT) et la présentation sont remis séparément. Ce dépôt contient le simulateur, la base de connaissances, les résultats bruts de la campagne et de quoi reproduire chaque figure de l'article.
 
 ## Contenu du dépôt
 
@@ -27,12 +27,13 @@ smas/          le simulateur
   simulation.py   journée en boucle fermée ; l'inconfort est mesuré sur une occupation réelle ≠ emploi du temps
   physics.py, occupancy.py, metrics.py   modèle thermique 1R1C, occupation réelle, PoA, Jain, degrés-heures
   comm/           messages MQTT (topics, schéma JSON, déduplication) et exécution de S3 sur le broker
+kb/            base de connaissances : ontologie OWL + règles SWRL (Pellet), documentée dans kb/README.md
 broker/        configuration Mosquitto (authentification, ACL par agent) et génération des mots de passe
 scripts/       lancement des scénarios, du broker et des démonstrations
 experiments/   campagne E1–E5, analyses exploratoires, figures, chiffres de l'article
 results/       résultats bruts versionnés (CSV, summary.json, posthoc.json, demo/)
 figures/       figures de l'article (PDF et PNG), générées depuis results/
-tests/         117 tests (pytest)
+tests/         114 tests (pytest)
 ```
 
 ## Installation
@@ -57,7 +58,7 @@ sudo apt install mosquitto mosquitto-clients     # broker MQTT et outils mosquit
 Vérification de l'installation :
 
 ```bash
-python -m pytest -q        # attendu : 117 passed (environ 1 min) ; les tests MQTT lancent leur propre Mosquitto
+python -m pytest -q        # attendu : 114 passed (environ 1 min) ; les tests MQTT lancent leur propre Mosquitto
 ```
 
 ## Lancer le broker MQTT
@@ -158,6 +159,37 @@ python experiments/run_experiments.py     # E1–E5, ~4 min sur 2 cœurs ; --onl
 git status --short results/ figures/*.pdf # attendu : vide, chaque résultat et chaque figure publiés sont reproduits
 ```
 
+`python experiments/paper_numbers.py` génère les chiffres cités par l'article dans `paper/numbers.tex` (dossier ignoré par git) : aucun chiffre de l'article n'est tapé à la main. Les PNG peuvent différer de quelques pixels d'un environnement à l'autre (rendu des polices) ; les données tracées sont identiques.
 
+## Base de connaissances
 
+L'ontologie `kb/ontology/smart_building.owl` est alignée sur SAREF et SAREF4BLDG. Ses règles SWRL (R1 occupation, R2 préchauffage, R3 période tarifaire, R4 pointe, R5 présence VE, R6 examen) sont inférées par Pellet ; les règles R7 à R10 (batterie, urgence VE) sont en Python dans `kb/knowledge_base.py`. La documentation complète est dans `kb/README.md`.
 
+Les inférences sont mises en cache dans `kb/ontology/materialized.json`, versionné. Java n'est nécessaire que pour modifier les règles :
+
+```bash
+python -m kb.materialize --check     # attendu : up to date (sans Java)
+python -m kb.build_ontology && python -m kb.materialize    # après une modification des règles (Java requis)
+```
+
+La base explique chaque décision :
+
+```bash
+python -c "from kb.knowledge_base import KnowledgeBase as K; print(K().explain('A101', 'Mon', 7*60 + 45))"
+```
+
+## Intégrité scientifique
+
+- Les hypothèses et leurs seuils de réfutation ont été écrits avant tout calcul ; l'historique des commits en garde la trace (13/11, 15:39).
+- Le bien-être n'utilise que des coûts réels ; le prix interne et la part de facture sont des transferts.
+- S2 n'est appelé « équilibre » qu'après certification, et S4 est validé contre un solveur indépendant.
+- L'inconfort est mesuré sur une occupation tirée d'un modèle différent de l'emploi du temps lu par la base.
+- Les valeurs numériques du bâtiment (`kb/data/campus.json`) sont des ordres de grandeur illustratifs, pas des mesures.
+
+## Contributions
+
+Chaque membre commite sous son propre nom (`git config user.name` et `user.email` avant le premier commit). Les commits signés « Groupe SMA » correspondent au travail commun des premières étapes.
+
+- [Nom 1] — [contributions]
+- [Nom 2] — [contributions]
+- [Nom 3] — [contributions]
