@@ -1,6 +1,5 @@
 # Collaborative Energy Management in Smart Buildings with Knowledge-Based Utility Agents
 
-*Distributed Consensus and Nash Equilibrium under a Power Cap* — simulateur Python du projet de groupe, Master MSID S3, module « Systèmes Multi-Agents appliqués à l'IoT », sujet 1.
 
 Dix-huit agents IoT à utilité partagent la puissance d'un bâtiment de 8 salles, sous un plafond de 15 kW : un HVAC et un éclairage par salle, une borne de recharge et un agent énergie (PV et batterie). Leurs utilités sont paramétrées par une base de connaissances OWL+SWRL. Le simulateur compare quatre mécanismes de coordination, sur un broker MQTT réel :
 
@@ -11,7 +10,7 @@ Dix-huit agents IoT à utilité partagent la puissance d'un bâtiment de 8 salle
 | **S3** | Consensus distribué sur le prix interne, sans coordinateur, sur MQTT. |
 | **S4** | Optimum social centralisé (référence), validé par SciPy SLSQP. |
 
-L'article IEEE, le dossier de conception (UML, spécification MQTT) et la présentation sont remis séparément. Ce dépôt contient le simulateur, la base de connaissances, les résultats bruts de la campagne et de quoi reproduire chaque figure de l'article.
+ Ce dépôt contient le simulateur, la base de connaissances, les résultats bruts de la campagne et de quoi reproduire chaque figure de l'article.
 
 ## Contenu du dépôt
 
@@ -186,10 +185,4 @@ python -c "from kb.knowledge_base import KnowledgeBase as K; print(K().explain('
 - L'inconfort est mesuré sur une occupation tirée d'un modèle différent de l'emploi du temps lu par la base.
 - Les valeurs numériques du bâtiment (`kb/data/campus.json`) sont des ordres de grandeur illustratifs, pas des mesures.
 
-## Contributions
 
-Chaque membre commite sous son propre nom (`git config user.name` et `user.email` avant le premier commit). Les commits signés « Groupe SMA » correspondent au travail commun des premières étapes.
-
-- [Nom 1] — [contributions]
-- [Nom 2] — [contributions]
-- [Nom 3] — [contributions]
